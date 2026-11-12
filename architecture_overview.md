@@ -63,7 +63,7 @@ Griductive_Group4/
 
 ---
 
-## 2. Quy ước Chung & Hợp đồng Dữ liệu (`Source/common/`)
+## 2. Quy ước Chung & Hợp đồng Dữ liệu (`backend`)
 
 ### 2.1. Các Quy tắc Kỹ thuật Bắt buộc
 
@@ -119,13 +119,13 @@ Griductive_Group4/
   * $k == m$ (với $m > 0$) $\rightarrow$ trả về `[[x] for x in lits]`.
   * $0 < k < m \rightarrow$ sinh $\binom{m}{m-k+1}$ mệnh đề `[x for x in comb]` với $\text{comb} \in \text{combinations(lits, } m-k+1\text{)}$.
 
-*(Lưu ý: Toàn bộ mã nguồn hợp đồng dữ liệu của `common/` được cài đặt đầy đủ trực tiếp tại `Source/common/` theo đúng giao ước).*
+*(Lưu ý: Toàn bộ mã nguồn hợp đồng dữ liệu của `common/` được cài đặt đầy đủ trực tiếp tại `backend` theo đúng giao ước).*
 
 ---
 
 ## 3. Đặc tả Chức năng Từng Module và Từng Hàm
 
-### 3.1. Module 1: `Source/module_cnf/` (Mục 4.2 - Biểu diễn Logic & Mã hóa CNF)
+### 3.1. Module 1: `backend` (Mục 4.2 - Biểu diễn Logic & Mã hóa CNF)
 
 1. **`var_manager.py` — Lớp `VariableManager`:**
    * `def __init__(self, ordered_cells: List[str]) -> None`: Ánh xạ tất định `ordered_cells[i]` $\leftrightarrow$ biến nguyên `i + 1`. Khởi tạo bộ đếm biến phụ `_next_aux = len(ordered_cells) + 1`.
@@ -172,7 +172,7 @@ Griductive_Group4/
 
 ---
 
-### 3.2. Module 2: `Source/module_dpll/` (Mục 4.3 - Bộ giải DPLL SAT)
+### 3.2. Module 2: `backend` (Mục 4.3 - Bộ giải DPLL SAT)
 
 1. **`clause_reducer.py` — Lớp `ClauseReducer` (Stateless `@staticmethod`):**
    * `@staticmethod def apply_literal(clauses: List[List[int]], lit: int) -> Optional[List[List[int]]]`: Xóa các mệnh đề chứa `lit`, loại bỏ `-lit` khỏi các mệnh đề còn lại. Nếu xuất hiện mệnh đề rỗng `[]` thì trả về `None` (Conflict).
@@ -196,7 +196,7 @@ Griductive_Group4/
 
 ---
 
-### 3.3. Module 3: `Source/module_agent/` (Mục 4.4 - Tác tử Suy luận Logic)
+### 3.3. Module 3: `backend` (Mục 4.4 - Tác tử Suy luận Logic)
 
 1. **`entailment_classifier.py` — Lớp `EntailmentClassifier`:**
    * `def __init__(self, encoder: ICNFEncoderModule, solver: IDPLLSolverModule) -> None`
@@ -244,7 +244,7 @@ Griductive_Group4/
 
 ---
 
-### 3.4. Module 4: `Source/module_runner/` (Mục 4.4 & 4.5 - Vòng lặp & Thực nghiệm)
+### 3.4. Module 4: `backend` (Mục 4.4 & 4.5 - Vòng lặp & Thực nghiệm)
 
 1. **`deduction_loop.py` — Lớp `DeductionRunner`:**
    * `def __init__(self, engine: IGameEngine, encoder: ICNFEncoderModule, agent: ILogicAgentModule) -> None`
