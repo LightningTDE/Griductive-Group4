@@ -1,0 +1,6 @@
+# Core testing and support libraries
+pytest>=7.0.0
+
+# Optional GUI libraries (tkinter is built-in with standard Python on Windows)
+# pygame>=2.5.0
+# PyQt5>=5.15.0

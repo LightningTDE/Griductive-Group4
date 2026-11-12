@@ -1,0 +1,147 @@
+{
+  "puzzle_id": "puzzle_3x3_02",
+  "grid_size": 3,
+  "characters": [
+    {
+      "cell_id": "A1",
+      "display_name": "Alex",
+      "hidden_status": "CRIMINAL",
+      "initially_revealed": false,
+      "clue": {
+        "clue_id": "c_A1",
+        "clue_type": "FACT",
+        "fact_status": "INNOCENT",
+        "target_cells": [
+          "A2"
+        ],
+        "display_text": "A2 is Innocent."
+      }
+    },
+    {
+      "cell_id": "B1",
+      "display_name": "Bella",
+      "hidden_status": "INNOCENT",
+      "initially_revealed": false,
+      "clue": {
+        "clue_id": "c_B1",
+        "clue_type": "EXACTLY",
+        "count_k": 2,
+        "region": {
+          "region_type": "ROW",
+          "row_index": 1
+        },
+        "display_text": "Exactly 2 people in row 1 are Criminals."
+      }
+    },
+    {
+      "cell_id": "C1",
+      "display_name": "Chris",
+      "hidden_status": "CRIMINAL",
+      "initially_revealed": false,
+      "clue": {
+        "clue_id": "c_C1",
+        "clue_type": "FACT",
+        "fact_status": "INNOCENT",
+        "target_cells": [
+          "C2"
+        ],
+        "display_text": "C2 is Innocent."
+      }
+    },
+    {
+      "cell_id": "A2",
+      "display_name": "David",
+      "hidden_status": "INNOCENT",
+      "initially_revealed": false,
+      "clue": {
+        "clue_id": "c_A2",
+        "clue_type": "SAME",
+        "target_cells": [
+          "A1",
+          "A3"
+        ],
+        "display_text": "A1 and A3 have the same status."
+      }
+    },
+    {
+      "cell_id": "B2",
+      "display_name": "Emma",
+      "hidden_status": "CRIMINAL",
+      "initially_revealed": true,
+      "clue": {
+        "clue_id": "c_B2",
+        "clue_type": "EXACTLY",
+        "count_k": 0,
+        "region": {
+          "region_type": "EXPLICIT",
+          "explicit_cells": [
+            "B1",
+            "B3"
+          ]
+        },
+        "display_text": "Neither B1 nor B3 is Criminal."
+      }
+    },
+    {
+      "cell_id": "C2",
+      "display_name": "Frank",
+      "hidden_status": "INNOCENT",
+      "initially_revealed": false,
+      "clue": {
+        "clue_id": "c_C2",
+        "clue_type": "SAME",
+        "target_cells": [
+          "C1",
+          "C3"
+        ],
+        "display_text": "C1 and C3 have the same status."
+      }
+    },
+    {
+      "cell_id": "A3",
+      "display_name": "Grace",
+      "hidden_status": "CRIMINAL",
+      "initially_revealed": false,
+      "clue": {
+        "clue_id": "c_A3",
+        "clue_type": "EXACTLY",
+        "count_k": 2,
+        "region": {
+          "region_type": "ROW",
+          "row_index": 3
+        },
+        "display_text": "Exactly 2 people in row 3 are Criminals."
+      }
+    },
+    {
+      "cell_id": "B3",
+      "display_name": "Henry",
+      "hidden_status": "INNOCENT",
+      "initially_revealed": false,
+      "clue": {
+        "clue_id": "c_B3",
+        "clue_type": "DIFFERENT",
+        "target_cells": [
+          "B3",
+          "A1"
+        ],
+        "display_text": "B3 and A1 have different statuses."
+      }
+    },
+    {
+      "cell_id": "C3",
+      "display_name": "Ivy",
+      "hidden_status": "CRIMINAL",
+      "initially_revealed": false,
+      "clue": {
+        "clue_id": "c_C3",
+        "clue_type": "FACT",
+        "fact_status": "CRIMINAL",
+        "target_cells": [
+          "C3"
+        ],
+        "display_text": "Ivy is a Criminal."
+      }
+    }
+  ]
+}
