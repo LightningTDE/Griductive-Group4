@@ -1,1 +1,1 @@
-"""Package: module_cnf - [MODULE 1 - Mục 4.2] Biểu diễn Logic & Mã hóa CNF."""
+# Gói mã hóa tri thức Griductive sang công thức CNF và đánh giá ngữ nghĩa manh mối.

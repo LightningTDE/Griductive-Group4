@@ -1,4 +1,4 @@
-"""Common package export for Griductive."""
+# Gói xuất khẩu dùng chung các kiểu liệt kê, ngoại lệ, mô hình dữ liệu và giao diện của Griductive.
 
 from common.enums import (
     VerdictStatus,

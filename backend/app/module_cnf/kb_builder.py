@@ -1,20 +1,140 @@
-"""
-File: kb_builder.py — Lớp CNFEncoderModule(ICNFEncoderModule)
+# Xây dựng cơ sở tri thức CNF từ trạng thái công khai hoặc dữ liệu toàn bàn chơi.
 
-Nhiệm vụ:
-- def __init__(self) -> None
 
-- def build_knowledge_base(self, state: PublicKnowledgeState) -> CNFKnowledgeBase:
-    Mã hóa state.get_proved_verdicts() thành danh sách mệnh đề đơn vị unit_clauses.
-    Mã hóa từng clue trong state.get_revealed_clues(), lưu vào clue_clause_map[clue.clue_id].
-    Trả về CNFKnowledgeBase chứa tổng hợp clauses = unit_clauses + clue_clauses.
+from common.enums import VerdictStatus
+from common.interfaces import ICNFEncoderModule
+from common.models import CNFKnowledgeBase, Clue, PublicKnowledgeState
 
-- def encode_full_puzzle_clues(self, grid_size: int, ordered_cells: List[str], all_clues: List[Clue], initial_facts: Dict[str, VerdictStatus]) -> CNFKnowledgeBase:
-    Mã hóa toàn bộ all_clues cùng initial_facts để phục vụ check_uniqueness.
 
-- def get_referenced_cells(self, clue: Clue, grid_size: int, ordered_cells: List[str]) -> List[str]:
-    Trả về danh sách các ô liên quan tới clue (gồm target_cells, các ô trong region và secondary_region) để GUI tô sáng (highlight).
+class CNFEncoderModule(ICNFEncoderModule):
+    # Facade mã hóa trạng thái công khai hoặc toàn bộ màn chơi sang `CNFKnowledgeBase`.
 
-- def evaluate_clue_semantically(self, clue: Clue, complete_assignment: Dict[str, VerdictStatus], grid_size: int, ordered_cells: List[str]) -> bool:
-    Gọi SemanticEvaluator.evaluate(...).
-"""
+    def __init__(self) -> None:
+        # Khởi tạo bộ mã hóa CNF.
+        pass
+
+    def build_knowledge_base(self, state: PublicKnowledgeState) -> CNFKnowledgeBase:
+        """Xây dựng cơ sở tri thức CNF chỉ từ các phán quyết và manh mối đã mở.
+
+        Parameters
+        ----------
+        state : PublicKnowledgeState
+            Trạng thái công khai hiện tại của bàn chơi.
+
+        Returns
+        -------
+        CNFKnowledgeBase
+            Cơ sở tri thức gồm mệnh đề đơn vị, bảng ánh xạ `clue_clause_map` và tổng mệnh đề CNF.
+
+        Raises
+        ------
+        InvalidClueError
+            Nếu manh mối đã mở có cấu trúc hoặc tham chiếu ô không hợp lệ.
+        NotImplementedError
+            Hàm khung chưa được cài đặt.
+        """
+        raise NotImplementedError("CNFEncoderModule.build_knowledge_base")
+
+    def encode_full_puzzle_clues(
+        self,
+        grid_size: int,
+        ordered_cells: list[str],
+        all_clues: list[Clue],
+        initial_facts: dict[str, VerdictStatus],
+        professions: dict[str, str] | None = None,
+    ) -> CNFKnowledgeBase:
+        """Mã hóa toàn bộ manh mối và sự kiện ban đầu của màn chơi phục vụ kiểm toán duy nhất.
+
+        Parameters
+        ----------
+        grid_size : int
+            Kích thước chuẩn của lưới.
+        ordered_cells : list[str]
+            Danh sách mã ô theo thứ tự Row-Major.
+        all_clues : list[Clue]
+            Toàn bộ manh mối trong màn chơi.
+        initial_facts : dict[str, VerdictStatus]
+            Ánh xạ các ô mở sẵn ban đầu tới trạng thái gốc của chúng.
+        professions : dict[str, str] | None, optional, default: None
+            Ánh xạ mã ô tới nghề nghiệp của từng nhân vật.
+
+        Returns
+        -------
+        CNFKnowledgeBase
+            Cơ sở tri thức CNF bao phủ toàn bộ ràng buộc màn chơi.
+
+        Raises
+        ------
+        NotImplementedError
+            Hàm khung chưa được cài đặt.
+        """
+        raise NotImplementedError("CNFEncoderModule.encode_full_puzzle_clues")
+
+    def get_referenced_cells(
+        self,
+        clue: Clue,
+        grid_size: int,
+        ordered_cells: list[str],
+        professions: dict[str, str] | None = None,
+    ) -> list[str]:
+        """Trích xuất tập mã ô được manh mối đề cập theo đúng thứ tự `ordered_cells`.
+
+        Gom các ô từ `target_cells`, `region`, `secondary_region` và `subset_groups`.
+
+        Parameters
+        ----------
+        clue : Clue
+            Manh mối cần trích xuất các ô tham chiếu.
+        grid_size : int
+            Kích thước chuẩn của lưới.
+        ordered_cells : list[str]
+            Danh sách mã ô theo thứ tự Row-Major.
+        professions : dict[str, str] | None, optional, default: None
+            Ánh xạ mã ô tới nghề nghiệp phục vụ phân giải vùng theo nghề.
+
+        Returns
+        -------
+        list[str]
+            Danh sách mã ô duy nhất được manh mối tham chiếu, giữ thứ tự bàn chơi.
+
+        Raises
+        ------
+        NotImplementedError
+            Hàm khung chưa được cài đặt.
+        """
+        raise NotImplementedError("CNFEncoderModule.get_referenced_cells")
+
+    def evaluate_clue_semantically(
+        self,
+        clue: Clue,
+        complete_assignment: dict[str, VerdictStatus],
+        grid_size: int,
+        ordered_cells: list[str],
+        professions: dict[str, str] | None = None,
+    ) -> bool:
+        """Ủy quyền đánh giá ngữ nghĩa trực tiếp của một manh mối cho `SemanticEvaluator`.
+
+        Parameters
+        ----------
+        clue : Clue
+            Manh mối cần đánh giá.
+        complete_assignment : dict[str, VerdictStatus]
+            Phép gán đầy đủ trạng thái cho toàn bộ ô trên lưới.
+        grid_size : int
+            Kích thước chuẩn của lưới.
+        ordered_cells : list[str]
+            Danh sách mã ô theo thứ tự Row-Major.
+        professions : dict[str, str] | None, optional, default: None
+            Ánh xạ mã ô tới nghề nghiệp.
+
+        Returns
+        -------
+        bool
+            `True` nếu phép gán thỏa mãn manh mối, ngược lại `False`.
+
+        Raises
+        ------
+        NotImplementedError
+            Hàm khung chưa được cài đặt.
+        """
+        raise NotImplementedError("CNFEncoderModule.evaluate_clue_semantically")
