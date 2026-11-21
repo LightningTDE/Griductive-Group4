@@ -99,7 +99,7 @@ ipython_config.py
 #   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.
 #   This is especially recommended for binary packages to ensure reproducibility, and is more
 #   commonly ignored for libraries.
-uv.lock
+# uv.lock
 
 # poetry
 #   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
@@ -218,3 +218,113 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Game
+resources/levels/*
+!resources/levels/.gitkeep
+!frontend/src/lib/
+
+# Dependencies & Python env
+node_modules/
+.venv/
+*.py[cod]
+
+# Build, test & local env
+.next/
+out/
+*.tsbuildinfo
+test-results/
+playwright-report/
+.env*
+
+# Logs
+logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Diagnostic reports
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Runtime data
+pids
+*.seed
+*.pid.lock
+
+# Profiling and coverage
+*.prof
+*.pb.gz
+coverage
+.nyc_output
+
+# Dependency and package-manager directories
+jspm_packages/
+web_modules/
+.npm
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# Build and package outputs
+*.tgz
+dist
+.eslintcache
+.parcel-cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+.vscode-test
+/built
+# https://github.com/golang/go/issues/63901
+/go.work.sum
+/tsc/cmd/tsc/tsc
+/tsc/tsc
+
+# Native compiler outputs
+*.exe
+*.exe~
+*.dll
+*.dylib
+*.wasm
+*.test
+__debug_bin*
+*.out
+
+# Environment and editor files
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+.node_repl_history
+**/.vscode/*
+!**/.vscode/tasks.json
+!**/.vscode/settings.template.json
+!**/.vscode/launch.template.json
+!**/.vscode/extensions.json
+.DS_Store
+.idea
+
+# Local compiler baselines and test output
+tsc/testdata/baselines/local
+tsc/testdata/baselines/tmp
+
+# Generated development tools
+tools/custom-gcl
+tools/custom-gcl.exe
+tools/custom-gcl.hash
+tools/custom-gcl.exe.hash
+tools/gotestsum
+tools/gotestsum.exe
+tools/gotestsum.hash
+tools/gotestsum.exe.hash
+
+# Keep tracked text assets that overlap broad output patterns
+!tsc/testdata/baselines/reference/**/*.txt
+!packages/typescript/vendor/**/*.txt
+!tsc/testdata/submoduleAccepted.txt
+!tsc/testdata/submoduleTriaged.txt

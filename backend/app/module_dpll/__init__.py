@@ -1,1 +1,1 @@
-"""Package: module_dpll - [MODULE 2 - Mục 4.3] Bộ giải DPLL SAT."""
+# Gói bộ giải DPLL SAT thuần túy hỗ trợ lan truyền đơn vị và quay lui.

@@ -1,17 +1,113 @@
-"""
-File: var_manager.py — Lớp VariableManager
+# Quản lý ánh xạ biến SAT chính và cấp phát biến phụ Tseitin cho bộ mã hóa CNF.
 
-Nhiệm vụ:
-- def __init__(self, ordered_cells: List[str]) -> None:
-    Ánh xạ tất định ordered_cells[i] <-> biến nguyên i + 1.
-    Khởi tạo bộ đếm biến phụ _next_aux = len(ordered_cells) + 1.
 
-- def get_var(self, cell_id: str) -> int:
-    Trả về biến nguyên dương của cell_id (nếu không tồn tại ném InvalidClueError).
 
-- def get_literal(self, cell_id: str, is_criminal: bool) -> int:
-    Trả về +v nếu is_criminal=True, -v nếu False.
+class VariableManager:
+    """Ánh xạ tất định giữa mã ô và biến SAT chính `1..N`, đồng thời cấp phát biến phụ.
 
-- def allocate_aux_var(self) -> int:
-    Cấp phát và trả về 1 biến phụ trợ mới, tăng _next_aux thêm 1.
-"""
+    Parameters
+    ----------
+    ordered_cells : list[str]
+        Danh sách mã ô theo thứ tự Row-Major dùng để đánh số biến chính.
+
+    Attributes
+    ----------
+    ordered_cells : list[str]
+        Bản sao danh sách mã ô theo thứ tự chuẩn.
+    char_to_var : dict[str, int]
+        Ánh xạ từ mã ô sang chỉ số biến SAT nguyên dương (`1..N`).
+    var_to_char : dict[int, str]
+        Ánh xạ ngược từ chỉ số biến SAT chính sang mã ô.
+    num_primary_vars : int
+        Tổng số biến chính tương ứng số lượng ô trên lưới.
+    """
+
+    def __init__(self, ordered_cells: list[str]) -> None:
+        """Khởi tạo bảng quản lý biến cho danh sách ô đã cho.
+
+        Parameters
+        ----------
+        ordered_cells : list[str]
+            Danh sách mã ô theo thứ tự Row-Major.
+        """
+        self.ordered_cells: list[str] = list(ordered_cells)
+        self.char_to_var: dict[str, int] = {}
+        self.var_to_char: dict[int, str] = {}
+        self.num_primary_vars: int = len(self.ordered_cells)
+
+    def get_var(self, cell_id: str) -> int:
+        """Lấy chỉ số biến SAT nguyên dương (`1..N`) tương ứng với mã ô.
+
+        Parameters
+        ----------
+        cell_id : str
+            Mã ô cần tra cứu biến SAT.
+
+        Returns
+        -------
+        int
+            Chỉ số biến nguyên dương thuộc khoảng `1..num_primary_vars`.
+
+        Raises
+        ------
+        InvalidClueError
+            Nếu `cell_id` không tồn tại trong bảng ánh xạ.
+        NotImplementedError
+            Hàm khung chưa được cài đặt.
+        """
+        raise NotImplementedError("VariableManager.get_var")
+
+    def get_literal(self, cell_id: str, is_criminal: bool) -> int:
+        """Tạo literal SAT biểu diễn trạng thái tội phạm hoặc vô tội của một ô.
+
+        Parameters
+        ----------
+        cell_id : str
+            Mã ô cần lấy literal.
+        is_criminal : bool
+            `True` trả về literal dương (`+var`), `False` trả về literal âm (`-var`).
+
+        Returns
+        -------
+        int
+            Literal nguyên khác 0 biểu diễn mệnh đề đơn về `cell_id`.
+
+        Raises
+        ------
+        InvalidClueError
+            Nếu `cell_id` không hợp lệ.
+        NotImplementedError
+            Hàm khung chưa được cài đặt.
+        """
+        raise NotImplementedError("VariableManager.get_literal")
+
+    def allocate_aux_var(self) -> int:
+        """Cấp phát một biến phụ Tseitin mới tăng tuần tự bắt đầu từ `N + 1`.
+
+        Returns
+        -------
+        int
+            Chỉ số biến phụ nguyên dương vừa được cấp phát.
+
+        Raises
+        ------
+        NotImplementedError
+            Hàm khung chưa được cài đặt.
+        """
+        raise NotImplementedError("VariableManager.allocate_aux_var")
+
+    @property
+    def num_aux_vars(self) -> int:
+        """Số lượng biến phụ Tseitin đã được cấp phát.
+
+        Returns
+        -------
+        int
+            Tổng số biến phụ hiện đã tạo.
+
+        Raises
+        ------
+        NotImplementedError
+            Thuộc tính khung chưa được cài đặt.
+        """
+        raise NotImplementedError("VariableManager.num_aux_vars")

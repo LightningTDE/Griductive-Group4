@@ -1,1 +1,1 @@
-"""Package: module_runner - [MODULE 4 - Mục 4.4 & 4.5] Vòng lặp giải tự động & Thực nghiệm."""
+# Gói điều phối vòng lặp suy luận từng bước, ghi vết và chạy đánh giá thực nghiệm hàng loạt.

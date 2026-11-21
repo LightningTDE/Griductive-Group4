@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --ink: #2b2320;
+  --ink2: #73685f;
+  --paper: #f4eee3;
+  --card: #fcf9f2;
+  --line: #2b2320;
+  --hair: #2b23201f;
+  --coral: #f58a7c;
+  --coralD: #c2574a;
+  --mint: #3f9d5e;
+  --mintD: #2c7644;
+  --honey: #e9b23e;
+  --honeyD: #a8791c;
+  --plum: #c79bc2;
+  --plumD: #8f5e8a;
+  --on-coral: #3a1c14;
+  --on-mint: #0c2c1e;
+  --on-criminal: #ffffff;
+
+  --kw-line: var(--line);
+  --kw-mint: var(--mint);
+  --kw-mint-shadow: var(--mintD);
+  --kw-coral: var(--coral);
+  --kw-coral-shadow: var(--coralD);
+  --kw-honey: var(--honey);
+  --kw-plum: var(--plum);
+  --kw-sky: #4787a6;
+  --kw-hl-blue: #2d7ec2;
+  --kw-hl-amber: #c98c1a;
+  --kw-hl-violet: #954ec2;
+  --kw-hl-indigo: #4b43c9;
+  --kw-criminal: #c2574a;
+  --kw-criminal-shadow: #99392d;
+  --kw-chrome-stroke: var(--line);
+  --kw-ink-shadow: var(--kw-chrome-stroke);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --muted-foreground: var(--ink2);
+  --primary: var(--coral);
+  --border: var(--line);
+  --radius: 0.875rem;
+}
+
+.dark {
+  --paper: #211b18;
+  --card: #2d2622;
+  --ink: #f0e8db;
+  --ink2: #a99e8f;
+  --line: #f0e8db38;
+  --hair: #f0e8db1f;
+  --coralD: #f69384;
+  --mintD: #76c396;
+  --honeyD: #ebba5c;
+  --plumD: #c79bc2;
+  --on-criminal: #fff5f5;
+
+  --kw-mint: #3f9d5e;
+  --kw-mint-shadow: #76c396;
+  --kw-coral: #f58a7c;
+  --kw-coral-shadow: #f69384;
+  --kw-sky: #6ea8c4;
+  --kw-hl-blue: #64a8de;
+  --kw-hl-amber: #e6b64a;
+  --kw-hl-violet: #c081e2;
+  --kw-hl-indigo: #6d63e8;
+  --kw-criminal: #ff2b2b;
+  --kw-criminal-shadow: #ff8078;
+  --kw-chrome-stroke: var(--line);
+  --kw-ink-shadow: var(--kw-chrome-stroke);
+}
+
+@theme inline {
+  --font-atkinson: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
+  --font-newsreader: "Newsreader", Georgia, serif;
+  --font-source-code-pro: "Source Code Pro", ui-monospace, Consolas, monospace;
+  --font-sans: var(--font-atkinson);
+  --font-serif: var(--font-newsreader);
+  --font-mono: var(--font-source-code-pro);
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-muted-foreground: var(--ink2);
+  --color-primary: var(--coral);
+  --color-coral: var(--coral);
+  --color-mint: var(--mint);
+  --color-honey: var(--honey);
+}
+
+html,
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+@keyframes card-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+.animate-card-shake {
+  animation: card-shake 0.32s ease-in-out;
+}
+
+@keyframes card-flip-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.animate-card-flip-pop {
+  animation: card-flip-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes tick-badge-pop {
+  0% { opacity: 0; transform: scale(0.45); }
+  22% { opacity: 1; transform: scale(1.1); }
+  42% { opacity: 1; transform: scale(1); }
+  75% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.85); }
+}
+
+.animate-tick-badge-pop {
+  animation: tick-badge-pop 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

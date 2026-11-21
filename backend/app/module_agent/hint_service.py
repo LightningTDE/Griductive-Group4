@@ -1,19 +1,72 @@
-"""
-File: hint_service.py — Lớp HintService
+# Tìm ô suy luận được tiếp theo và rút gọn tập manh mối chứng minh tối thiểu (Deletion MUS).
 
-Nhiệm vụ:
-- def __init__(self, encoder: ICNFEncoderModule, solver: IDPLLSolverModule, classifier: EntailmentClassifier) -> None
+from common.interfaces import ICNFEncoderModule, IDPLLSolverModule
+from common.models import HintResponse, PublicKnowledgeState
+from module_agent.entailment_classifier import EntailmentClassifier
 
-- def get_hint(self, state: PublicKnowledgeState) -> HintResponse:
-    Dựng kb = encoder.build_knowledge_base(state).
-    Duyệt state.get_unsolved_cells() theo thứ tự Row-Major, tìm ô đầu tiên target_cell có trạng thái ép buộc CRIMINAL hoặc INNOCENT (giả sử ứng với literal forced_lit).
-    Nếu không có ô nào, trả về HintResponse(has_hint=False).
 
-    Tìm tập clue tối thiểu bằng thuật toán xóa dần (Deletion-based MUS):
-    + Khởi tạo kept_clue_ids = [c.clue_id for c in state.get_revealed_clues()].
-    + Duyệt từng cid trong bản sao của kept_clue_ids: tạo tập mệnh đề thử nghiệm gồm kb.unit_clauses + các mệnh đề trong kb.clue_clause_map[k] với mọi k in kept_clue_ids if k != cid.
-    + Giải với assumptions=[-forced_lit].
-    + Nếu kết quả vẫn là UNSAT (không cần cid vẫn chứng minh được) -> xóa cid khỏi kept_clue_ids.
-    + Nếu kết quả chuyển sang SAT -> giữ cid lại.
-    Tập hợp các ô tham chiếu của kept_clue_ids qua encoder.get_referenced_cells(...) và trả về HintResponse.
-"""
+class HintService:
+    """Sinh gợi ý tất định kèm tập manh mối chứng minh tối thiểu cho bước đi tiếp theo.
+
+    Parameters
+    ----------
+    encoder : ICNFEncoderModule
+        Bộ mã hóa CNF và trích xuất ô tham chiếu cho các manh mối.
+    solver : IDPLLSolverModule
+        Bộ giải SAT dùng để rút gọn tập manh mối hỗ trợ bằng thuật toán Deletion MUS.
+    classifier : EntailmentClassifier
+        Bộ phân loại hệ quả logic dùng để tìm ô đầu tiên bị ép trạng thái.
+
+    Attributes
+    ----------
+    encoder : ICNFEncoderModule
+        Module mã hóa CNF đang sử dụng.
+    solver : IDPLLSolverModule
+        Module giải SAT đang sử dụng.
+    classifier : EntailmentClassifier
+        Module phân loại hệ quả logic đang sử dụng.
+    """
+
+    def __init__(
+        self,
+        encoder: ICNFEncoderModule,
+        solver: IDPLLSolverModule,
+        classifier: EntailmentClassifier,
+    ) -> None:
+        """Khởi tạo dịch vụ gợi ý nước đi.
+
+        Parameters
+        ----------
+        encoder : ICNFEncoderModule
+            Bộ mã hóa CNF và truy xuất ô tham chiếu.
+        solver : IDPLLSolverModule
+            Bộ giải SAT phục vụ tìm tập con không thỏa mãn tối thiểu (MUS).
+        classifier : EntailmentClassifier
+            Bộ phân loại trạng thái các ô chưa lật.
+        """
+        self.encoder = encoder
+        self.solver = solver
+        self.classifier = classifier
+
+    def get_hint(self, state: PublicKnowledgeState) -> HintResponse:
+        """Tìm ô đầu tiên bị ép theo thứ tự Row-Major và rút gọn tập manh mối chứng minh tối thiểu.
+
+        Loại bỏ các manh mối `FLAVOR`, áp dụng Deletion MUS để thu `supporting_clue_ids`
+        và tổng hợp danh sách `referenced_cells` tương ứng.
+
+        Parameters
+        ----------
+        state : PublicKnowledgeState
+            Trạng thái công khai hiện tại của bàn chơi.
+
+        Returns
+        -------
+        HintResponse
+            Kết quả gợi ý gồm ô mục tiêu, trạng thái suy luận, tập manh mối tối thiểu và thống kê DPLL.
+
+        Raises
+        ------
+        NotImplementedError
+            Hàm khung chưa được cài đặt.
+        """
+        raise NotImplementedError("HintService.get_hint")
