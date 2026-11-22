@@ -1,7 +1,9 @@
 # Điều phối vòng lặp suy luận logic từng bước và tự động giải toàn màn chơi.
 
+import time
 
-from common.enums import LoopTerminalState
+from common.enums import LoopTerminalState, VerdictStatus
+from common.exceptions import SolverTimeoutError
 from common.interfaces import ICNFEncoderModule, IGameEngine, ILogicAgentModule
 from common.models import DPLLStats, DeductionTraceStep
 
@@ -51,6 +53,7 @@ class DeductionRunner:
         self.encoder = encoder
         self.agent = agent
         self._step_counter = 0
+        self._last_step_stats = DPLLStats()
 
     def step_once(
         self, deadline: float | None = None
@@ -75,10 +78,61 @@ class DeductionRunner:
         ------
         SolverTimeoutError
             Nếu vượt quá `deadline` trong quá trình phân loại.
-        NotImplementedError
-            Hàm khung chưa được cài đặt.
         """
-        raise NotImplementedError("DeductionRunner.step_once")
+        step_stats = DPLLStats()
+        self._last_step_stats = step_stats
+
+        if self.engine.is_solved():
+            return None, LoopTerminalState.SOLVED
+
+        if deadline is not None and time.perf_counter() > deadline:
+            raise SolverTimeoutError("DeductionRunner exceeded deadline before step.")
+
+        state = self.engine.get_public_state()
+        unsolved_cells = state.get_unsolved_cells()
+        if not unsolved_cells:
+            return None, LoopTerminalState.SOLVED
+
+        kb = self.encoder.build_knowledge_base(state)
+        active_clue_ids = [clue.clue_id for clue in state.get_revealed_clues()]
+
+        for idx, cid in enumerate(unsolved_cells):
+            if deadline is not None and time.perf_counter() > deadline:
+                raise SolverTimeoutError(f"DeductionRunner exceeded deadline at cell {cid}.")
+
+            cls_res = self.agent.classify_character(
+                state,
+                cid,
+                precomputed_kb=kb,
+                check_kb_consistency=(idx == 0),
+                deadline=deadline,
+            )
+            step_stats.merge(cls_res.stats)
+
+            if cls_res.status == VerdictStatus.INCONSISTENT:
+                return None, LoopTerminalState.INCONSISTENT_KB
+
+            if cls_res.status in (VerdictStatus.CRIMINAL, VerdictStatus.INNOCENT):
+                new_clue = self.engine.apply_forced_verdict(cid, cls_res.status)
+                newly_revealed_clue_id = (
+                    None
+                    if new_clue is None
+                    else (new_clue if isinstance(new_clue, str) else new_clue.clue_id)
+                )
+
+                self._step_counter += 1
+                trace_step = DeductionTraceStep(
+                    step_number=self._step_counter,
+                    active_clue_ids=active_clue_ids,
+                    target_cell=cid,
+                    sat_queries=list(cls_res.sat_queries_log),
+                    verdict=cls_res.status,
+                    newly_revealed_clue_id=newly_revealed_clue_id,
+                    step_stats=step_stats,
+                )
+                return trace_step, None
+
+        return None, LoopTerminalState.STUCK_AMBIGUOUS
 
     def run_all(
         self, timeout_sec: float | None = None
@@ -94,10 +148,26 @@ class DeductionRunner:
         -------
         tuple[LoopTerminalState, list[DeductionTraceStep], DPLLStats]
             Bộ gồm trạng thái kết thúc, danh sách vết từng bước và tổng thống kê DPLL.
-
-        Raises
-        ------
-        NotImplementedError
-            Hàm khung chưa được cài đặt.
         """
-        raise NotImplementedError("DeductionRunner.run_all")
+        deadline = (
+            time.perf_counter() + timeout_sec
+            if timeout_sec is not None
+            else None
+        )
+        traces: list[DeductionTraceStep] = []
+        total_stats = DPLLStats()
+
+        while True:
+            try:
+                trace_step, terminal_state = self.step_once(deadline=deadline)
+            except SolverTimeoutError:
+                total_stats.merge(self._last_step_stats)
+                return LoopTerminalState.TIMEOUT, traces, total_stats
+
+            total_stats.merge(self._last_step_stats)
+
+            if terminal_state is not None:
+                return terminal_state, traces, total_stats
+
+            if trace_step is not None:
+                traces.append(trace_step)
