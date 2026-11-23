@@ -113,21 +113,22 @@ Số lần gọi SAT tối đa của một lần gợi ý là $1 + 2|U| + |R_{\t
 - **Bộ 10 màn chơi cố định (`docs/experiments/puzzles/`):** gồm 4 màn từ bộ `levels.rar` của nhóm (`3x3_202611227`, `3x4_202611324`, `4x4_202611421`, `5x5_202611518`) và 6 màn bổ sung sinh từ `frontend/scripts/generate_levels.ts` (seed `202611230`, `202611235`). Tổng cộng có 3 màn $3 \times 3$, 2 màn $3 \times 4$, 3 màn $4 \times 4$ và 2 màn $5 \times 5$ (stress case), bao phủ các loại vùng `ROW`, `COL`, `NEIGHBORS`, `COMMON_NEIGHBORS`, `PROFESSION`.
 - **3 trường hợp biên:** `edge-ambiguous-3x3` (nhiều nghiệm, dừng ở `STUCK_AMBIGUOUS`), `edge-corrupt-input` (JSON lỗi, ghi nhận `ERROR`), và `edge-timeout-5x5` (chạy màn $5 \times 5$ với giới hạn $10^{-6}\text{ s}$ để kiểm tra ghi nhận `TIMEOUT`). Các ca này đều được giữ lại trong bảng kết quả và file CSV.
 - **Quy trình chạy:** Mỗi màn trong bộ cố định chạy 1 lượt warm-up rồi đo lặp 3 lần liên tiếp trên cùng máy (`Python 3.14.0`, `macOS arm64`, `timeout = 60s`). Thời gian báo cáo là trung vị (median); các bộ đếm cấu trúc được kiểm tra khớp tuyệt đối giữa cả 3 lần chạy (`Stable = True`).
+- **Nguồn kết quả cuối:** Chạy lại sau khi PR #6, #7 và #8 đã được merge. `environment.json` ghi commit `f52a6d2d519be88cf0849c7193be893e7240c478` và `working_tree_dirty_before_run = false`.
 
 ### 2.2. Kết quả trên 10 màn chơi cố định
 
 | Puzzle | Board | State | Unique | Semantic | Vars (P/A) | Clauses | Steps | SAT | Dec | Prop | Back | Median (ms) | Stable |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| `3x3-202611227` | 3×3 | `SOLVED` | True | True | 9/0 | 48 | 8 | 33 | 0 | 231 | 0 | 2.48 | True |
-| `3x3-541031772` | 3×3 | `SOLVED` | True | True | 9/0 | 86 | 8 | 44 | 4 | 306 | 0 | 3.22 | True |
-| `3x3-572081302` | 3×3 | `SOLVED` | True | True | 9/0 | 70 | 8 | 39 | 0 | 244 | 0 | 2.93 | True |
-| `3x4-202611324` | 3×4 | `SOLVED` | True | True | 12/0 | 211 | 11 | 70 | 58 | 610 | 0 | 9.14 | True |
-| `3x4-615524339` | 3×4 | `SOLVED` | True | True | 12/0 | 171 | 11 | 58 | 0 | 460 | 0 | 6.01 | True |
-| `4x4-202611421` | 4×4 | `SOLVED` | True | True | 16/0 | 121 | 15 | 131 | 41 | 1537 | 3 | 14.79 | True |
-| `4x4-215542722` | 4×4 | `SOLVED` | True | True | 16/0 | 116 | 15 | 102 | 0 | 1050 | 0 | 11.02 | True |
-| `4x4-860727943` | 4×4 | `SOLVED` | True | True | 16/0 | 200 | 15 | 118 | 101 | 1114 | 0 | 13.73 | True |
-| `5x5-202611518` | 5×5 | `SOLVED` | True | True | 25/0 | 565 | 24 | 242 | 477 | 3960 | 3 | 176.92 | True |
-| `5x5-276594025` | 5×5 | `SOLVED` | True | True | 25/0 | 948 | 24 | 185 | 235 | 3002 | 0 | 108.59 | True |
+| `3x3-202611227` | 3×3 | `SOLVED` | True | True | 9/0 | 48 | 8 | 33 | 0 | 231 | 0 | 1.24 | True |
+| `3x3-541031772` | 3×3 | `SOLVED` | True | True | 9/0 | 86 | 8 | 44 | 4 | 306 | 0 | 1.66 | True |
+| `3x3-572081302` | 3×3 | `SOLVED` | True | True | 9/0 | 70 | 8 | 39 | 0 | 244 | 0 | 1.50 | True |
+| `3x4-202611324` | 3×4 | `SOLVED` | True | True | 12/0 | 211 | 11 | 70 | 58 | 610 | 0 | 4.90 | True |
+| `3x4-615524339` | 3×4 | `SOLVED` | True | True | 12/0 | 171 | 11 | 58 | 0 | 460 | 0 | 3.05 | True |
+| `4x4-202611421` | 4×4 | `SOLVED` | True | True | 16/0 | 121 | 15 | 131 | 41 | 1537 | 3 | 7.81 | True |
+| `4x4-215542722` | 4×4 | `SOLVED` | True | True | 16/0 | 116 | 15 | 102 | 0 | 1050 | 0 | 5.59 | True |
+| `4x4-860727943` | 4×4 | `SOLVED` | True | True | 16/0 | 200 | 15 | 118 | 101 | 1114 | 0 | 7.05 | True |
+| `5x5-202611518` | 5×5 | `SOLVED` | True | True | 25/0 | 565 | 24 | 242 | 477 | 3960 | 3 | 102.20 | True |
+| `5x5-276594025` | 5×5 | `SOLVED` | True | True | 25/0 | 948 | 24 | 185 | 235 | 3002 | 0 | 59.76 | True |
 
 *`Clauses` là số mệnh đề CNF của cơ sở tri thức cuối khi mọi thẻ đã mở; `SAT`, `Dec`, `Prop`, `Back` là tổng của Uniqueness Audit và Deduction Loop.*
 
@@ -135,24 +136,24 @@ Số lần gọi SAT tối đa của một lần gợi ý là $1 + 2|U| + |R_{\t
 
 | Puzzle | Board | Audit SAT | Audit Dec | Audit Prop | Audit Back | Audit (ms) | Ded SAT | Ded Dec | Ded Prop | Ded Back | Ded (ms) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `3x3-202611227` | 3×3 | 2 | 0 | 18 | 0 | 0.32 | 31 | 0 | 213 | 0 | 1.68 |
-| `3x3-541031772` | 3×3 | 2 | 0 | 18 | 0 | 0.46 | 42 | 4 | 288 | 0 | 2.30 |
-| `3x3-572081302` | 3×3 | 2 | 0 | 18 | 0 | 0.39 | 37 | 0 | 226 | 0 | 2.13 |
-| `3x4-202611324` | 3×4 | 2 | 0 | 24 | 0 | 0.98 | 68 | 58 | 586 | 0 | 7.45 |
-| `3x4-615524339` | 3×4 | 2 | 0 | 24 | 0 | 0.84 | 56 | 0 | 436 | 0 | 4.41 |
-| `4x4-202611421` | 4×4 | 2 | 0 | 32 | 0 | 0.90 | 129 | 41 | 1505 | 3 | 12.95 |
-| `4x4-215542722` | 4×4 | 2 | 0 | 32 | 0 | 0.88 | 100 | 0 | 1018 | 0 | 9.20 |
-| `4x4-860727943` | 4×4 | 2 | 0 | 32 | 0 | 1.27 | 116 | 101 | 1082 | 0 | 11.45 |
-| `5x5-202611518` | 5×5 | 2 | 0 | 50 | 0 | 4.29 | 240 | 477 | 3910 | 3 | 170.63 |
-| `5x5-276594025` | 5×5 | 2 | 0 | 50 | 0 | 6.58 | 183 | 235 | 2952 | 0 | 99.94 |
+| `3x3-202611227` | 3×3 | 2 | 0 | 18 | 0 | 0.18 | 31 | 0 | 213 | 0 | 0.85 |
+| `3x3-541031772` | 3×3 | 2 | 0 | 18 | 0 | 0.26 | 42 | 4 | 288 | 0 | 1.23 |
+| `3x3-572081302` | 3×3 | 2 | 0 | 18 | 0 | 0.23 | 37 | 0 | 226 | 0 | 1.10 |
+| `3x4-202611324` | 3×4 | 2 | 0 | 24 | 0 | 0.57 | 68 | 58 | 586 | 0 | 4.08 |
+| `3x4-615524339` | 3×4 | 2 | 0 | 24 | 0 | 0.49 | 56 | 0 | 436 | 0 | 2.32 |
+| `4x4-202611421` | 4×4 | 2 | 0 | 32 | 0 | 0.53 | 129 | 41 | 1505 | 3 | 6.98 |
+| `4x4-215542722` | 4×4 | 2 | 0 | 32 | 0 | 0.47 | 100 | 0 | 1018 | 0 | 4.82 |
+| `4x4-860727943` | 4×4 | 2 | 0 | 32 | 0 | 0.70 | 116 | 101 | 1082 | 0 | 6.04 |
+| `5x5-202611518` | 5×5 | 2 | 0 | 50 | 0 | 2.30 | 240 | 477 | 3910 | 3 | 99.28 |
+| `5x5-276594025` | 5×5 | 2 | 0 | 50 | 0 | 3.54 | 183 | 235 | 2952 | 0 | 55.57 |
 
 ### 2.4. Các trường hợp biên (Ambiguous / Error / Timeout)
 
 | Case | State | Unique | Complete | Steps | SAT | Time (ms) | Chi tiết |
 |---|---|---|---|---:|---:|---:|---|
-| `edge-ambiguous-3x3` | `STUCK_AMBIGUOUS` | False | True | 0 | 19 | 0.36 | Dừng an toàn khi không có ô nào bị ép |
-| `edge-corrupt-input` | `ERROR` | False | False | 0 | 0 | 0.05 | `InvalidClueError`: file JSON không hợp lệ |
-| `edge-timeout-5x5` | `TIMEOUT` | False | False | 0 | 0 | 0.99 | Hết thời gian cho phép ($10^{-6}\text{ s}$) |
+| `edge-ambiguous-3x3` | `STUCK_AMBIGUOUS` | False | True | 0 | 19 | 0.24 | Dừng an toàn khi không có ô nào bị ép |
+| `edge-corrupt-input` | `ERROR` | False | False | 0 | 0 | 0.04 | `JSONDecodeError`: file JSON không hợp lệ |
+| `edge-timeout-5x5` | `TIMEOUT` | False | False | 0 | 0 | 0.27 | Hết thời gian cho phép ($10^{-6}\text{ s}$) |
 
 ### 2.5. Biểu đồ
 
@@ -164,14 +165,14 @@ Số lần gọi SAT tối đa của một lần gợi ý là $1 + 2|U| + |R_{\t
 
 **Nhận xét:**
 - Cả 10 màn cố định đều giải hoàn chỉnh mà không đoán (`SOLVED`, `Unique = True`, `Semantic = True`), số bước suy luận đúng bằng $W \times H - 1$ (8, 11, 15 và 24 bước). Các bộ đếm cấu trúc hoàn toàn giống nhau qua 3 lần chạy.
-- Khi kích thước lưới tăng từ $3 \times 3$ lên $5 \times 5$, số mệnh đề CNF tăng từ $48\text{–}86$ lên $565\text{–}948$, số lời gọi SAT tăng từ $33\text{–}44$ lên $185\text{–}242$, và thời gian trung vị tăng từ khoảng $2.5\text{–}3.2\text{ ms}$ lên $108.6\text{–}176.9\text{ ms}$.
-- Uniqueness Audit chỉ tốn đúng 2 lần gọi SAT và 0 decisions/backtracks (dưới 7% tổng thời gian ở $5 \times 5$) vì tập manh mối đầy đủ rất chặt nên Unit Propagation suy trực tiếp ra nghiệm. Ngược lại, Deduction Loop chiếm 80–96% tổng thời gian do ở các bước đầu $KB_t$ còn ít ràng buộc, dẫn tới nhiều bước phân nhánh (tối đa 477 decisions) và quay lui (3 backtracks ở `4x4-202611421` và `5x5-202611518`).
-- So sánh hai màn $5 \times 5$: `5x5-276594025` có nhiều mệnh đề hơn `5x5-202611518` (948 so với 565) nhưng giải nhanh hơn ($108.59\text{ ms}$ so với $176.92\text{ ms}$), ít truy vấn SAT hơn (185 so với 242) và không cần backtrack. Điều này cho thấy khả năng lan truyền đơn vị ở các bước đầu ảnh hưởng đến thời gian giải rõ hơn số lượng mệnh đề đơn thuần.
+- Khi kích thước lưới tăng từ $3 \times 3$ lên $5 \times 5$, số mệnh đề CNF tăng từ $48\text{–}86$ lên $565\text{–}948$, số lời gọi SAT tăng từ $33\text{–}44$ lên $185\text{–}242$, và thời gian trung vị tăng từ khoảng $1.24\text{–}1.66\text{ ms}$ lên $59.76\text{–}102.20\text{ ms}$.
+- Uniqueness Audit chỉ tốn đúng 2 lần gọi SAT và 0 decisions/backtracks (dưới 6% tổng thời gian ở $5 \times 5$) vì tập manh mối đầy đủ rất chặt nên Unit Propagation suy trực tiếp ra nghiệm. Ngược lại, Deduction Loop chiếm trên 90% tổng thời gian ở hai stress case do ở các bước đầu $KB_t$ còn ít ràng buộc, dẫn tới nhiều bước phân nhánh (tối đa 477 decisions) và quay lui (3 backtracks ở `4x4-202611421` và `5x5-202611518`).
+- So sánh hai màn $5 \times 5$: `5x5-276594025` có nhiều mệnh đề hơn `5x5-202611518` (948 so với 565) nhưng giải nhanh hơn ($59.76\text{ ms}$ so với $102.20\text{ ms}$), ít truy vấn SAT hơn (185 so với 242) và không cần backtrack. Điều này cho thấy khả năng lan truyền đơn vị ở các bước đầu ảnh hưởng đến thời gian giải rõ hơn số lượng mệnh đề đơn thuần.
 
 **Hạn chế:**
 - Tập 10 màn đủ minh họa xu hướng từ $3 \times 3$ đến $5 \times 5$, nhưng chưa đủ lớn để khái quát hiệu năng trung bình trên mọi phân bố màn chơi.
 - Mã hóa cardinality tổ hợp trực tiếp giữ `num_aux_vars = 0`, tuy nhiên số mệnh đề tăng nhanh theo $\binom{|R|}{k+1}$ khi kích thước vùng lớn (như `5x5-276594025` lên tới 948 clauses).
-- Khi toàn bộ các module 4.1–4.3 được hợp nhất hoàn chỉnh vào `main`, cần chạy lại `python3 scripts/run_experiments_4_5.py --repetitions 3` để cập nhật số liệu cuối cùng trước khi xuất PDF.
+- Kết quả này đã được chạy lại sau khi các module 4.1–4.3 được merge. Chỉ cần chạy lại nếu code, puzzle set hoặc môi trường đo thay đổi trước khi xuất PDF.
 
 ### 2.7. Lệnh chạy lại thực nghiệm và kiểm thử
 
