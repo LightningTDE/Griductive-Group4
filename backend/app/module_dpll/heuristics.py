@@ -1,7 +1,6 @@
 # Cung cấp chiến lược chọn biến phân nhánh (Branching) cho bộ giải DPLL.
 
 
-
 class VariableSelector:
     # Chọn biến chưa được gán để thực hiện phân nhánh trong cây tìm kiếm DPLL.
 
@@ -12,6 +11,10 @@ class VariableSelector:
         num_vars: int,
     ) -> int | None:
         """Chọn một biến thuộc `1..num_vars` chưa nằm trong `assignment` để phân nhánh.
+
+        Chọn biến có chỉ số nhỏ nhất trong số các biến còn xuất hiện trong `clauses`
+        (tất định). Biến không còn xuất hiện trong mệnh đề nào bị bỏ qua vì phân nhánh
+        trên chúng chỉ làm nhân đôi công việc mà không đổi kết quả.
 
         Parameters
         ----------
@@ -25,11 +28,12 @@ class VariableSelector:
         Returns
         -------
         int | None
-            Chỉ số biến nguyên dương tiếp theo cần phân nhánh, hoặc `None` nếu mọi biến đã gán.
-
-        Raises
-        ------
-        NotImplementedError
-            Hàm khung chưa được cài đặt.
+            Chỉ số biến nguyên dương tiếp theo cần phân nhánh, hoặc `None` nếu không còn biến nào.
         """
-        raise NotImplementedError("VariableSelector.select_unassigned_var")
+        candidates = {
+            abs(lit)
+            for clause in clauses
+            for lit in clause
+            if 1 <= abs(lit) <= num_vars and abs(lit) not in assignment
+        }
+        return min(candidates) if candidates else None
