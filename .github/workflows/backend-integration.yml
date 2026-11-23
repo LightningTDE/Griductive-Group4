@@ -1,0 +1,126 @@
+name: Backend Integration & Frontend Random Level Cross-Check
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "backend/app/api.py"
+      - "backend/app/main.py"
+      - "backend/tests/test_integration.py"
+      - ".github/workflows/backend-integration.yml"
+  pull_request:
+    paths:
+      - "backend/app/api.py"
+      - "backend/app/main.py"
+      - "backend/tests/test_integration.py"
+      - ".github/workflows/backend-integration.yml"
+  workflow_dispatch:
+    inputs:
+      levels:
+        description: "Comma-separated levels to generate from Frontend (e.g. 3x3,3x4,4x4,5x5)"
+        required: false
+        default: "3x3,3x4,4x4,5x5"
+        type: string
+      count_per_level:
+        description: "Number of random puzzles per level"
+        required: false
+        default: "1"
+        type: string
+      seed:
+        description: "Optional base seed (leave empty for fresh random seeds)"
+        required: false
+        default: ""
+        type: string
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api-health-and-policy:
+    name: Full Policy Check & FastAPI Health Smoke
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup uv and Python 3.14
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.14"
+          enable-cache: true
+
+      - name: Sync Python dependencies
+        run: uv sync
+
+      - name: Compile all backend modules
+        run: uv run python -m compileall -q backend/app
+
+      - name: Verify full architecture rules
+        run: uv run python backend/tests/check_project_rules.py --scope all
+
+      - name: Smoke test /api/health
+        run: uv run pytest backend/tests/test_integration.py -k test_api_health_endpoint -v
+
+  random-levels-cross-check:
+    name: Cross-Check All 5 Modules with Random Frontend Puzzles
+    runs-on: ubuntu-latest
+    needs: api-health-and-policy
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Setup uv and Python 3.14
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.14"
+          enable-cache: true
+
+      - name: Install Frontend & Backend dependencies
+        run: |
+          npm --prefix frontend ci
+          uv sync
+
+      - name: Generate random test puzzles via Frontend generator
+        env:
+          GEN_LEVELS: ${{ inputs.levels || '3x3,3x4,4x4,5x5' }}
+          GEN_COUNT: ${{ inputs.count_per_level || '1' }}
+          GEN_SEED: ${{ inputs.seed || '' }}
+        run: |
+          SEED_ARGS=""
+          if [ -n "$GEN_SEED" ]; then
+            SEED_ARGS="--seed $GEN_SEED"
+          fi
+          npm --prefix frontend run generate:levels -- \
+            --out ../tmp_random_levels \
+            --levels "$GEN_LEVELS" \
+            --count "$GEN_COUNT" \
+            $SEED_ARGS
+
+          echo "### Generated Random Test Seeds" >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat tmp_random_levels/seeds.manifest >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Run full integration & cross-check tests against random puzzles
+        env:
+          GRIDUCTIVE_TEST_LEVELS_DIR: tmp_random_levels
+        run: uv run pytest backend/tests/test_integration.py -v
+
+      - name: Upload generated random levels (for reproducing any failure)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: random-integration-levels
+          path: tmp_random_levels
+          retention-days: 7

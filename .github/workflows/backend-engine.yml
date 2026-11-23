@@ -1,0 +1,53 @@
+name: Backend Module - Engine (4.1)
+
+on:
+  push:
+    paths:
+      - "backend/app/engine/**"
+      - "backend/app/common/**"
+      - "backend/tests/test_engine.py"
+      - "backend/tests/check_project_rules.py"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/backend-engine.yml"
+  pull_request:
+    paths:
+      - "backend/app/engine/**"
+      - "backend/app/common/**"
+      - "backend/tests/test_engine.py"
+      - "backend/tests/check_project_rules.py"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/backend-engine.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-engine:
+    name: Verify Engine & Information Hiding
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup uv and Python 3.14
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.14"
+          enable-cache: true
+
+      - name: Sync Python dependencies
+        run: uv sync
+
+      - name: Compile check
+        run: uv run python -m compileall -q backend/app/common backend/app/engine
+
+      - name: Verify project architecture rules
+        run: uv run python backend/tests/check_project_rules.py --scope engine
+
+      - name: Run Engine unit tests
+        run: uv run pytest backend/tests/test_engine.py -v
