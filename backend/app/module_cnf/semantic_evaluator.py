@@ -1,34 +1,15 @@
 # Đánh giá ngữ nghĩa trực tiếp của từng loại manh mối độc lập với bộ mã hóa CNF.
 
 
-from operator import eq, ge, gt, le, lt, ne
-
-from common.enums import ClueType, CompareOperator, VerdictStatus
-from common.exceptions import InvalidClueError
-from common.models import Clue, RegionSpec
-
-from .region_resolver import RegionResolver
-
-
-_CARD_STATUSES = (VerdictStatus.CRIMINAL, VerdictStatus.INNOCENT)
-_COMPARISONS = {
-    CompareOperator.EQ: eq,
-    CompareOperator.NE: ne,
-    CompareOperator.GT: gt,
-    CompareOperator.GE: ge,
-    CompareOperator.LT: lt,
-    CompareOperator.LE: le,
-}
+from common.enums import VerdictStatus
+from common.models import Clue
 
 
 class SemanticEvaluator:
     # Kiểm định giá trị đúng sai trực tiếp của `Clue` trên một phép gán đầy đủ.
 
-    def __init__(self) -> None:
-        self._resolver = RegionResolver()
-
+    @staticmethod
     def evaluate(
-        self,
         clue: Clue,
         complete_assignment: dict[str, VerdictStatus],
         grid_size: int,
@@ -60,118 +41,8 @@ class SemanticEvaluator:
         Raises
         ------
         InvalidClueError
-            Nếu loại manh mối, tham số đi kèm hoặc phép gán không hợp lệ.
+            Nếu loại manh mối hoặc tham số đi kèm không hợp lệ.
+        NotImplementedError
+            Hàm khung chưa được cài đặt.
         """
-        kind = clue.clue_type
-        if not isinstance(kind, ClueType):
-            raise InvalidClueError(f"Unsupported clue type: {kind!r}")
-        if kind == ClueType.FLAVOR:
-            return True
-
-        assignment = {
-            cell: self._cell_status(complete_assignment, cell) for cell in ordered_cells
-        }
-
-        if kind == ClueType.FACT:
-            (status,) = self._target_statuses(clue, assignment, 1)
-            if clue.fact_status not in _CARD_STATUSES:
-                raise InvalidClueError("FACT requires a CRIMINAL or INNOCENT fact_status")
-            return status == clue.fact_status
-
-        if kind in (ClueType.SAME, ClueType.DIFFERENT):
-            left, right = self._target_statuses(clue, assignment, 2)
-            return left == right if kind == ClueType.SAME else left != right
-
-        trait = clue.target_trait
-        if trait not in _CARD_STATUSES:
-            raise InvalidClueError(f"Invalid target trait: {trait!r}")
-
-        if kind == ClueType.EXACTLY_ONE_GROUP:
-            k = self._required_count(clue)
-            return sum(
-                sum(self._cell_status(assignment, cell) == trait for cell in group) == k
-                for group in clue.subset_groups
-            ) == 1
-
-        region_cells = self._resolve_region(clue.region, grid_size, ordered_cells, professions)
-        matches = [cell for cell in region_cells if assignment[cell] == trait]
-        count = len(matches)
-
-        match kind:
-            case ClueType.EXACTLY:
-                return count == self._required_count(clue)
-            case ClueType.AT_LEAST:
-                return count >= self._required_count(clue)
-            case ClueType.AT_MOST:
-                return count <= self._required_count(clue)
-            case ClueType.PARITY:
-                if type(clue.parity_val) is not int or clue.parity_val not in (0, 1):
-                    raise InvalidClueError("PARITY requires parity_val of 0 or 1")
-                return count % 2 == clue.parity_val
-            case ClueType.BOTH_NEIGHBORS:
-                return count == 2 and self._resolver.are_adjacent_8(*matches)
-            case ClueType.CONNECTED:
-                return self._is_connected(matches)
-            case ClueType.IS_ONE_OF:
-                (status,) = self._target_statuses(clue, assignment, 1)
-                k = self._required_count(clue)
-                return clue.target_cells[0] in region_cells and status == trait and count == k
-            case ClueType.COMPARE_REGION | ClueType.SHARE_COUNT:
-                other_cells = self._resolve_region(
-                    clue.secondary_region, grid_size, ordered_cells, professions
-                )
-                if kind == ClueType.SHARE_COUNT:
-                    return len(set(matches).intersection(other_cells)) == self._required_count(clue)
-
-                compare_op = clue.compare_op
-                if not isinstance(compare_op, CompareOperator):
-                    raise InvalidClueError(f"Invalid comparison operator: {clue.compare_op!r}")
-                other_count = sum(assignment[cell] == trait for cell in other_cells)
-                return _COMPARISONS[compare_op](count, other_count)
-
-        raise InvalidClueError(f"Unsupported clue type: {kind!r}")
-
-    def _cell_status(self, assignment: dict[str, VerdictStatus], cell: str) -> VerdictStatus:
-        status = assignment.get(cell)
-        if status is None or status not in _CARD_STATUSES:
-            raise InvalidClueError(f"Cell {cell!r} requires a CRIMINAL or INNOCENT assignment")
-        return status
-
-    def _target_statuses(
-        self, clue: Clue, assignment: dict[str, VerdictStatus], expected_count: int
-    ) -> list[VerdictStatus]:
-        if len(clue.target_cells) != expected_count:
-            raise InvalidClueError(f"{clue.clue_type.value} requires {expected_count} target cells")
-        return [self._cell_status(assignment, cell) for cell in clue.target_cells]
-
-    def _required_count(self, clue: Clue) -> int:
-        if type(clue.count_k) is not int:
-            raise InvalidClueError(f"{clue.clue_type.value} requires an integer count_k")
-        return clue.count_k
-
-    def _resolve_region(
-        self,
-        region: RegionSpec | None,
-        grid_size: int,
-        ordered_cells: list[str],
-        professions: dict[str, str] | None,
-    ) -> list[str]:
-        if region is None:
-            raise InvalidClueError("Missing region")
-        return self._resolver.resolve(region, grid_size, ordered_cells, professions)
-
-    def _is_connected(self, cells: list[str]) -> bool:
-        if len(cells) <= 1:
-            return True
-
-        remaining = set(cells[1:])
-        pending = [cells[0]]
-        while pending and remaining:
-            cell = pending.pop()
-            adjacent = {
-                other for other in remaining if self._resolver.are_adjacent_4(cell, other)
-            }
-            remaining.difference_update(adjacent)
-            pending.extend(adjacent)
-
-        return not remaining
+        raise NotImplementedError("SemanticEvaluator.evaluate")
