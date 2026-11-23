@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import platform
 import statistics
+import subprocess
 import sys
 import tempfile
 from typing import Any
@@ -17,6 +18,20 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 APP_DIR = ROOT / "backend" / "app"
+
+
+def _git_provenance() -> tuple[str | None, bool | None]:
+    # Ghi nhận commit hiện tại và trạng thái working tree trước khi chạy đo.
+    try:
+        sha = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+        ).strip()
+        status = subprocess.check_output(
+            ["git", "status", "--porcelain"], cwd=ROOT, text=True
+        )
+        return sha, bool(status.strip())
+    except (OSError, subprocess.CalledProcessError):
+        return None, None
 
 
 def _setup_sys_path(pipeline_dir: Path | None) -> None:
@@ -199,6 +214,7 @@ def main() -> None:
     parser.add_argument("--timeout-sec", type=float, default=60.0)
     parser.add_argument("--pipeline-dir", type=Path, default=None)
     args = parser.parse_args()
+    git_sha, working_tree_dirty_before_run = _git_provenance()
 
     if args.repetitions < 1 or args.timeout_sec <= 0:
         raise SystemExit("repetitions và timeout-sec phải lớn hơn 0")
@@ -422,6 +438,8 @@ def main() -> None:
 
     env_info = {
         "generated_at": datetime.now().astimezone().isoformat(),
+        "git_sha": git_sha,
+        "working_tree_dirty_before_run": working_tree_dirty_before_run,
         "python": sys.version.split()[0],
         "platform": platform.platform(),
         "cpu": platform.machine(),
