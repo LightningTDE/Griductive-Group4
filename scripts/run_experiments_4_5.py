@@ -93,8 +93,8 @@ def _build_edge_cases(stress_5x5_path: Path) -> list[tuple[str, dict[str, Any] |
 
 def _render_scaling_svg(summary: list[dict[str, Any]], out_path: Path) -> None:
     # Biểu đồ cột so sánh số mệnh đề CNF cuối và tổng số lần gọi SAT theo từng màn chơi.
-    width, height = 900, 420
-    ml, mr, mt, mb = 65, 35, 58, 92
+    width, height = 900, 430
+    ml, mr, mt, mb = 65, 35, 58, 102
     pw, ph = width - ml - mr, height - mt - mb
 
     max_val = max(max(int(r["num_clauses_final"]), int(r["sat_calls"])) for r in summary)
@@ -106,8 +106,8 @@ def _render_scaling_svg(summary: list[dict[str, Any]], out_path: Path) -> None:
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
         '<style>text{font-family:Arial,Helvetica,sans-serif;fill:#1f2937}.t{font-size:15px;font-weight:700}.s{font-size:11px;fill:#6b7280}.a{font-size:10px;fill:#4b5563}.v{font-size:9px;font-weight:600}</style>',
-        '<text x="65" y="26" class="t">So sanh so menh de CNF va tong so truy van SAT</text>',
-        '<text x="65" y="43" class="s">Bo 10 man co dinh (3x3, 3x4, 4x4, 5x5)</text>',
+        '<text x="65" y="26" class="t">So sánh số mệnh đề CNF và tổng số truy vấn SAT</text>',
+        '<text x="65" y="43" class="s">Bộ 10 màn chơi cố định (3×3, 3×4, 4×4, 5×5)</text>',
         f'<rect x="{width - 265}" y="16" width="12" height="12" fill="#2563eb"/>',
         f'<text x="{width - 248}" y="26" class="a">CNF Clauses</text>',
         f'<rect x="{width - 145}" y="16" width="12" height="12" fill="#f59e0b"/>',
@@ -145,7 +145,7 @@ def _render_scaling_svg(summary: list[dict[str, Any]], out_path: Path) -> None:
 def _render_runtime_svg(summary: list[dict[str, Any]], out_path: Path) -> None:
     # Biểu đồ ngang biểu diễn thời gian trung vị (ms) tách theo Audit và Deduction Loop.
     width, row_h = 900, 32
-    ml, mr, mt, mb = 155, 110, 62, 42
+    ml, mr, mt, mb = 155, 110, 62, 56
     pw, ph = width - ml - mr, row_h * len(summary)
     height = mt + ph + mb
 
@@ -156,8 +156,8 @@ def _render_runtime_svg(summary: list[dict[str, Any]], out_path: Path) -> None:
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
         '<style>text{font-family:Arial,Helvetica,sans-serif;fill:#1f2937}.t{font-size:15px;font-weight:700}.s{font-size:11px;fill:#6b7280}.a{font-size:10px;fill:#4b5563}.v{font-size:10px;font-weight:600}</style>',
-        '<text x="24" y="26" class="t">Thoi gian chay trung vi (ms): Uniqueness Audit vs Deduction Loop</text>',
-        '<text x="24" y="43" class="s">Trung vi qua 3 lan chay do sau 1 lan warm-up</text>',
+        '<text x="24" y="26" class="t">Thời gian chạy trung vị (ms): Uniqueness Audit vs Deduction Loop</text>',
+        '<text x="24" y="43" class="s">Trung vị qua 3 lần chạy đo sau 1 lần warm-up</text>',
         f'<rect x="{width - 310}" y="16" width="12" height="12" fill="#10b981"/>',
         f'<text x="{width - 293}" y="26" class="a">Uniqueness Audit</text>',
         f'<rect x="{width - 175}" y="16" width="12" height="12" fill="#6366f1"/>',
