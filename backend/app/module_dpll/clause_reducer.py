@@ -1,5 +1,5 @@
+# Gói bộ giải DPLL SAT thuần túy hỗ trợ lan truyền đơn vị và quay lui.
 # Rút gọn công thức CNF khi áp dụng phép gán một literal bằng True.
-
 
 
 class ClauseReducer:
@@ -23,10 +23,19 @@ class ClauseReducer:
         -------
         list[list[int]] | None
             Danh sách mệnh đề đã rút gọn, hoặc `None` nếu xuất hiện mâu thuẫn.
-
-        Raises
-        ------
-        NotImplementedError
-            Hàm khung chưa được cài đặt.
         """
-        raise NotImplementedError("ClauseReducer.apply_literal")
+        reduced: list[list[int]] = []
+        for clause in clauses:
+            if not clause:
+                # Mệnh đề rỗng có sẵn từ đầu cũng là mâu thuẫn.
+                return None
+            if lit in clause:
+                continue  # Mệnh đề đã được thỏa mãn.
+            if -lit in clause:
+                shrunk = [x for x in clause if x != -lit]
+                if not shrunk:
+                    return None  # Mọi literal đều False -> mâu thuẫn.
+                reduced.append(shrunk)
+            else:
+                reduced.append(clause)
+        return reduced
