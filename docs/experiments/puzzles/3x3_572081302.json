@@ -1,0 +1,184 @@
+{
+  "puzzle_id": "3x3-572081302",
+  "level": "3x3",
+  "seed": 572081302,
+  "title": "Griductive 3x3 #572081302",
+  "grid_size": 3,
+  "grid_width": 3,
+  "grid_height": 3,
+  "cells": [
+    {
+      "cell_id": "A1",
+      "name": "Wade",
+      "profession": "Host",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_A1",
+        "owner_cell": "A1",
+        "clue_type": "FLAVOR",
+        "display_text": "The drum brushes are drying. Our opening set may be unusually patient."
+      }
+    },
+    {
+      "cell_id": "B1",
+      "name": "Hannah",
+      "profession": "Manager",
+      "is_initial": true,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_B1",
+        "owner_cell": "B1",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "COL",
+          "col_letter": "B"
+        },
+        "count_k": 3,
+        "target_trait": "INNOCENT",
+        "display_text": "Exactly 3 innocents in column B"
+      }
+    },
+    {
+      "cell_id": "C1",
+      "name": "Pete",
+      "profession": "Pilot",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_C1",
+        "owner_cell": "C1",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "A2"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "B1"
+        },
+        "count_k": 3,
+        "target_trait": "INNOCENT",
+        "display_text": "Kate is one of Hannah's 3 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "A2",
+      "name": "Kate",
+      "profession": "Host",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_A2",
+        "owner_cell": "A2",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "C1"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "C2"
+        },
+        "count_k": 4,
+        "target_trait": "INNOCENT",
+        "display_text": "Pete is one of Tara's 4 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "B2",
+      "name": "Dora",
+      "profession": "Manager",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_B2",
+        "owner_cell": "B2",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "A3"
+        },
+        "count_k": 3,
+        "target_trait": "INNOCENT",
+        "display_text": "Vera has exactly 3 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "C2",
+      "name": "Tara",
+      "profession": "Pilot",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_C2",
+        "owner_cell": "C2",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "PROFESSION",
+          "profession": "Manager"
+        },
+        "count_k": 0,
+        "target_trait": "CRIMINAL",
+        "display_text": "No criminals in Managers"
+      }
+    },
+    {
+      "cell_id": "A3",
+      "name": "Vera",
+      "profession": "Host",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_A3",
+        "owner_cell": "A3",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "A1"
+        },
+        "count_k": 3,
+        "target_trait": "INNOCENT",
+        "display_text": "Wade has exactly 3 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "B3",
+      "name": "Ned",
+      "profession": "Manager",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_B3",
+        "owner_cell": "B3",
+        "clue_type": "BOTH_NEIGHBORS",
+        "region": {
+          "region_type": "PROFESSION",
+          "profession": "Pilot"
+        },
+        "target_trait": "CRIMINAL",
+        "display_text": "Both criminals in Pilots are neighbors"
+      }
+    },
+    {
+      "cell_id": "C3",
+      "name": "Queenie",
+      "profession": "Pilot",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_C3",
+        "owner_cell": "C3",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "A2"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "B3"
+        },
+        "count_k": 3,
+        "target_trait": "INNOCENT",
+        "display_text": "Kate is one of Ned's 3 innocent neighbors"
+      }
+    }
+  ]
+}

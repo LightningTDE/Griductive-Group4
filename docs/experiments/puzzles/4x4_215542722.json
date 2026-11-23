@@ -1,0 +1,312 @@
+{
+  "puzzle_id": "4x4-215542722",
+  "level": "4x4",
+  "seed": 215542722,
+  "title": "Griductive 4x4 #215542722",
+  "grid_size": 4,
+  "grid_width": 4,
+  "grid_height": 4,
+  "cells": [
+    {
+      "cell_id": "A1",
+      "name": "Gus",
+      "profession": "Operator",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_A1",
+        "owner_cell": "A1",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "B1"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "A2"
+        },
+        "count_k": 4,
+        "target_trait": "INNOCENT",
+        "display_text": "Wade is one of Ivy's 4 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "B1",
+      "name": "Wade",
+      "profession": "Pilot",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_B1",
+        "owner_cell": "B1",
+        "clue_type": "FLAVOR",
+        "display_text": "Your ticket includes the music, not a portrait with wet percussion."
+      }
+    },
+    {
+      "cell_id": "C1",
+      "name": "Zane",
+      "profession": "Cook",
+      "is_initial": true,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_C1",
+        "owner_cell": "C1",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "PROFESSION",
+          "profession": "Clerk"
+        },
+        "count_k": 3,
+        "target_trait": "INNOCENT",
+        "display_text": "Exactly 3 innocents in Clerks"
+      }
+    },
+    {
+      "cell_id": "D1",
+      "name": "Hannah",
+      "profession": "Guard",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_D1",
+        "owner_cell": "D1",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "D1"
+        },
+        "count_k": 0,
+        "target_trait": "INNOCENT",
+        "display_text": "Hannah has no innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "A2",
+      "name": "Ivy",
+      "profession": "Clerk",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_A2",
+        "owner_cell": "A2",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "A1"
+        },
+        "count_k": 3,
+        "target_trait": "INNOCENT",
+        "display_text": "Gus has exactly 3 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "B2",
+      "name": "Ada",
+      "profession": "Operator",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_B2",
+        "owner_cell": "B2",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "D1"
+        },
+        "count_k": 3,
+        "target_trait": "CRIMINAL",
+        "display_text": "Hannah has exactly 3 criminal neighbors"
+      }
+    },
+    {
+      "cell_id": "C2",
+      "name": "Dora",
+      "profession": "Pilot",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_C2",
+        "owner_cell": "C2",
+        "clue_type": "FLAVOR",
+        "display_text": "Someone rearranged the sheet music alphabetically by suspicion."
+      }
+    },
+    {
+      "cell_id": "D2",
+      "name": "Tara",
+      "profession": "Cook",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_D2",
+        "owner_cell": "D2",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "B1"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "C1"
+        },
+        "count_k": 3,
+        "target_trait": "INNOCENT",
+        "display_text": "Wade is one of Zane's 3 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "A3",
+      "name": "Owen",
+      "profession": "Guard",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_A3",
+        "owner_cell": "A3",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "PROFESSION",
+          "profession": "Cook"
+        },
+        "count_k": 0,
+        "target_trait": "INNOCENT",
+        "display_text": "No innocents in Cooks"
+      }
+    },
+    {
+      "cell_id": "B3",
+      "name": "Xena",
+      "profession": "Clerk",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_B3",
+        "owner_cell": "B3",
+        "clue_type": "FLAVOR",
+        "display_text": "Your ticket includes the music, not a portrait with wet percussion."
+      }
+    },
+    {
+      "cell_id": "C3",
+      "name": "Uma",
+      "profession": "Operator",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_C3",
+        "owner_cell": "C3",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "B3"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "C4"
+        },
+        "count_k": 2,
+        "target_trait": "INNOCENT",
+        "display_text": "Xena is one of Cody's 2 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "D3",
+      "name": "Senna",
+      "profession": "Pilot",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_D3",
+        "owner_cell": "D3",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "PROFESSION",
+          "profession": "Clerk"
+        },
+        "count_k": 0,
+        "target_trait": "CRIMINAL",
+        "display_text": "No criminals in Clerks"
+      }
+    },
+    {
+      "cell_id": "A4",
+      "name": "Eliza",
+      "profession": "Cook",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_A4",
+        "owner_cell": "A4",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "D4"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "D3"
+        },
+        "count_k": 2,
+        "target_trait": "INNOCENT",
+        "display_text": "Pete is one of Senna's 2 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "B4",
+      "name": "Reid",
+      "profession": "Guard",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_B4",
+        "owner_cell": "B4",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "A1"
+        },
+        "count_k": 0,
+        "target_trait": "CRIMINAL",
+        "display_text": "Gus has no criminal neighbors"
+      }
+    },
+    {
+      "cell_id": "C4",
+      "name": "Cody",
+      "profession": "Clerk",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_C4",
+        "owner_cell": "C4",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "PROFESSION",
+          "profession": "Cook"
+        },
+        "count_k": 3,
+        "target_trait": "CRIMINAL",
+        "display_text": "Exactly 3 criminals in Cooks"
+      }
+    },
+    {
+      "cell_id": "D4",
+      "name": "Pete",
+      "profession": "Operator",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_D4",
+        "owner_cell": "D4",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "B2"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "B1"
+        },
+        "count_k": 3,
+        "target_trait": "INNOCENT",
+        "display_text": "Ada is one of Wade's 3 innocent neighbors"
+      }
+    }
+  ]
+}

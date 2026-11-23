@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-11-23T17:29:26.973568+07:00",
+  "python": "3.14.0",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "cpu": "arm64",
+  "logical_cpu_count": 10,
+  "repetitions": 3,
+  "timeout_sec": 60.0,
+  "num_fixed_puzzles": 10,
+  "puzzles": [
+    "3x3_202611227.json",
+    "3x3_541031772.json",
+    "3x3_572081302.json",
+    "3x4_202611324.json",
+    "3x4_615524339.json",
+    "4x4_202611421.json",
+    "4x4_215542722.json",
+    "4x4_860727943.json",
+    "5x5_202611518.json",
+    "5x5_276594025.json"
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "puzzle_id": "3x4-615524339",
+  "level": "3x4",
+  "seed": 615524339,
+  "title": "Griductive 3x4 #615524339",
+  "grid_size": 4,
+  "grid_width": 3,
+  "grid_height": 4,
+  "cells": [
+    {
+      "cell_id": "A1",
+      "name": "Xena",
+      "profession": "Pilot",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_A1",
+        "owner_cell": "A1",
+        "clue_type": "BOTH_NEIGHBORS",
+        "region": {
+          "region_type": "ROW",
+          "row_index": 1
+        },
+        "target_trait": "CRIMINAL",
+        "display_text": "Both criminals in row 1 are neighbors"
+      }
+    },
+    {
+      "cell_id": "B1",
+      "name": "Owen",
+      "profession": "Clerk",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_B1",
+        "owner_cell": "B1",
+        "clue_type": "FLAVOR",
+        "display_text": "Your ticket includes the music, not a portrait with wet percussion."
+      }
+    },
+    {
+      "cell_id": "C1",
+      "name": "Dora",
+      "profession": "Host",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_C1",
+        "owner_cell": "C1",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "ROW",
+          "row_index": 3
+        },
+        "count_k": 3,
+        "target_trait": "INNOCENT",
+        "display_text": "Exactly 3 innocents in row 3"
+      }
+    },
+    {
+      "cell_id": "A2",
+      "name": "Wade",
+      "profession": "Pilot",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_A2",
+        "owner_cell": "A2",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "COMMON_NEIGHBORS",
+          "center_cell": "C2",
+          "second_cell": "C4"
+        },
+        "count_k": 2,
+        "target_trait": "INNOCENT",
+        "display_text": "Pete and Gus have 2 innocent neighbors in common"
+      }
+    },
+    {
+      "cell_id": "B2",
+      "name": "Queenie",
+      "profession": "Clerk",
+      "is_initial": true,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_B2",
+        "owner_cell": "B2",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "ROW",
+          "row_index": 3
+        },
+        "count_k": 0,
+        "target_trait": "CRIMINAL",
+        "display_text": "No criminals in row 3"
+      }
+    },
+    {
+      "cell_id": "C2",
+      "name": "Pete",
+      "profession": "Host",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_C2",
+        "owner_cell": "C2",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "A3"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "B4"
+        },
+        "count_k": 4,
+        "target_trait": "INNOCENT",
+        "display_text": "Ivy is one of Ned's 4 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "A3",
+      "name": "Ivy",
+      "profession": "Pilot",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_A3",
+        "owner_cell": "A3",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "COMMON_NEIGHBORS",
+          "center_cell": "A2",
+          "second_cell": "B1"
+        },
+        "count_k": 0,
+        "target_trait": "CRIMINAL",
+        "display_text": "Wade and Owen have no criminal neighbors in common"
+      }
+    },
+    {
+      "cell_id": "B3",
+      "name": "Cody",
+      "profession": "Clerk",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_B3",
+        "owner_cell": "B3",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "A3"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "A4"
+        },
+        "count_k": 2,
+        "target_trait": "INNOCENT",
+        "display_text": "Ivy is one of Eliza's 2 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "C3",
+      "name": "Ada",
+      "profession": "Host",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_C3",
+        "owner_cell": "C3",
+        "clue_type": "FLAVOR",
+        "display_text": "The drum brushes are drying. Our opening set may be unusually patient."
+      }
+    },
+    {
+      "cell_id": "A4",
+      "name": "Eliza",
+      "profession": "Pilot",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_A4",
+        "owner_cell": "A4",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "B4"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "B3"
+        },
+        "count_k": 3,
+        "target_trait": "CRIMINAL",
+        "display_text": "Ned is one of Cody's 3 criminal neighbors"
+      }
+    },
+    {
+      "cell_id": "B4",
+      "name": "Ned",
+      "profession": "Clerk",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_B4",
+        "owner_cell": "B4",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "B4"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "C3"
+        },
+        "count_k": 1,
+        "target_trait": "CRIMINAL",
+        "display_text": "Ned is one of Ada's 1 criminal neighbor"
+      }
+    },
+    {
+      "cell_id": "C4",
+      "name": "Gus",
+      "profession": "Host",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_C4",
+        "owner_cell": "C4",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "A1"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "B1"
+        },
+        "count_k": 3,
+        "target_trait": "INNOCENT",
+        "display_text": "Xena is one of Owen's 3 innocent neighbors"
+      }
+    }
+  ]
+}
