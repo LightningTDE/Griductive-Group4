@@ -102,6 +102,7 @@ class UniquenessChecker:
             audit_data.ordered_cells,
             audit_data.all_clues,
             audit_data.initial_facts,
+            professions=audit_data.professions,
         )
 
         # Truy vấn SAT lần 1: tìm nghiệm chính
@@ -115,7 +116,7 @@ class UniquenessChecker:
                 has_solution=False,
                 is_unique=False,
                 primary_solution=None,
-                alternative_solution=None,
+                alternate_solution=None,
                 semantic_verified=False,
                 stats=first_result.stats,
             )
@@ -157,6 +158,7 @@ class UniquenessChecker:
                 primary_solution,
                 audit_data.grid_size,
                 audit_data.ordered_cells,
+                professions=audit_data.professions,
             )
             for clue in audit_data.all_clues
         )
