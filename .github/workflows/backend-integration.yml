@@ -10,6 +10,8 @@ on:
       - "backend/tests/test_integration.py"
       - ".github/workflows/backend-integration.yml"
   pull_request:
+    branches:
+      - main
     paths:
       - "backend/app/api.py"
       - "backend/app/main.py"

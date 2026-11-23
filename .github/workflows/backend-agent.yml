@@ -2,26 +2,38 @@ name: Backend Module - Logic Agent (4.4)
 
 on:
   push:
+    branches:
+      - main
     paths:
       - "backend/app/module_agent/**"
       - "backend/app/common/**"
       - "backend/tests/test_agent.py"
       - "backend/tests/fakes.py"
       - "backend/tests/check_project_rules.py"
+      - "backend/tests/select_module_tests.py"
       - "pyproject.toml"
       - "uv.lock"
       - ".github/workflows/backend-agent.yml"
   pull_request:
+    branches:
+      - main
     paths:
       - "backend/app/module_agent/**"
       - "backend/app/common/**"
       - "backend/tests/test_agent.py"
       - "backend/tests/fakes.py"
       - "backend/tests/check_project_rules.py"
+      - "backend/tests/select_module_tests.py"
       - "pyproject.toml"
       - "uv.lock"
       - ".github/workflows/backend-agent.yml"
   workflow_dispatch:
+    inputs:
+      pytest_k:
+        description: "Optional pytest -k expression (e.g. uniqueness_checker; empty = all Agent tests)"
+        required: false
+        default: ""
+        type: string
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -35,6 +47,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ github.event_name == 'pull_request' && 0 || 1 }}
 
       - name: Setup uv and Python 3.14
         uses: astral-sh/setup-uv@v5
@@ -51,5 +65,21 @@ jobs:
       - name: Verify project architecture rules
         run: uv run python backend/tests/check_project_rules.py --scope module_agent
 
-      - name: Run Logic Agent unit tests (no cross-module blocking)
-        run: uv run pytest backend/tests/test_agent.py -v
+      - name: Run Logic Agent unit tests (scoped to changed PR files when applicable)
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          MANUAL_K: ${{ inputs.pytest_k || '' }}
+        run: |
+          EXPR="$MANUAL_K"
+          if [ -z "$EXPR" ] && [ "$EVENT_NAME" = "pull_request" ]; then
+            EXPR=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" | uv run python backend/tests/select_module_tests.py --module agent)
+          fi
+          if [ -n "$EXPR" ]; then
+            echo "Running scoped pytest -k \"$EXPR\""
+            uv run pytest backend/tests/test_agent.py -k "$EXPR" -v
+          else
+            echo "Running full test_agent.py suite"
+            uv run pytest backend/tests/test_agent.py -v
+          fi

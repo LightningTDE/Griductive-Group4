@@ -2,11 +2,15 @@ name: Frontend CI (Lint, Test, Build & Web Smoke)
 
 on:
   push:
+    branches:
+      - main
     paths:
       - "frontend/**"
       - "resources/assets/**"
       - ".github/workflows/frontend.yml"
   pull_request:
+    branches:
+      - main
     paths:
       - "frontend/**"
       - "resources/assets/**"

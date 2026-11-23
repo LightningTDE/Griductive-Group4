@@ -2,6 +2,8 @@ name: Backend Module - Engine (4.1)
 
 on:
   push:
+    branches:
+      - main
     paths:
       - "backend/app/engine/**"
       - "backend/app/common/**"
@@ -11,6 +13,8 @@ on:
       - "uv.lock"
       - ".github/workflows/backend-engine.yml"
   pull_request:
+    branches:
+      - main
     paths:
       - "backend/app/engine/**"
       - "backend/app/common/**"
