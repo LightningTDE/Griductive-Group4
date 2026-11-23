@@ -328,3 +328,7 @@ tools/gotestsum.exe.hash
 !packages/typescript/vendor/**/*.txt
 !tsc/testdata/submoduleAccepted.txt
 !tsc/testdata/submoduleTriaged.txt
+
+# Local generated test levels and experiment reports
+tmp_*_levels/
+experiment_report.txt

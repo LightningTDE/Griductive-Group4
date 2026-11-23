@@ -1,0 +1,53 @@
+name: Backend Module - CNF Encoder (4.2)
+
+on:
+  push:
+    paths:
+      - "backend/app/module_cnf/**"
+      - "backend/app/common/**"
+      - "backend/tests/test_cnf.py"
+      - "backend/tests/check_project_rules.py"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/backend-cnf.yml"
+  pull_request:
+    paths:
+      - "backend/app/module_cnf/**"
+      - "backend/app/common/**"
+      - "backend/tests/test_cnf.py"
+      - "backend/tests/check_project_rules.py"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/backend-cnf.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-cnf:
+    name: Verify CNF Encoder, Regions & Semantic Evaluator
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup uv and Python 3.14
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.14"
+          enable-cache: true
+
+      - name: Sync Python dependencies
+        run: uv sync
+
+      - name: Compile check
+        run: uv run python -m compileall -q backend/app/common backend/app/module_cnf
+
+      - name: Verify project architecture rules
+        run: uv run python backend/tests/check_project_rules.py --scope module_cnf
+
+      - name: Run CNF unit tests
+        run: uv run pytest backend/tests/test_cnf.py -v

@@ -1,0 +1,55 @@
+name: Backend Module - Runner & Experiment (4.4 - 4.5)
+
+on:
+  push:
+    paths:
+      - "backend/app/module_runner/**"
+      - "backend/app/common/**"
+      - "backend/tests/test_runner.py"
+      - "backend/tests/fakes.py"
+      - "backend/tests/check_project_rules.py"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/backend-runner.yml"
+  pull_request:
+    paths:
+      - "backend/app/module_runner/**"
+      - "backend/app/common/**"
+      - "backend/tests/test_runner.py"
+      - "backend/tests/fakes.py"
+      - "backend/tests/check_project_rules.py"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/backend-runner.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-runner:
+    name: Verify DeductionRunner, TraceRecorder & ExperimentRunner (Isolated)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup uv and Python 3.14
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.14"
+          enable-cache: true
+
+      - name: Sync Python dependencies
+        run: uv sync
+
+      - name: Compile check
+        run: uv run python -m compileall -q backend/app/common backend/app/module_runner
+
+      - name: Verify project architecture rules
+        run: uv run python backend/tests/check_project_rules.py --scope module_runner
+
+      - name: Run Runner unit tests (no cross-module blocking)
+        run: uv run pytest backend/tests/test_runner.py -v

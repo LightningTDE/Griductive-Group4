@@ -1,0 +1,132 @@
+name: Backend Experiments Benchmark
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "backend/app/module_runner/**"
+      - "backend/app/main.py"
+      - ".github/workflows/experiment.yml"
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Level source: random (Frontend generator, default) or fixed (resources/levels)"
+        required: true
+        default: "random"
+        type: choice
+        options:
+          - random
+          - fixed
+      levels:
+        description: "Levels to generate when source=random"
+        required: false
+        default: "3x3,3x4,4x4,5x5"
+        type: string
+      count_per_level:
+        description: "Puzzles per level when source=random"
+        required: false
+        default: "2"
+        type: string
+      seed:
+        description: "Optional base seed when source=random"
+        required: false
+        default: ""
+        type: string
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  run-experiments:
+    name: Evaluate Puzzle Suite & Publish Metrics Table
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup uv and Python 3.14
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.14"
+          enable-cache: true
+
+      - name: Sync Python dependencies
+        run: uv sync
+
+      - name: Determine effective level source
+        id: source_check
+        env:
+          REQ_SOURCE: ${{ inputs.source || 'random' }}
+        run: |
+          if [ "$REQ_SOURCE" = "fixed" ] && compgen -G "resources/levels/*.json" > /dev/null; then
+            echo "effective_source=fixed" >> "$GITHUB_OUTPUT"
+          else
+            if [ "$REQ_SOURCE" = "fixed" ]; then
+              echo "::notice::resources/levels/ has no tracked *.json files; falling back to Frontend random generator."
+            fi
+            echo "effective_source=random" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js 22 (for Frontend generator)
+        if: ${{ steps.source_check.outputs.effective_source == 'random' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Generate random puzzle suite via Frontend
+        if: ${{ steps.source_check.outputs.effective_source == 'random' }}
+        env:
+          GEN_LEVELS: ${{ inputs.levels || '3x3,3x4,4x4,5x5' }}
+          GEN_COUNT: ${{ inputs.count_per_level || '2' }}
+          GEN_SEED: ${{ inputs.seed || '' }}
+        run: |
+          npm --prefix frontend ci
+          SEED_ARGS=""
+          if [ -n "$GEN_SEED" ]; then
+            SEED_ARGS="--seed $GEN_SEED"
+          fi
+          npm --prefix frontend run generate:levels -- \
+            --out ../tmp_experiment_levels \
+            --levels "$GEN_LEVELS" \
+            --count "$GEN_COUNT" \
+            $SEED_ARGS
+
+      - name: Run backend experiment suite
+        env:
+          EXP_SOURCE: ${{ steps.source_check.outputs.effective_source }}
+        run: |
+          if [ "$EXP_SOURCE" = "random" ]; then
+            TARGET_DIR="tmp_experiment_levels"
+          else
+            TARGET_DIR="resources/levels"
+          fi
+
+          uv run python backend/app/main.py --experiment --levels-dir "$TARGET_DIR" | tee experiment_report.txt
+
+          echo "### Griductive Experiment Report ($EXP_SOURCE)" >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          cat experiment_report.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$EXP_SOURCE" = "random" ] && [ -f tmp_experiment_levels/seeds.manifest ]; then
+            echo "### Generated Seeds Manifest" >> "$GITHUB_STEP_SUMMARY"
+            echo '```json' >> "$GITHUB_STEP_SUMMARY"
+            cat tmp_experiment_levels/seeds.manifest >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload experiment report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: griductive-experiment-report
+          path: |
+            experiment_report.txt
+            tmp_experiment_levels/seeds.manifest
+          if-no-files-found: ignore
+          retention-days: 14

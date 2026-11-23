@@ -79,13 +79,19 @@ def main() -> None:
         Khởi chạy tiến trình máy chủ Uvicorn hoặc thực thi bộ đánh giá.
     """
     parser = argparse.ArgumentParser(description="Griductive Template Python Logic API")
-    parser.add_argument("--experiment", action="store_true", help="Evaluate saved levels in resources/levels/")
+    parser.add_argument("--experiment", action="store_true", help="Evaluate saved levels in levels directory")
+    parser.add_argument(
+        "--levels-dir",
+        type=Path,
+        default=LEVELS_DIR,
+        help="Directory containing puzzle JSON files for --experiment",
+    )
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
 
     if args.experiment:
-        run_experiments()
+        run_experiments(levels_dir=args.levels_dir)
         return
 
     import uvicorn

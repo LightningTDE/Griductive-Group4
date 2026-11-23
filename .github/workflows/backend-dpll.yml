@@ -1,0 +1,53 @@
+name: Backend Module - DPLL SAT Solver (4.3)
+
+on:
+  push:
+    paths:
+      - "backend/app/module_dpll/**"
+      - "backend/app/common/**"
+      - "backend/tests/test_dpll.py"
+      - "backend/tests/check_project_rules.py"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/backend-dpll.yml"
+  pull_request:
+    paths:
+      - "backend/app/module_dpll/**"
+      - "backend/app/common/**"
+      - "backend/tests/test_dpll.py"
+      - "backend/tests/check_project_rules.py"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/backend-dpll.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-dpll:
+    name: Verify Pure DPLL SAT Solver
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup uv and Python 3.14
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.14"
+          enable-cache: true
+
+      - name: Sync Python dependencies
+        run: uv sync
+
+      - name: Compile check
+        run: uv run python -m compileall -q backend/app/common backend/app/module_dpll
+
+      - name: Verify project architecture rules (no external SAT libs)
+        run: uv run python backend/tests/check_project_rules.py --scope module_dpll
+
+      - name: Run DPLL unit tests
+        run: uv run pytest backend/tests/test_dpll.py -v

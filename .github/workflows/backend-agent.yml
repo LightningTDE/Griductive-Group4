@@ -1,0 +1,55 @@
+name: Backend Module - Logic Agent (4.4)
+
+on:
+  push:
+    paths:
+      - "backend/app/module_agent/**"
+      - "backend/app/common/**"
+      - "backend/tests/test_agent.py"
+      - "backend/tests/fakes.py"
+      - "backend/tests/check_project_rules.py"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/backend-agent.yml"
+  pull_request:
+    paths:
+      - "backend/app/module_agent/**"
+      - "backend/app/common/**"
+      - "backend/tests/test_agent.py"
+      - "backend/tests/fakes.py"
+      - "backend/tests/check_project_rules.py"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/backend-agent.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-agent:
+    name: Verify Logic Agent (Isolated with Fake CNF/DPLL)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup uv and Python 3.14
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.14"
+          enable-cache: true
+
+      - name: Sync Python dependencies
+        run: uv sync
+
+      - name: Compile check
+        run: uv run python -m compileall -q backend/app/common backend/app/module_agent
+
+      - name: Verify project architecture rules
+        run: uv run python backend/tests/check_project_rules.py --scope module_agent
+
+      - name: Run Logic Agent unit tests (no cross-module blocking)
+        run: uv run pytest backend/tests/test_agent.py -v
