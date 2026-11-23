@@ -1,3 +1,5 @@
+from common.exceptions import InvalidClueError
+
 # Quản lý ánh xạ biến SAT chính và cấp phát biến phụ Tseitin cho bộ mã hóa CNF.
 
 
@@ -31,9 +33,14 @@ class VariableManager:
             Danh sách mã ô theo thứ tự Row-Major.
         """
         self.ordered_cells: list[str] = list(ordered_cells)
-        self.char_to_var: dict[str, int] = {}
-        self.var_to_char: dict[int, str] = {}
+        self.char_to_var: dict[str, int] = {
+            cell_id: var for var, cell_id in enumerate(self.ordered_cells, start=1)
+        }
+        self.var_to_char: dict[int, str] = {
+            var: cell_id for cell_id, var in self.char_to_var.items()
+        }
         self.num_primary_vars: int = len(self.ordered_cells)
+        self._num_aux_vars = 0
 
     def get_var(self, cell_id: str) -> int:
         """Lấy chỉ số biến SAT nguyên dương (`1..N`) tương ứng với mã ô.
@@ -52,10 +59,11 @@ class VariableManager:
         ------
         InvalidClueError
             Nếu `cell_id` không tồn tại trong bảng ánh xạ.
-        NotImplementedError
-            Hàm khung chưa được cài đặt.
         """
-        raise NotImplementedError("VariableManager.get_var")
+        try:
+            return self.char_to_var[cell_id]
+        except KeyError as exc:
+            raise InvalidClueError(f'Unknown cell ID: {cell_id}') from exc
 
     def get_literal(self, cell_id: str, is_criminal: bool) -> int:
         """Tạo literal SAT biểu diễn trạng thái tội phạm hoặc vô tội của một ô.
@@ -76,10 +84,9 @@ class VariableManager:
         ------
         InvalidClueError
             Nếu `cell_id` không hợp lệ.
-        NotImplementedError
-            Hàm khung chưa được cài đặt.
         """
-        raise NotImplementedError("VariableManager.get_literal")
+        var = self.get_var(cell_id)
+        return var if is_criminal else -var
 
     def allocate_aux_var(self) -> int:
         """Cấp phát một biến phụ Tseitin mới tăng tuần tự bắt đầu từ `N + 1`.
@@ -88,13 +95,9 @@ class VariableManager:
         -------
         int
             Chỉ số biến phụ nguyên dương vừa được cấp phát.
-
-        Raises
-        ------
-        NotImplementedError
-            Hàm khung chưa được cài đặt.
         """
-        raise NotImplementedError("VariableManager.allocate_aux_var")
+        self._num_aux_vars += 1
+        return self.num_primary_vars + self._num_aux_vars
 
     @property
     def num_aux_vars(self) -> int:
@@ -104,10 +107,5 @@ class VariableManager:
         -------
         int
             Tổng số biến phụ hiện đã tạo.
-
-        Raises
-        ------
-        NotImplementedError
-            Thuộc tính khung chưa được cài đặt.
         """
-        raise NotImplementedError("VariableManager.num_aux_vars")
+        return self._num_aux_vars

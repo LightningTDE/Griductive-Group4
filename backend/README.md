@@ -329,7 +329,8 @@ Lưu ý quan trọng: Mọi clue đều mang trường `target_trait` (`"CRIMINA
 2. **Tầng Mã hóa & Ngữ nghĩa (`module_cnf/*`)**:
    - Cài đặt `VariableManager` và `RegionResolver` (kiểm kỹ lưới `3x4`, `BETWEEN`, `DIRECTION`, `PROFESSION`).
    - Cài đặt `ClauseEncoders`, `SemanticEvaluator` và `CNFEncoderModule`.
-   - Đối chiếu `DPLLSolverModule.solve(...)` khớp 100% với `SemanticEvaluator.evaluate(...)` trên mọi phép gán của bàn `3x3`.
+   - Trong `module_cnf`, đặt các hàm hỗ trợ private trong lớp sử dụng chúng. Thêm `self` vào các phương thức gọi hàm private và gọi bằng `self._tên_hàm(...)`. Ví dụ, `CNFEncoderModule` trong `kb_builder.py` gọi `self._build(...)` và `self._encode_clue(...)`.
+   - Đối chiếu `DPLLSolverModule.solve(...)` với `SemanticEvaluator().evaluate(...)` trên mọi phép gán của bàn `3x3`.
 3. **Tầng LogicAgent & Runner (`module_agent/*`, `module_runner/*`)**:
    - Cài đặt `EntailmentClassifier`, `MoveValidator`, `HintService` (Deletion MUS), `UniquenessChecker`.
    - Cài đặt `DeductionRunner`, `TraceRecorder`, `ExperimentRunner`.
