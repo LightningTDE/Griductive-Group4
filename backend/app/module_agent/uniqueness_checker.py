@@ -47,6 +47,7 @@ class UniquenessChecker:
             propagations=first.propagations + second.propagations,
             decisions=first.decisions + second.decisions,
             backtracks=first.backtracks + second.backtracks,
+            runtime_sec=first.runtime_sec + second.runtime_sec
         )
 
     @staticmethod
