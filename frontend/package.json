@@ -9,7 +9,8 @@
     "lint": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "generate:levels": "vite-node --config vitest.config.ts scripts/generate_levels.ts"
   },
   "dependencies": {
     "@dicebear/collection": "^9.2.2",

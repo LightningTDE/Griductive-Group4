@@ -1,0 +1,83 @@
+name: Backend Module - DPLL SAT Solver (4.3)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "backend/app/module_dpll/**"
+      - "backend/app/common/**"
+      - "backend/tests/test_dpll.py"
+      - "backend/tests/check_project_rules.py"
+      - "backend/tests/select_module_tests.py"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/backend-dpll.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "backend/app/module_dpll/**"
+      - "backend/app/common/**"
+      - "backend/tests/test_dpll.py"
+      - "backend/tests/check_project_rules.py"
+      - "backend/tests/select_module_tests.py"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/backend-dpll.yml"
+  workflow_dispatch:
+    inputs:
+      pytest_k:
+        description: "Optional pytest -k expression (leave empty to run all DPLL tests)"
+        required: false
+        default: ""
+        type: string
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-dpll:
+    name: Verify Pure DPLL SAT Solver
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ github.event_name == 'pull_request' && 0 || 1 }}
+
+      - name: Setup uv and Python 3.14
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.14"
+          enable-cache: true
+
+      - name: Sync Python dependencies
+        run: uv sync
+
+      - name: Compile check
+        run: uv run python -m compileall -q backend/app/common backend/app/module_dpll
+
+      - name: Verify project architecture rules (no external SAT libs)
+        run: uv run python backend/tests/check_project_rules.py --scope module_dpll
+
+      - name: Run DPLL unit tests (scoped to changed PR files when applicable)
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          MANUAL_K: ${{ inputs.pytest_k || '' }}
+        run: |
+          EXPR="$MANUAL_K"
+          if [ -z "$EXPR" ] && [ "$EVENT_NAME" = "pull_request" ]; then
+            EXPR=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" | uv run python backend/tests/select_module_tests.py --module dpll)
+          fi
+          if [ -n "$EXPR" ]; then
+            echo "Running scoped pytest -k \"$EXPR\""
+            uv run pytest backend/tests/test_dpll.py -k "$EXPR" -v
+          else
+            echo "Running full test_dpll.py suite"
+            uv run pytest backend/tests/test_dpll.py -v
+          fi
