@@ -2,6 +2,7 @@
 
 
 from common.models import DPLLStats
+from module_dpll.clause_reducer import ClauseReducer
 
 
 class UnitPropagator:
@@ -20,7 +21,7 @@ class UnitPropagator:
         clauses : list[list[int]]
             Danh sách mệnh đề CNF hiện tại.
         assignment : dict[int, bool]
-            Phép gán chân trị cục bộ của các biến đã biết.
+            Phép gán chân trị cục bộ của các biến đã biết (không bị sửa trực tiếp).
         stats : DPLLStats
             Đối tượng thống kê được cập nhật số bước lan truyền trực tiếp.
 
@@ -28,10 +29,27 @@ class UnitPropagator:
         -------
         tuple[list[list[int]] | None, dict[int, bool]]
             Bộ `(reduced_clauses, updated_assignment)`; phần tử đầu là `None` nếu gặp mâu thuẫn.
-
-        Raises
-        ------
-        NotImplementedError
-            Hàm khung chưa được cài đặt.
         """
-        raise NotImplementedError("UnitPropagator.propagate")
+        assign = dict(assignment)  # Bản sao để không làm bẩn phép gán của nút cha.
+        current = clauses
+        while True:
+            # Mệnh đề rỗng có sẵn -> mâu thuẫn ngay.
+            if any(len(c) == 0 for c in current):
+                return None, assign
+
+            unit_lit = next((c[0] for c in current if len(c) == 1), None)
+            if unit_lit is None:
+                return current, assign  # Điểm bất động: không còn mệnh đề đơn vị.
+
+            var, value = abs(unit_lit), unit_lit > 0
+            if var in assign:
+                if assign[var] != value:
+                    return None, assign  # Đã gán ngược với mệnh đề đơn vị.
+            else:
+                assign[var] = value
+                stats.propagations += 1
+
+            reduced = ClauseReducer.apply_literal(current, unit_lit)
+            if reduced is None:
+                return None, assign
+            current = reduced

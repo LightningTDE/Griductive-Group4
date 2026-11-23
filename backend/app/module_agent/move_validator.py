@@ -1,6 +1,7 @@
 # Kiểm chứng tính hợp lệ logic cho nước đi phán quyết của người chơi.
 
-from common.enums import VerdictStatus
+from common.enums import MoveValidationResult, VerdictStatus
+from common.exceptions import InvalidClueError
 from common.models import PublicKnowledgeState, ValidationResponse
 from module_agent.entailment_classifier import EntailmentClassifier
 
@@ -56,7 +57,41 @@ class MoveValidator:
 
         Raises
         ------
-        NotImplementedError
-            Hàm khung chưa được cài đặt.
+        ValueError
+            Nếu `proposed_verdict` không phải `CRIMINAL` hoặc `INNOCENT`.
+        InvalidClueError
+            Nếu `cell_id` không tồn tại hoặc ô đã được lật từ trước.
         """
-        raise NotImplementedError("MoveValidator.validate_player_move")
+        if proposed_verdict not in (VerdictStatus.CRIMINAL, VerdictStatus.INNOCENT):
+            raise ValueError("proposed_verdict must be VerdictStatus.CRIMINAL or VerdictStatus.INNOCENT")
+        if cell_id not in state.cards:
+            raise InvalidClueError(f"Unknown cell_id: {cell_id!r}")
+        if state.cards[cell_id].is_revealed:
+            raise InvalidClueError(f"Cell {cell_id!r} is already revealed")
+
+        cls_res = self.classifier.classify_character(
+            state,
+            cell_id,
+            check_kb_consistency=True,
+        )
+        forced = cls_res.status
+
+        if forced == VerdictStatus.INCONSISTENT:
+            result = MoveValidationResult.INCONSISTENT
+            message = "The public knowledge base is inconsistent."
+        elif forced == VerdictStatus.UNKNOWN:
+            result = MoveValidationResult.NOT_PROVABLE
+            message = f"Neither verdict for {cell_id} is logically forced by the revealed clues."
+        elif forced == proposed_verdict:
+            result = MoveValidationResult.ACCEPTED
+            message = f"Verdict {proposed_verdict.value} for {cell_id} is logically entailed."
+        else:
+            result = MoveValidationResult.CONTRADICTED
+            message = f"Proposed verdict contradicts public clues; {cell_id} is forced to be {forced.value}."
+
+        return ValidationResponse(
+            result=result,
+            forced_status=forced,
+            message=message,
+            stats=cls_res.stats,
+        )

@@ -1,0 +1,507 @@
+{
+  "puzzle_id": "5x5-276594025",
+  "level": "5x5",
+  "seed": 276594025,
+  "title": "Griductive 5x5 #276594025",
+  "grid_size": 5,
+  "grid_width": 5,
+  "grid_height": 5,
+  "cells": [
+    {
+      "cell_id": "A1",
+      "name": "Senna",
+      "profession": "Tuner",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_A1",
+        "owner_cell": "A1",
+        "clue_type": "FLAVOR",
+        "display_text": "The drum brushes are drying. Our opening set may be unusually patient."
+      }
+    },
+    {
+      "cell_id": "B1",
+      "name": "Uma",
+      "profession": "Host",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_B1",
+        "owner_cell": "B1",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "B5"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "A4"
+        },
+        "count_k": 3,
+        "target_trait": "CRIMINAL",
+        "display_text": "Ned is one of Kate's 3 criminal neighbors"
+      }
+    },
+    {
+      "cell_id": "C1",
+      "name": "Pete",
+      "profession": "Manager",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_C1",
+        "owner_cell": "C1",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "C2"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "C3"
+        },
+        "count_k": 4,
+        "target_trait": "INNOCENT",
+        "display_text": "Queenie is one of Ivy's 4 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "D1",
+      "name": "Ada",
+      "profession": "Leader",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_D1",
+        "owner_cell": "D1",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "COL",
+          "col_letter": "A"
+        },
+        "count_k": 0,
+        "target_trait": "CRIMINAL",
+        "display_text": "No criminals in column A"
+      }
+    },
+    {
+      "cell_id": "E1",
+      "name": "Jonas",
+      "profession": "Operator",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_E1",
+        "owner_cell": "E1",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "PROFESSION",
+          "profession": "Host"
+        },
+        "count_k": 4,
+        "target_trait": "INNOCENT",
+        "display_text": "Exactly 4 innocents in Hosts"
+      }
+    },
+    {
+      "cell_id": "A2",
+      "name": "Franz",
+      "profession": "Cook",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_A2",
+        "owner_cell": "A2",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "A1"
+        },
+        "count_k": 0,
+        "target_trait": "CRIMINAL",
+        "display_text": "Senna has no criminal neighbors"
+      }
+    },
+    {
+      "cell_id": "B2",
+      "name": "Gus",
+      "profession": "Tuner",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_B2",
+        "owner_cell": "B2",
+        "clue_type": "FLAVOR",
+        "display_text": "Someone rearranged the sheet music alphabetically by suspicion."
+      }
+    },
+    {
+      "cell_id": "C2",
+      "name": "Queenie",
+      "profession": "Host",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_C2",
+        "owner_cell": "C2",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "E2"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "E1"
+        },
+        "count_k": 2,
+        "target_trait": "CRIMINAL",
+        "display_text": "Vera is one of Jonas's 2 criminal neighbors"
+      }
+    },
+    {
+      "cell_id": "D2",
+      "name": "Cody",
+      "profession": "Manager",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_D2",
+        "owner_cell": "D2",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "B1"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "A1"
+        },
+        "count_k": 3,
+        "target_trait": "INNOCENT",
+        "display_text": "Uma is one of Senna's 3 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "E2",
+      "name": "Vera",
+      "profession": "Leader",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_E2",
+        "owner_cell": "E2",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "D5"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "D4"
+        },
+        "count_k": 3,
+        "target_trait": "CRIMINAL",
+        "display_text": "Zane is one of Bea's 3 criminal neighbors"
+      }
+    },
+    {
+      "cell_id": "A3",
+      "name": "Tara",
+      "profession": "Operator",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_A3",
+        "owner_cell": "A3",
+        "clue_type": "FLAVOR",
+        "display_text": "I tune pianos. Paintbrush auditions are outside my usual remit."
+      }
+    },
+    {
+      "cell_id": "B3",
+      "name": "Mona",
+      "profession": "Cook",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_B3",
+        "owner_cell": "B3",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "D3"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "C4"
+        },
+        "count_k": 2,
+        "target_trait": "INNOCENT",
+        "display_text": "Wade is one of Owen's 2 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "C3",
+      "name": "Ivy",
+      "profession": "Tuner",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_C3",
+        "owner_cell": "C3",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "A4"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "A3"
+        },
+        "count_k": 3,
+        "target_trait": "INNOCENT",
+        "display_text": "Kate is one of Tara's 3 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "D3",
+      "name": "Wade",
+      "profession": "Host",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_D3",
+        "owner_cell": "D3",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "B1"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "C2"
+        },
+        "count_k": 4,
+        "target_trait": "INNOCENT",
+        "display_text": "Uma is one of Queenie's 4 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "E3",
+      "name": "Reid",
+      "profession": "Manager",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_E3",
+        "owner_cell": "E3",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "C1"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "C2"
+        },
+        "count_k": 4,
+        "target_trait": "CRIMINAL",
+        "display_text": "Pete is one of Queenie's 4 criminal neighbors"
+      }
+    },
+    {
+      "cell_id": "A4",
+      "name": "Kate",
+      "profession": "Leader",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_A4",
+        "owner_cell": "A4",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "A1"
+        },
+        "count_k": 3,
+        "target_trait": "INNOCENT",
+        "display_text": "Senna has exactly 3 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "B4",
+      "name": "Dora",
+      "profession": "Operator",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_B4",
+        "owner_cell": "B4",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "D2"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "D1"
+        },
+        "count_k": 4,
+        "target_trait": "CRIMINAL",
+        "display_text": "Cody is one of Ada's 4 criminal neighbors"
+      }
+    },
+    {
+      "cell_id": "C4",
+      "name": "Owen",
+      "profession": "Cook",
+      "is_initial": true,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_C4",
+        "owner_cell": "C4",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "COL",
+          "col_letter": "A"
+        },
+        "count_k": 5,
+        "target_trait": "INNOCENT",
+        "display_text": "Exactly 5 innocents in column A"
+      }
+    },
+    {
+      "cell_id": "D4",
+      "name": "Bea",
+      "profession": "Tuner",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_D4",
+        "owner_cell": "D4",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "D4"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "E4"
+        },
+        "count_k": 3,
+        "target_trait": "CRIMINAL",
+        "display_text": "Bea is one of Eliza's 3 criminal neighbors"
+      }
+    },
+    {
+      "cell_id": "E4",
+      "name": "Eliza",
+      "profession": "Host",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_E4",
+        "owner_cell": "E4",
+        "clue_type": "FLAVOR",
+        "display_text": "The poster is free with admission. Please do not tap it to check the rhythm."
+      }
+    },
+    {
+      "cell_id": "A5",
+      "name": "Hannah",
+      "profession": "Manager",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_A5",
+        "owner_cell": "A5",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "PROFESSION",
+          "profession": "Host"
+        },
+        "count_k": 0,
+        "target_trait": "CRIMINAL",
+        "display_text": "No criminals in Hosts"
+      }
+    },
+    {
+      "cell_id": "B5",
+      "name": "Ned",
+      "profession": "Leader",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_B5",
+        "owner_cell": "B5",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "B4"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "C3"
+        },
+        "count_k": 4,
+        "target_trait": "CRIMINAL",
+        "display_text": "Dora is one of Ivy's 4 criminal neighbors"
+      }
+    },
+    {
+      "cell_id": "C5",
+      "name": "Liam",
+      "profession": "Operator",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_C5",
+        "owner_cell": "C5",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "E4"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "D3"
+        },
+        "count_k": 3,
+        "target_trait": "INNOCENT",
+        "display_text": "Eliza is one of Wade's 3 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "D5",
+      "name": "Zane",
+      "profession": "Cook",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_D5",
+        "owner_cell": "D5",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "B4"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "A4"
+        },
+        "count_k": 3,
+        "target_trait": "CRIMINAL",
+        "display_text": "Dora is one of Kate's 3 criminal neighbors"
+      }
+    },
+    {
+      "cell_id": "E5",
+      "name": "Xena",
+      "profession": "Tuner",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_E5",
+        "owner_cell": "E5",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "C3"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "D4"
+        },
+        "count_k": 3,
+        "target_trait": "CRIMINAL",
+        "display_text": "Ivy is one of Bea's 3 criminal neighbors"
+      }
+    }
+  ]
+}

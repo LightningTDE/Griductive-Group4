@@ -1,0 +1,178 @@
+{
+  "puzzle_id": "3x3-202611227",
+  "level": "3x3",
+  "seed": 202611227,
+  "title": "Griductive 3x3 #202611227",
+  "grid_size": 3,
+  "grid_width": 3,
+  "grid_height": 3,
+  "cells": [
+    {
+      "cell_id": "A1",
+      "name": "Cody",
+      "profession": "Cook",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_A1",
+        "owner_cell": "A1",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "PROFESSION",
+          "profession": "Cook"
+        },
+        "count_k": 3,
+        "target_trait": "INNOCENT",
+        "display_text": "Exactly 3 innocents in Cooks"
+      }
+    },
+    {
+      "cell_id": "B1",
+      "name": "Zane",
+      "profession": "Operator",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_B1",
+        "owner_cell": "B1",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "COL",
+          "col_letter": "A"
+        },
+        "count_k": 0,
+        "target_trait": "CRIMINAL",
+        "display_text": "No criminals in column A"
+      }
+    },
+    {
+      "cell_id": "C1",
+      "name": "Uma",
+      "profession": "Guard",
+      "is_initial": true,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_C1",
+        "owner_cell": "C1",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "A3"
+        },
+        "count_k": 3,
+        "target_trait": "INNOCENT",
+        "display_text": "Xena has exactly 3 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "A2",
+      "name": "Senna",
+      "profession": "Cook",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_A2",
+        "owner_cell": "A2",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "COL",
+          "col_letter": "A"
+        },
+        "count_k": 3,
+        "target_trait": "INNOCENT",
+        "display_text": "Exactly 3 innocents in column A"
+      }
+    },
+    {
+      "cell_id": "B2",
+      "name": "Liam",
+      "profession": "Operator",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_B2",
+        "owner_cell": "B2",
+        "clue_type": "BOTH_NEIGHBORS",
+        "region": {
+          "region_type": "COL",
+          "col_letter": "C"
+        },
+        "target_trait": "CRIMINAL",
+        "display_text": "Both criminals in column C are neighbors"
+      }
+    },
+    {
+      "cell_id": "C2",
+      "name": "Jonas",
+      "profession": "Guard",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_C2",
+        "owner_cell": "C2",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "A3"
+        },
+        "count_k": 0,
+        "target_trait": "CRIMINAL",
+        "display_text": "Xena has no criminal neighbors"
+      }
+    },
+    {
+      "cell_id": "A3",
+      "name": "Xena",
+      "profession": "Cook",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_A3",
+        "owner_cell": "A3",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "B3"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "C2"
+        },
+        "count_k": 3,
+        "target_trait": "INNOCENT",
+        "display_text": "Mona is one of Jonas's 3 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "B3",
+      "name": "Mona",
+      "profession": "Operator",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_B3",
+        "owner_cell": "B3",
+        "clue_type": "FLAVOR",
+        "display_text": "I was practicing scales in the hallway — ask the potted fern."
+      }
+    },
+    {
+      "cell_id": "C3",
+      "name": "Ada",
+      "profession": "Guard",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_C3",
+        "owner_cell": "C3",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "PROFESSION",
+          "profession": "Cook"
+        },
+        "count_k": 0,
+        "target_trait": "CRIMINAL",
+        "display_text": "No criminals in Cooks"
+      }
+    }
+  ]
+}

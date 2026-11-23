@@ -1,0 +1,192 @@
+{
+  "puzzle_id": "3x3-541031772",
+  "level": "3x3",
+  "seed": 541031772,
+  "title": "Griductive 3x3 #541031772",
+  "grid_size": 3,
+  "grid_width": 3,
+  "grid_height": 3,
+  "cells": [
+    {
+      "cell_id": "A1",
+      "name": "Mona",
+      "profession": "Host",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_A1",
+        "owner_cell": "A1",
+        "clue_type": "FLAVOR",
+        "display_text": "The drum brushes are drying. Our opening set may be unusually patient."
+      }
+    },
+    {
+      "cell_id": "B1",
+      "name": "Cody",
+      "profession": "Manager",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_B1",
+        "owner_cell": "B1",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "ROW",
+          "row_index": 3
+        },
+        "count_k": 0,
+        "target_trait": "INNOCENT",
+        "display_text": "No innocents in row 3"
+      }
+    },
+    {
+      "cell_id": "C1",
+      "name": "Hannah",
+      "profession": "Guard",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_C1",
+        "owner_cell": "C1",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "C3"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "B3"
+        },
+        "count_k": 3,
+        "target_trait": "CRIMINAL",
+        "display_text": "Pete is one of Zane's 3 criminal neighbors"
+      }
+    },
+    {
+      "cell_id": "A2",
+      "name": "Eliza",
+      "profession": "Host",
+      "is_initial": true,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_A2",
+        "owner_cell": "A2",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "ROW",
+          "row_index": 3
+        },
+        "count_k": 3,
+        "target_trait": "CRIMINAL",
+        "display_text": "Exactly 3 criminals in row 3"
+      }
+    },
+    {
+      "cell_id": "B2",
+      "name": "Jonas",
+      "profession": "Manager",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_B2",
+        "owner_cell": "B2",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "B2"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "A2"
+        },
+        "count_k": 2,
+        "target_trait": "INNOCENT",
+        "display_text": "Jonas is one of Eliza's 2 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "C2",
+      "name": "Bea",
+      "profession": "Guard",
+      "is_initial": false,
+      "solution": "INNOCENT",
+      "clue": {
+        "clue_id": "clue_C2",
+        "owner_cell": "C2",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "B1"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "C2"
+        },
+        "count_k": 3,
+        "target_trait": "CRIMINAL",
+        "display_text": "Cody is one of Bea's 3 criminal neighbors"
+      }
+    },
+    {
+      "cell_id": "A3",
+      "name": "Ada",
+      "profession": "Host",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_A3",
+        "owner_cell": "A3",
+        "clue_type": "EXACTLY",
+        "region": {
+          "region_type": "COMMON_NEIGHBORS",
+          "center_cell": "B1",
+          "second_cell": "C3"
+        },
+        "count_k": 0,
+        "target_trait": "CRIMINAL",
+        "display_text": "Cody and Pete have no criminal neighbors in common"
+      }
+    },
+    {
+      "cell_id": "B3",
+      "name": "Zane",
+      "profession": "Manager",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_B3",
+        "owner_cell": "B3",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "B2"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "B3"
+        },
+        "count_k": 2,
+        "target_trait": "INNOCENT",
+        "display_text": "Jonas is one of Zane's 2 innocent neighbors"
+      }
+    },
+    {
+      "cell_id": "C3",
+      "name": "Pete",
+      "profession": "Guard",
+      "is_initial": false,
+      "solution": "CRIMINAL",
+      "clue": {
+        "clue_id": "clue_C3",
+        "owner_cell": "C3",
+        "clue_type": "IS_ONE_OF",
+        "target_cells": [
+          "B2"
+        ],
+        "region": {
+          "region_type": "NEIGHBORS",
+          "center_cell": "C1"
+        },
+        "count_k": 2,
+        "target_trait": "INNOCENT",
+        "display_text": "Jonas is one of Hannah's 2 innocent neighbors"
+      }
+    }
+  ]
+}

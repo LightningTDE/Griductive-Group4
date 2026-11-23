@@ -91,3 +91,69 @@ def test_dpll_solver_backtracking_and_deadline_timeout() -> None:
 
     with pytest.raises(SolverTimeoutError):
         solver.solve(unsat_3, 3, deadline=time.perf_counter() - 1.0)
+
+
+def _brute_force_sat(clauses: list[list[int]], num_vars: int) -> bool:
+    # Đối chứng: duyệt mọi phép gán để kiểm tra tính thỏa mãn.
+    import itertools
+
+    for bits in itertools.product([False, True], repeat=num_vars):
+        if all(any(bits[abs(l) - 1] == (l > 0) for l in c) for c in clauses):
+            return True
+    return False
+
+
+def test_dpll_matches_brute_force_on_random_cnf() -> None:
+    # Đối chiếu SAT/UNSAT và tính đúng của model với brute-force trên CNF ngẫu nhiên.
+    import random
+
+    rng = random.Random(14003)
+    solver = DPLLSolverModule()
+    for _ in range(300):
+        n = rng.randint(1, 8)
+        clauses = [
+            [rng.choice([-1, 1]) * rng.randint(1, n) for _ in range(rng.randint(1, 3))]
+            for _ in range(rng.randint(0, 20))
+        ]
+        assumptions = [rng.choice([-1, 1]) * rng.randint(1, n) for _ in range(rng.randint(0, 2))]
+        res = solver.solve(clauses, n, assumptions=assumptions)
+        expected = _brute_force_sat(clauses + [[a] for a in assumptions], n)
+        assert res.is_sat == expected
+        if res.is_sat:
+            assert res.model is not None and set(res.model) == set(range(1, n + 1))
+            assert all(any(res.model[abs(l)] == (l > 0) for l in c) for c in clauses)
+            assert all(res.model[abs(a)] == (a > 0) for a in assumptions)
+
+
+def test_dpll_entailment_example_from_assignment() -> None:
+    # Ví dụ trong đề: KB = (A v B) ^ (-A v B) => B bị ép True, A thì không.
+    solver = DPLLSolverModule()
+    kb = [[1, 2], [-1, 2]]
+    assert solver.solve(kb, 2, assumptions=[-2]).is_sat is False  # KB |= B
+    assert solver.solve(kb, 2, assumptions=[2]).is_sat is True
+    assert solver.solve(kb, 2, assumptions=[1]).is_sat is True    # A: UNKNOWN
+    assert solver.solve(kb, 2, assumptions=[-1]).is_sat is True
+
+
+def test_dpll_stats_conventions_and_determinism() -> None:
+    # Kiểm tra quy ước đếm stats và tính tất định (cùng input -> cùng model, cùng stats).
+    solver = DPLLSolverModule()
+    # Chỉ cần lan truyền đơn vị: không có decision/backtrack, propagations đếm cả assumption.
+    res = solver.solve([[-1, 2], [-2, 3]], 3, assumptions=[1])
+    assert res.is_sat and res.stats.decisions == 0 and res.stats.backtracks == 0
+    assert res.stats.propagations == 3 and res.stats.sat_calls == 1
+    assert res.stats.runtime_sec >= 0.0
+
+    formula = [[1, 2, 3], [-1, -2], [-2, -3], [-1, -3], [1, -2, 3]]
+    a, b = solver.solve(formula, 3), solver.solve(formula, 3)
+    assert a.model == b.model
+    assert (a.stats.decisions, a.stats.propagations, a.stats.backtracks) == (
+        b.stats.decisions, b.stats.propagations, b.stats.backtracks,
+    )
+
+
+def test_dpll_handles_contradictory_assumptions_and_tautologies() -> None:
+    # Assumption tự mâu thuẫn -> UNSAT; mệnh đề hằng đúng và literal lặp được xử lý đúng.
+    solver = DPLLSolverModule()
+    assert solver.solve([], 2, assumptions=[1, -1]).is_sat is False
+    assert solver.solve([[1, -1], [2, 2]], 2).model == {1: False, 2: True}
