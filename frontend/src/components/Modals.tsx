@@ -1,11 +1,9 @@
-"use client";
-
 /**
  * Tập hợp các hộp thoại (dialog) và bottom sheet dùng trong Griductive:
  * phán quyết nghi phạm, thông báo bác bỏ/chưa đủ chứng minh, tạm dừng, hướng dẫn nhanh,
  * cách chơi chi tiết, cài đặt, thống kê thành tích và màn hình chiến thắng.
  */
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import {
   AlertTriangle,
   ArrowRight,
@@ -27,8 +25,7 @@ import {
   Volume2,
   X,
 } from "lucide-react";
-import type { Messages } from "@/i18n/messages";
-import { LEVEL_LABELS } from "@/i18n/messages";
+import { LEVEL_LABELS, type Messages } from "@/i18n/messages";
 import type { Gender, LevelId, Locale, Trait } from "@/engine/types";
 import { translateProfession } from "@/engine/clues";
 import { PersonAvatar } from "./PersonAvatar";
@@ -51,7 +48,7 @@ import { PersonAvatar } from "./PersonAvatar";
 function ModalShell({
   open,
   onClose,
-  maxWidth = "max-w-[360px]",
+  maxWidth = "max-w-90",
   ariaLabel,
   variant = "dialog",
   testId,
@@ -65,7 +62,7 @@ function ModalShell({
   variant?: "dialog" | "sheet";
   testId?: string;
   panelClassName?: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   const [rendered, setRendered] = useState(open);
   const [visible, setVisible] = useState(false);
@@ -110,7 +107,7 @@ function ModalShell({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex bg-black/60 backdrop-blur-[3px] transition-opacity duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`fixed inset-0 z-50 flex bg-black/60 backdrop-blur-[3px] transition-opacity duration-380 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isSheet ? "items-end justify-center p-0 sm:px-4" : "items-center justify-center p-4"
       } ${visible ? "opacity-100" : "opacity-0"}`}
       role="dialog"
@@ -124,12 +121,12 @@ function ModalShell({
         data-testid={testId}
         data-variant={variant}
         style={{ transform: panelTransform }}
-        className={`relative w-full ${maxWidth} text-[var(--ink)] will-change-transform ${
+        className={`relative w-full ${maxWidth} text-ink will-change-transform ${
           isSheet
-            ? `flex max-h-[86dvh] flex-col overflow-hidden rounded-t-[20px] rounded-b-none border-x-2 border-t-2 border-b-0 border-[var(--kw-line)] bg-[var(--card)] shadow-[0_-12px_40px_-8px_rgba(0,0,0,0.65)] transition-[transform,opacity] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            ? `flex max-h-[86dvh] flex-col overflow-hidden rounded-t-[20px] rounded-b-none border-x-2 border-t-2 border-b-0 border-(--kw-line) bg-card shadow-[0_-12px_40px_-8px_rgba(0,0,0,0.65)] transition-[transform,opacity] duration-420 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 visible ? "opacity-100" : "opacity-95"
               }`
-            : `rounded-[var(--radius)] border-2 border-[var(--kw-line)] bg-[var(--card)] p-5 shadow-[6px_6px_0_0_var(--kw-ink-shadow)] dark:shadow-[0_14px_40px_-8px_rgba(0,0,0,0.65)] transition-[transform,opacity] duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            : `rounded-(--radius) border-2 border-(--kw-line) bg-card p-5 shadow-dialog transition-[transform,opacity] duration-340 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 visible ? "opacity-100" : "opacity-0"
               }`
         } ${panelClassName}`}
@@ -173,16 +170,16 @@ export function VerdictDialog({
     <ModalShell open={open} onClose={onClose} ariaLabel={msg.verdictModal.title}>
       <div className="flex flex-col items-center text-center">
         <PersonAvatar name={name} gender={gender} className="h-14 w-14" />
-        <p className="mt-2 font-mono text-[11px] font-bold tracking-wider text-[var(--ink2)]">
+        <p className="mt-2 font-mono text-[11px] font-bold tracking-wider text-ink2">
           {code} · {translateProfession(profession, locale).toUpperCase()}
         </p>
-        <h2 className="mt-1 font-serif text-xl font-bold text-[var(--ink)]">
+        <h2 className="mt-1 font-serif text-xl font-bold text-ink">
           {name}
         </h2>
-        <p className="mt-1 font-sans text-sm font-bold text-[var(--ink)]">
+        <p className="mt-1 font-sans text-sm font-bold text-ink">
           {msg.verdictModal.title}
         </p>
-        <p className="mt-1.5 max-w-[30ch] text-[12.5px] leading-relaxed text-[var(--ink2)]">
+        <p className="mt-1.5 max-w-[30ch] text-[12.5px] leading-relaxed text-ink2">
           {msg.verdictModal.desc}
         </p>
 
@@ -192,7 +189,7 @@ export function VerdictDialog({
             disabled={busy}
             data-testid="verdict-innocent"
             onClick={() => onDecide("innocent")}
-            className="cursor-pointer rounded-[10px] border-2 border-[var(--kw-mint-shadow)] bg-[color-mix(in_srgb,var(--kw-mint)_20%,var(--card))] py-2.5 text-sm font-bold text-[var(--ink)] shadow-[2px_2px_0_0_var(--kw-mint-shadow)] transition-transform duration-200 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none hover:brightness-110 disabled:opacity-50"
+            className="kw-press-mint cursor-pointer rounded-[10px] border-2 border-(--kw-mint-shadow) bg-[color-mix(in_srgb,var(--kw-mint)_20%,var(--card))] py-2.5 text-sm font-bold text-ink transition-transform duration-200 hover:brightness-110 disabled:opacity-50"
           >
             {msg.verdictModal.innocent}
           </button>
@@ -201,7 +198,7 @@ export function VerdictDialog({
             disabled={busy}
             data-testid="verdict-criminal"
             onClick={() => onDecide("criminal")}
-            className="cursor-pointer rounded-[10px] border-2 border-[var(--kw-criminal-shadow)] bg-[color-mix(in_srgb,var(--kw-criminal)_22%,var(--card))] py-2.5 text-sm font-bold text-[var(--ink)] shadow-[2px_2px_0_0_var(--kw-criminal-shadow)] transition-transform duration-200 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none hover:brightness-110 disabled:opacity-50"
+            className="kw-press-criminal cursor-pointer rounded-[10px] border-2 border-(--kw-criminal-shadow) bg-[color-mix(in_srgb,var(--kw-criminal)_22%,var(--card))] py-2.5 text-sm font-bold text-ink transition-transform duration-200 hover:brightness-110 disabled:opacity-50"
           >
             {msg.verdictModal.criminal}
           </button>
@@ -210,7 +207,7 @@ export function VerdictDialog({
         <button
           type="button"
           onClick={onClose}
-          className="mt-3 cursor-pointer text-xs font-bold text-[var(--ink2)] hover:text-[var(--ink)]"
+          className="mt-3 cursor-pointer text-xs font-bold text-ink2 hover:text-ink"
         >
           {msg.verdictModal.cancel}
         </button>
@@ -277,14 +274,14 @@ export function RejectionDialog({
         <div
           className={`flex h-11 w-11 items-center justify-center rounded-full border-2 ${
             isWrong
-              ? "border-[var(--kw-criminal-shadow)] bg-[color-mix(in_srgb,var(--kw-criminal)_15%,var(--card))] text-[var(--kw-criminal-shadow)]"
-              : "border-[var(--kw-honey)] bg-[color-mix(in_srgb,var(--kw-honey)_15%,var(--card))] text-[var(--kw-honey)]"
+              ? "border-(--kw-criminal-shadow) bg-[color-mix(in_srgb,var(--kw-criminal)_15%,var(--card))] text-(--kw-criminal-shadow)"
+              : "border-(--kw-honey) bg-[color-mix(in_srgb,var(--kw-honey)_15%,var(--card))] text-(--kw-honey)"
           }`}
         >
           {isWrong ? <Ban className="h-5 w-5" /> : <AlertTriangle className="h-5 w-5" />}
         </div>
 
-        <h2 className="mt-3 font-sans text-base font-bold text-[var(--ink)]">
+        <h2 className="mt-3 font-sans text-base font-bold text-ink">
           {isWrong
             ? msg.rejectionModal.wrongTitle
             : msg.rejectionModal.notPossibleTitle}
@@ -292,41 +289,41 @@ export function RejectionDialog({
 
         <p
           data-testid="rejection-body"
-          className="mt-2 max-w-[33ch] text-[13px] leading-relaxed text-[var(--ink2)]"
+          className="mt-2 max-w-[33ch] text-[13px] leading-relaxed text-ink2"
         >
           {locale === "vi" ? (
             isWrong ? (
               <>
                 Các lời khai đã mở bác bỏ khả năng{" "}
-                <strong className="font-bold text-[var(--ink)]">{name}</strong> là{" "}
-                <strong className="font-bold text-[var(--ink)]">{verdictVi}</strong>{" "}
+                <strong className="font-bold text-ink">{name}</strong> là{" "}
+                <strong className="font-bold text-ink">{verdictVi}</strong>{" "}
                 — hãy đọc kỹ lại manh mối theo một góc nhìn khác.
               </>
             ) : (
               <>
                 Các lời khai đã mở chưa đủ để chứng minh{" "}
-                <strong className="font-bold text-[var(--ink)]">{name}</strong> là{" "}
-                <strong className="font-bold text-[var(--ink)]">{verdictVi}</strong>{" "}
+                <strong className="font-bold text-ink">{name}</strong> là{" "}
+                <strong className="font-bold text-ink">{verdictVi}</strong>{" "}
                 — vẫn tồn tại kịch bản hợp lệ mà {name} là{" "}
-                <strong className="font-bold text-[var(--ink)]">{oppositeVi}</strong>.
+                <strong className="font-bold text-ink">{oppositeVi}</strong>.
                 Hãy mở thêm manh mối khác hoặc dùng Gợi ý.
               </>
             )
           ) : isWrong ? (
             <>
               The statements you&apos;ve unlocked rule out{" "}
-              <strong className="font-bold text-[var(--ink)]">{name}</strong> being{" "}
-              <strong className="font-bold text-[var(--ink)]">{verdict}</strong> —
+              <strong className="font-bold text-ink">{name}</strong> being{" "}
+              <strong className="font-bold text-ink">{verdict}</strong> —
               read them again and take another angle.
             </>
           ) : (
             <>
               You can&apos;t prove{" "}
-              <strong className="font-bold text-[var(--ink)]">{name}</strong> is{" "}
-              <strong className="font-bold text-[var(--ink)]">{verdict}</strong>{" "}
+              <strong className="font-bold text-ink">{name}</strong> is{" "}
+              <strong className="font-bold text-ink">{verdict}</strong>{" "}
               from the statements you&apos;ve unlocked yet — there&apos;s still a
               consistent case where {name} is{" "}
-              <strong className="font-bold text-[var(--ink)]">{opposite}</strong>.
+              <strong className="font-bold text-ink">{opposite}</strong>.
               Unlock more testimony first, or lean on a hint.
             </>
           )}
@@ -337,10 +334,10 @@ export function RejectionDialog({
             type="button"
             data-testid="rejection-share-btn"
             onClick={() => void handleLocalShare()}
-            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[10px] border-2 border-[var(--kw-line)] bg-[var(--paper)] py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:brightness-95"
+            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[10px] border-2 border-(--kw-line) bg-background py-2 text-xs font-bold text-ink transition-colors hover:brightness-95"
           >
             {copied ? (
-              <Check className="h-3.5 w-3.5 text-[var(--kw-mint-shadow)]" />
+              <Check className="h-3.5 w-3.5 text-(--kw-mint-shadow)" />
             ) : (
               <Share2 className="h-3.5 w-3.5" />
             )}
@@ -350,7 +347,7 @@ export function RejectionDialog({
             type="button"
             data-testid="rejection-keep-looking"
             onClick={onClose}
-            className="cursor-pointer rounded-[10px] border-2 border-[var(--kw-coral-shadow)] bg-[var(--kw-coral)] py-2 text-xs font-bold text-[var(--on-coral)] shadow-[2px_2px_0_0_var(--kw-coral-shadow)] transition-colors hover:brightness-95"
+            className="cursor-pointer rounded-[10px] border-2 border-(--kw-coral-shadow) bg-(--kw-coral) py-2 text-xs font-bold text-(--on-coral) shadow-[2px_2px_0_0_var(--kw-coral-shadow)] transition-colors hover:brightness-95"
           >
             {msg.rejectionModal.keepLooking}
           </button>
@@ -380,19 +377,19 @@ export function PauseModal({
   return (
     <ModalShell open={open} onClose={onResume} ariaLabel={msg.pauseModal.title}>
       <div className="flex flex-col items-center py-2 text-center">
-        <div className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[var(--kw-line)] bg-[var(--paper)]">
-          <Pause className="h-5 w-5 text-[var(--ink)]" />
+        <div className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-(--kw-line) bg-background">
+          <Pause className="h-5 w-5 text-ink" />
         </div>
-        <h2 className="mt-3 font-serif text-2xl font-bold text-[var(--ink)]">
+        <h2 className="mt-3 font-serif text-2xl font-bold text-ink">
           {msg.pauseModal.title}
         </h2>
-        <p className="mt-1.5 text-[13px] text-[var(--ink2)]">
+        <p className="mt-1.5 text-[13px] text-ink2">
           {msg.pauseModal.subtitle(elapsedFormatted)}
         </p>
         <button
           type="button"
           onClick={onResume}
-          className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-[10px] border-2 border-[var(--kw-coral-shadow)] bg-[var(--kw-coral)] px-6 py-2.5 text-sm font-bold text-[var(--on-coral)] shadow-[2px_2px_0_0_var(--kw-coral-shadow)] hover:brightness-95"
+          className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-[10px] border-2 border-(--kw-coral-shadow) bg-(--kw-coral) px-6 py-2.5 text-sm font-bold text-(--on-coral) shadow-[2px_2px_0_0_var(--kw-coral-shadow)] hover:brightness-95"
         >
           <Play className="h-4 w-4 fill-current" />
           {msg.pauseModal.resume}
@@ -428,70 +425,70 @@ export function TutorialModal({
         type="button"
         aria-label={msg.winModal.close}
         onClick={onClose}
-        className="absolute top-3.5 right-3.5 cursor-pointer rounded-md p-1 text-[var(--ink2)] hover:text-[var(--ink)]"
+        className="absolute top-3.5 right-3.5 cursor-pointer rounded-md p-1 text-ink2 hover:text-ink"
       >
         <X className="h-4 w-4" />
       </button>
 
       <div className="text-center">
-        <h2 className="font-serif text-3xl font-bold text-[var(--ink)]">
+        <h2 className="font-serif text-3xl font-bold text-ink">
           {msg.tutorialModal.title}
         </h2>
-        <p className="mt-1 text-xs font-bold tracking-wider uppercase text-[var(--ink2)]">
+        <p className="mt-1 text-xs font-bold tracking-wider uppercase text-ink2">
           {msg.tutorialModal.subtitle}
         </p>
 
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           {/* Step 1 */}
-          <div className="flex flex-col items-center rounded-xl border border-[var(--kw-line)] bg-[var(--paper)]/60 p-4">
+          <div className="flex flex-col items-center rounded-xl border border-(--kw-line) bg-background/60 p-4">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-16 w-14 flex-col items-center justify-center rounded-lg border-2 border-[var(--kw-mint-shadow)] bg-[color-mix(in_srgb,var(--kw-mint)_15%,var(--card))]">
+              <div className="flex h-16 w-14 flex-col items-center justify-center rounded-lg border-2 border-(--kw-mint-shadow) bg-[color-mix(in_srgb,var(--kw-mint)_15%,var(--card))]">
                 <PersonAvatar name="Ada" gender="female" className="h-7 w-7" />
                 <span className="mt-1 text-[10px] font-bold">Ada</span>
               </div>
-              <div className="flex h-16 w-14 flex-col items-center justify-center rounded-lg border-2 border-[var(--kw-criminal-shadow)] bg-[color-mix(in_srgb,var(--kw-criminal)_20%,var(--card))]">
+              <div className="flex h-16 w-14 flex-col items-center justify-center rounded-lg border-2 border-(--kw-criminal-shadow) bg-[color-mix(in_srgb,var(--kw-criminal)_20%,var(--card))]">
                 <PersonAvatar name="Ivo" gender="male" className="h-7 w-7" />
                 <span className="mt-1 text-[10px] font-bold">Ivo</span>
               </div>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-[var(--ink2)]">
+            <p className="mt-3 text-xs leading-relaxed text-ink2">
               {msg.tutorialModal.step1}
             </p>
           </div>
 
           {/* Step 2 */}
-          <div className="flex flex-col items-center rounded-xl border border-[var(--kw-line)] bg-[var(--paper)]/60 p-4">
+          <div className="flex flex-col items-center rounded-xl border border-(--kw-line) bg-background/60 p-4">
             <div className="flex items-center gap-2">
-              <span className="rounded-lg border border-[var(--kw-line)] bg-[var(--card)] px-2.5 py-2 text-[10px] font-bold">
+              <span className="rounded-lg border border-(--kw-line) bg-card px-2.5 py-2 text-[10px] font-bold">
                 No criminals in col C
               </span>
-              <span className="text-xs text-[var(--ink2)]">→</span>
-              <div className="flex h-16 w-14 flex-col items-center justify-center rounded-lg border-2 border-[var(--kw-mint-shadow)] bg-[color-mix(in_srgb,var(--kw-mint)_15%,var(--card))]">
+              <span className="text-xs text-ink2">→</span>
+              <div className="flex h-16 w-14 flex-col items-center justify-center rounded-lg border-2 border-(--kw-mint-shadow) bg-[color-mix(in_srgb,var(--kw-mint)_15%,var(--card))]">
                 <PersonAvatar name="Isla" gender="female" className="h-7 w-7" />
                 <span className="mt-1 text-[10px] font-bold">Isla</span>
               </div>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-[var(--ink2)]">
+            <p className="mt-3 text-xs leading-relaxed text-ink2">
               {msg.tutorialModal.step2}
             </p>
           </div>
 
           {/* Step 3 */}
-          <div className="flex flex-col items-center rounded-xl border border-[var(--kw-line)] bg-[var(--paper)]/60 p-4">
+          <div className="flex flex-col items-center rounded-xl border border-(--kw-line) bg-background/60 p-4">
             <div className="flex items-center gap-2">
-              <div className="flex h-16 w-14 flex-col items-center justify-center rounded-lg border border-[var(--kw-line)] bg-[var(--card)]">
+              <div className="flex h-16 w-14 flex-col items-center justify-center rounded-lg border border-(--kw-line) bg-card">
                 <PersonAvatar name="Dev" gender="male" className="h-7 w-7" />
                 <span className="mt-1 text-[10px] font-bold">Dev</span>
               </div>
-              <span className="text-xs text-[var(--ink2)]">→</span>
-              <div className="flex h-16 w-14 flex-col items-center justify-center rounded-lg border-2 border-[var(--kw-mint-shadow)] bg-[color-mix(in_srgb,var(--kw-mint)_15%,var(--card))] px-1">
+              <span className="text-xs text-ink2">→</span>
+              <div className="flex h-16 w-14 flex-col items-center justify-center rounded-lg border-2 border-(--kw-mint-shadow) bg-[color-mix(in_srgb,var(--kw-mint)_15%,var(--card))] px-1">
                 <span className="text-[9px] font-bold">Dev</span>
-                <span className="mt-0.5 text-[8px] leading-tight text-[var(--ink2)]">
+                <span className="mt-0.5 text-[8px] leading-tight text-ink2">
                   1 criminal in row 2
                 </span>
               </div>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-[var(--ink2)]">
+            <p className="mt-3 text-xs leading-relaxed text-ink2">
               {msg.tutorialModal.step3}
             </p>
           </div>
@@ -501,14 +498,14 @@ export function TutorialModal({
           <button
             type="button"
             onClick={onClose}
-            className="cursor-pointer rounded-[10px] border-2 border-[var(--kw-line)] bg-[var(--paper)] px-5 py-2 text-xs font-bold text-[var(--ink)] hover:brightness-95"
+            className="cursor-pointer rounded-[10px] border-2 border-(--kw-line) bg-background px-5 py-2 text-xs font-bold text-ink hover:brightness-95"
           >
             {msg.tutorialModal.skip}
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] border-2 border-[var(--kw-coral-shadow)] bg-[var(--kw-coral)] px-5 py-2 text-xs font-bold text-[var(--on-coral)] shadow-[2px_2px_0_0_var(--kw-coral-shadow)] hover:brightness-95"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] border-2 border-(--kw-coral-shadow) bg-(--kw-coral) px-5 py-2 text-xs font-bold text-(--on-coral) shadow-[2px_2px_0_0_var(--kw-coral-shadow)] hover:brightness-95"
           >
             <Sparkles className="h-3.5 w-3.5" />
             {msg.tutorialModal.start}
@@ -579,21 +576,21 @@ export function HowToPlayModal({
       ariaLabel={ht.title}
     >
       {/* Top drag handle + sticky header */}
-      <div className="shrink-0 border-b border-[var(--hair)] px-5 pt-2.5 pb-3.5">
+      <div className="shrink-0 border-b border-(--hair) px-5 pt-2.5 pb-3.5">
         <div
           aria-hidden="true"
-          className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-[var(--kw-line)]"
+          className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-(--kw-line)"
         />
         <div className="flex items-center justify-between">
           <h2 className="flex items-center gap-2 font-serif text-xl font-bold">
-            <HelpCircle className="h-5 w-5 text-[var(--kw-coral)]" />
+            <HelpCircle className="h-5 w-5 text-(--kw-coral)" />
             {ht.title}
           </h2>
           <button
             type="button"
             aria-label={msg.winModal.close}
             onClick={onClose}
-            className="cursor-pointer rounded-md p-1 text-[var(--ink2)] transition-colors hover:text-[var(--ink)]"
+            className="cursor-pointer rounded-md p-1 text-ink2 transition-colors hover:text-ink"
           >
             <X className="h-4 w-4" />
           </button>
@@ -608,20 +605,20 @@ export function HowToPlayModal({
             onClose();
             onReplayTutorial();
           }}
-          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-[var(--kw-coral-shadow)] bg-[color-mix(in_srgb,var(--kw-coral)_16%,var(--card))] py-2.5 text-xs font-bold text-[var(--ink)] transition-colors hover:brightness-105"
+          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-(--kw-coral-shadow) bg-[color-mix(in_srgb,var(--kw-coral)_16%,var(--card))] py-2.5 text-xs font-bold text-ink transition-colors hover:brightness-105"
         >
-          <RotateCcw className="h-3.5 w-3.5 text-[var(--kw-coral)]" />
+          <RotateCcw className="h-3.5 w-3.5 text-(--kw-coral)" />
           {ht.replayTutorial}
         </button>
 
         {/* Intro Lead Box */}
-        <div className="rounded-xl border border-[var(--kw-line)] bg-[var(--paper)]/60 px-4 py-3 text-[13px] text-[var(--ink)]">
+        <div className="rounded-xl border border-(--kw-line) bg-background/60 px-4 py-3 text-[13px] text-ink">
           {ht.introBeforeCriminal}
-          <strong className="font-bold text-[var(--kw-criminal-shadow)]">
+          <strong className="font-bold text-(--kw-criminal-shadow)">
             {ht.criminalWord}
           </strong>
           {ht.introBetween}
-          <strong className="font-bold text-[var(--kw-mint-shadow)]">
+          <strong className="font-bold text-(--kw-mint-shadow)">
             {ht.innocentWord}
           </strong>
           {ht.introAfter}
@@ -629,25 +626,25 @@ export function HowToPlayModal({
 
         {/* SECTION 1: THE LOOP */}
         <section className="space-y-3">
-          <p className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-[var(--ink2)]">
+          <p className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-ink2">
             {ht.loopSectionLabel}
           </p>
-          <h3 className="font-serif text-lg font-bold text-[var(--ink)]">
+          <h3 className="font-serif text-lg font-bold text-ink">
             {ht.howItWorksTitle}
           </h3>
-          <p className="text-[var(--ink2)]">{ht.howItWorksBody}</p>
+          <p className="text-ink2">{ht.howItWorksBody}</p>
 
           {/* Mini Flip Diagram */}
-          <div className="rounded-xl border border-[var(--kw-line)] bg-[var(--paper)]/70 p-4">
+          <div className="rounded-xl border border-(--kw-line) bg-background/70 p-4">
             <div className="flex items-center justify-center gap-3 sm:gap-5">
-              <div className="flex h-20 w-[70px] flex-col items-center justify-center rounded-[10px] border-2 border-[var(--kw-line)] bg-[var(--card)] p-1.5">
+              <div className="flex h-20 w-17.5 flex-col items-center justify-center rounded-[10px] border-2 border-(--kw-line) bg-card p-1.5">
                 <PersonAvatar name="Ada" gender="female" className="h-8 w-8" />
                 <span className="mt-1 text-[11px] font-bold">Ada</span>
               </div>
-              <ArrowRight className="h-4 w-4 text-[var(--ink2)]" />
-              <div className="relative flex h-20 w-[78px] flex-col items-center justify-center rounded-[10px] border-2 border-[var(--kw-mint-shadow)] bg-[color-mix(in_srgb,var(--kw-mint)_18%,var(--card))] p-1.5 text-center">
-                <span className="text-[10px] font-bold text-[var(--ink)]">Ada</span>
-                <span className="mt-0.5 text-[9px] leading-tight text-[var(--ink2)]">
+              <ArrowRight className="h-4 w-4 text-ink2" />
+              <div className="relative flex h-20 w-19.5 flex-col items-center justify-center rounded-[10px] border-2 border-(--kw-mint-shadow) bg-[color-mix(in_srgb,var(--kw-mint)_18%,var(--card))] p-1.5 text-center">
+                <span className="text-[10px] font-bold text-ink">Ada</span>
+                <span className="mt-0.5 text-[9px] leading-tight text-ink2">
                   {locale === "vi" ? "2 tội phạm ở cột C" : "2 criminals in col C"}
                 </span>
                 <span className="absolute -bottom-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#46c988] text-[#0c2c1e]">
@@ -655,55 +652,55 @@ export function HowToPlayModal({
                 </span>
               </div>
             </div>
-            <p className="mt-3 text-center text-[11px] text-[var(--ink2)]">
+            <p className="mt-3 text-center text-[11px] text-ink2">
               {ht.loopDiagramCaptionBefore}
-              <strong className="text-[var(--kw-mint-shadow)]">{ht.innocentWord}</strong>
+              <strong className="text-(--kw-mint-shadow)">{ht.innocentWord}</strong>
               {ht.loopDiagramCaptionMid}
-              <strong className="text-[var(--kw-criminal-shadow)]">{ht.criminalWord}</strong>
+              <strong className="text-(--kw-criminal-shadow)">{ht.criminalWord}</strong>
               {ht.loopDiagramCaptionAfter}
             </p>
           </div>
 
-          <ul className="space-y-2 text-xs text-[var(--ink2)]">
+          <ul className="space-y-2 text-xs text-ink2">
             <li className="flex items-start gap-2">
-              <UserCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--kw-mint-shadow)]" />
+              <UserCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-(--kw-mint-shadow)" />
               <span>{ht.loopBullets.tap}</span>
             </li>
             <li className="flex items-start gap-2">
-              <FileText className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--kw-hl-blue)]" />
+              <FileText className="mt-0.5 h-3.5 w-3.5 shrink-0 text-(--kw-hl-blue)" />
               <span>{ht.loopBullets.spotlight}</span>
             </li>
             <li className="flex items-start gap-2">
-              <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--kw-hl-amber)]" />
+              <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-(--kw-hl-amber)" />
               <span>{ht.loopBullets.markHint}</span>
             </li>
           </ul>
         </section>
 
         {/* SECTION 2: CLUES & SPOTLIGHT COLOR LEGEND */}
-        <section className="space-y-3 border-t border-[var(--hair)] pt-4">
-          <p className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-[var(--ink2)]">
+        <section className="space-y-3 border-t border-(--hair) pt-4">
+          <p className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-ink2">
             {ht.cluesSectionLabel}
           </p>
-          <h3 className="font-serif text-lg font-bold text-[var(--ink)]">
+          <h3 className="font-serif text-lg font-bold text-ink">
             {ht.readStatementsTitle}
           </h3>
-          <p className="text-[var(--ink2)]">{ht.readStatementsBody}</p>
+          <p className="text-ink2">{ht.readStatementsBody}</p>
 
-          <div className="rounded-xl border border-[var(--kw-line)] bg-[var(--paper)]/70 p-3.5">
+          <div className="rounded-xl border border-(--kw-line) bg-background/70 p-3.5">
             <p className="mb-3 text-center text-xs">
               {ht.exampleCluePre}
-              <span className="font-bold text-[var(--kw-hl-amber)]">
+              <span className="font-bold text-(--kw-hl-amber)">
                 {ht.exampleClueAnchor}
               </span>
               {ht.exampleClueMid}
-              <span className="font-bold text-[var(--kw-hl-blue)]">
+              <span className="font-bold text-(--kw-hl-blue)">
                 {ht.exampleClueSubject}
               </span>
               {ht.exampleCluePost}
             </p>
 
-            <div className="mx-auto grid max-w-[280px] grid-cols-4 gap-1.5">
+            <div className="mx-auto grid max-w-70 grid-cols-4 gap-1.5">
               {MINI_SPOTLIGHT_GRID.map((c, idx) => {
                 const bgRing =
                   c.rings && c.rings.length === 2
@@ -712,7 +709,7 @@ export function HowToPlayModal({
                 return (
                   <div
                     key={c.code}
-                    className={`relative flex aspect-square flex-col items-center justify-center rounded-lg border border-[var(--kw-line)] bg-[var(--card)] p-1 ${
+                    className={`relative flex aspect-square flex-col items-center justify-center rounded-lg border border-(--kw-line) bg-card p-1 ${
                       c.faded ? "opacity-30" : "opacity-100"
                     }`}
                   >
@@ -737,7 +734,7 @@ export function HowToPlayModal({
                     {idx === 0 && (
                       <span
                         aria-hidden="true"
-                        className="absolute -top-1.5 -right-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)]"
+                        className="absolute -top-1.5 -right-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-ink bg-background text-ink"
                       >
                         <Search className="h-2 w-2" />
                       </span>
@@ -749,14 +746,14 @@ export function HowToPlayModal({
               })}
             </div>
 
-            <div className="mt-3 space-y-1 border-t border-[var(--hair)] pt-2.5">
+            <div className="mt-3 space-y-1 border-t border-(--hair) pt-2.5">
               {ht.colorLegend.map((item) => (
                 <div key={item.role} className="flex items-center gap-2 text-[11px]">
                   <span
                     className="inline-block h-2.5 w-2.5 shrink-0 rounded-[3px]"
                     style={{ backgroundColor: legendColorMap[item.role] }}
                   />
-                  <span className="text-[var(--ink2)]">{item.label}</span>
+                  <span className="text-ink2">{item.label}</span>
                 </div>
               ))}
             </div>
@@ -764,29 +761,29 @@ export function HowToPlayModal({
         </section>
 
         {/* SECTION 3: GLOSSARY */}
-        <section className="space-y-3 border-t border-[var(--hair)] pt-4">
-          <p className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-[var(--ink2)]">
+        <section className="space-y-3 border-t border-(--hair) pt-4">
+          <p className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-ink2">
             {ht.glossarySectionLabel}
           </p>
-          <h3 className="font-serif text-lg font-bold text-[var(--ink)]">
+          <h3 className="font-serif text-lg font-bold text-ink">
             {ht.wordingTitle}
           </h3>
-          <p className="text-[var(--ink2)]">{ht.wordingLead}</p>
+          <p className="text-ink2">{ht.wordingLead}</p>
 
           <div className="space-y-4">
             {ht.wordingGroups.map((group) => (
               <div key={group.heading} className="space-y-2">
-                <p className="font-mono text-[10px] font-bold tracking-widest uppercase text-[var(--ink2)]">
+                <p className="font-mono text-[10px] font-bold tracking-widest uppercase text-ink2">
                   {group.heading}
                 </p>
                 <div className="space-y-1.5">
                   {group.items.map((item) => (
                     <div
                       key={item.term}
-                      className="rounded-lg border border-[var(--kw-line)] bg-[var(--paper)]/55 px-3 py-2"
+                      className="rounded-lg border border-(--kw-line) bg-background/55 px-3 py-2"
                     >
-                      <p className="text-xs font-bold text-[var(--ink)]">{item.term}</p>
-                      <p className="mt-0.5 text-xs text-[var(--ink2)]">{item.desc}</p>
+                      <p className="text-xs font-bold text-ink">{item.term}</p>
+                      <p className="mt-0.5 text-xs text-ink2">{item.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -796,25 +793,25 @@ export function HowToPlayModal({
         </section>
 
         {/* SECTION 4: GROUND RULES */}
-        <section className="space-y-3 border-t border-[var(--hair)] pt-4">
-          <p className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-[var(--ink2)]">
+        <section className="space-y-3 border-t border-(--hair) pt-4">
+          <p className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-ink2">
             {ht.rulesSectionLabel}
           </p>
-          <h3 className="font-serif text-lg font-bold text-[var(--ink)]">
+          <h3 className="font-serif text-lg font-bold text-ink">
             {ht.rulesTitle}
           </h3>
           <div className="space-y-2">
             {ht.rulesDetailed.map((rule, idx) => (
               <div
                 key={rule.title}
-                className="flex items-start gap-3 rounded-lg border border-[var(--kw-line)] bg-[var(--paper)]/50 p-3"
+                className="flex items-start gap-3 rounded-lg border border-(--kw-line) bg-background/50 p-3"
               >
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--kw-line)] font-mono text-[11px] font-bold text-[var(--ink)]">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-(--kw-line) font-mono text-[11px] font-bold text-ink">
                   {idx + 1}
                 </span>
                 <div>
-                  <p className="text-xs font-bold text-[var(--ink)]">{rule.title}</p>
-                  <p className="mt-0.5 text-xs text-[var(--ink2)]">{rule.desc}</p>
+                  <p className="text-xs font-bold text-ink">{rule.title}</p>
+                  <p className="mt-0.5 text-xs text-ink2">{rule.desc}</p>
                 </div>
               </div>
             ))}
@@ -822,54 +819,54 @@ export function HowToPlayModal({
         </section>
 
         {/* SECTION 5: MINI WALKTHROUGH + WIN CONDITION */}
-        <section className="space-y-3 border-t border-[var(--hair)] pt-4">
-          <p className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-[var(--ink2)]">
+        <section className="space-y-3 border-t border-(--hair) pt-4">
+          <p className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-ink2">
             {ht.walkthroughSectionLabel}
           </p>
-          <h3 className="font-serif text-base font-bold text-[var(--ink)]">
+          <h3 className="font-serif text-base font-bold text-ink">
             {ht.walkthroughTitle}
           </h3>
-          <div className="rounded-xl border border-[var(--kw-line)] bg-[var(--paper)]/65 p-3">
+          <div className="rounded-xl border border-(--kw-line) bg-background/65 p-3">
             <div className="grid grid-cols-4 gap-1.5 text-center font-mono text-[10px]">
-              <div className="rounded-md border border-[var(--kw-mint-shadow)] bg-[color-mix(in_srgb,var(--kw-mint)_18%,var(--card))] py-1.5">
+              <div className="rounded-md border border-(--kw-mint-shadow) bg-[color-mix(in_srgb,var(--kw-mint)_18%,var(--card))] py-1.5">
                 <p className="font-bold">0 in col C</p>
-                <p className="text-[9px] text-[var(--kw-mint-shadow)]">Hugo</p>
+                <p className="text-[9px] text-(--kw-mint-shadow)">Hugo</p>
               </div>
-              <div className="rounded-md border border-[var(--kw-mint-shadow)] bg-[color-mix(in_srgb,var(--kw-mint)_14%,var(--card))] py-1.5">
+              <div className="rounded-md border border-(--kw-mint-shadow) bg-[color-mix(in_srgb,var(--kw-mint)_14%,var(--card))] py-1.5">
                 <p className="font-bold">Cara/Finn/Isla</p>
-                <p className="text-[9px] text-[var(--kw-mint-shadow)]">Innocent</p>
+                <p className="text-[9px] text-(--kw-mint-shadow)">Innocent</p>
               </div>
-              <div className="rounded-md border border-[var(--kw-criminal-shadow)] bg-[color-mix(in_srgb,var(--kw-criminal)_20%,var(--card))] py-1.5">
+              <div className="rounded-md border border-(--kw-criminal-shadow) bg-[color-mix(in_srgb,var(--kw-criminal)_20%,var(--card))] py-1.5">
                 <p className="font-bold">1 crim nbr</p>
-                <p className="text-[9px] text-[var(--kw-criminal-shadow)]">Dev = Crim</p>
+                <p className="text-[9px] text-(--kw-criminal-shadow)">Dev = Crim</p>
               </div>
-              <div className="rounded-md border border-[var(--kw-mint-shadow)] bg-[color-mix(in_srgb,var(--kw-mint)_22%,var(--card))] py-1.5">
+              <div className="rounded-md border border-(--kw-mint-shadow) bg-[color-mix(in_srgb,var(--kw-mint)_22%,var(--card))] py-1.5">
                 <p className="font-bold">9 / 9</p>
-                <p className="text-[9px] text-[var(--kw-mint-shadow)]">Solved</p>
+                <p className="text-[9px] text-(--kw-mint-shadow)">Solved</p>
               </div>
             </div>
-            <p className="mt-2.5 text-xs text-[var(--ink2)]">{ht.walkthroughCaption}</p>
+            <p className="mt-2.5 text-xs text-ink2">{ht.walkthroughCaption}</p>
           </div>
 
           <div className="pt-1">
-            <p className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-[var(--ink2)]">
+            <p className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-ink2">
               {ht.winSectionLabel}
             </p>
-            <h4 className="mt-1 font-serif text-base font-bold text-[var(--ink)]">
+            <h4 className="mt-1 font-serif text-base font-bold text-ink">
               {ht.winTitle}
             </h4>
-            <p className="mt-1 text-xs text-[var(--ink2)]">{ht.winDesc}</p>
+            <p className="mt-1 text-xs text-ink2">{ht.winDesc}</p>
           </div>
         </section>
       </div>
 
       {/* Sticky Footer */}
-      <div className="shrink-0 border-t border-[var(--hair)] bg-[var(--card)] px-5 py-3 flex justify-end">
+      <div className="shrink-0 border-t border-(--hair) bg-card px-5 py-3 flex justify-end">
         <button
           type="button"
           data-testid="how-to-got-it-btn"
           onClick={onClose}
-          className="cursor-pointer rounded-[10px] border-2 border-[var(--kw-coral-shadow)] bg-[var(--kw-coral)] px-6 py-2 text-xs font-bold text-[var(--on-coral)] shadow-[2px_2px_0_0_var(--kw-coral-shadow)] transition-colors hover:brightness-95"
+          className="cursor-pointer rounded-[10px] border-2 border-(--kw-coral-shadow) bg-(--kw-coral) px-6 py-2 text-xs font-bold text-(--on-coral) shadow-[2px_2px_0_0_var(--kw-coral-shadow)] transition-colors hover:brightness-95"
         >
           {ht.gotIt}
         </button>
@@ -891,7 +888,7 @@ function ToggleRow({
   checked,
   onToggle,
 }: {
-  icon: React.ReactNode;
+  icon: ReactNode;
   label: string;
   desc: string;
   checked: boolean;
@@ -900,10 +897,10 @@ function ToggleRow({
   return (
     <div className="flex items-center justify-between gap-3 py-2.5">
       <div className="flex items-start gap-2.5">
-        <span className="mt-0.5 text-[var(--ink2)]">{icon}</span>
+        <span className="mt-0.5 text-ink2">{icon}</span>
         <div>
-          <p className="text-sm font-bold text-[var(--ink)]">{label}</p>
-          <p className="text-xs text-[var(--ink2)]">{desc}</p>
+          <p className="text-sm font-bold text-ink">{label}</p>
+          <p className="text-xs text-ink2">{desc}</p>
         </div>
       </div>
       <button
@@ -912,12 +909,12 @@ function ToggleRow({
         aria-checked={checked}
         aria-label={label}
         onClick={onToggle}
-        className={`relative h-6 w-11 shrink-0 cursor-pointer rounded-full border border-[var(--kw-line)] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          checked ? "bg-[var(--kw-mint)]" : "bg-[var(--paper)]"
+        className={`relative h-6 w-11 shrink-0 cursor-pointer rounded-full border border-(--kw-line) transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          checked ? "bg-(--kw-mint)" : "bg-background"
         }`}
       >
         <span
-          className={`block h-4 w-4 rounded-full bg-[var(--card)] shadow transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`block h-4 w-4 rounded-full bg-card shadow transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             checked ? "translate-x-5" : "translate-x-1"
           }`}
         />
@@ -989,7 +986,7 @@ export function SettingsModal({
       <div className="shrink-0 px-5 pt-2.5 pb-2">
         <div
           aria-hidden="true"
-          className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-[var(--kw-line)]"
+          className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-(--kw-line)"
         />
         <div className="flex items-center justify-between">
           <h2 className="font-serif text-xl font-bold">{msg.settingsModal.title}</h2>
@@ -997,7 +994,7 @@ export function SettingsModal({
             type="button"
             aria-label={msg.settingsModal.close}
             onClick={onClose}
-            className="cursor-pointer rounded-md p-1 text-[var(--ink2)] hover:text-[var(--ink)]"
+            className="cursor-pointer rounded-md p-1 text-ink2 hover:text-ink"
           >
             <X className="h-4 w-4" />
           </button>
@@ -1005,10 +1002,10 @@ export function SettingsModal({
       </div>
 
       <div className="flex-1 overflow-y-auto px-5 pb-5">
-        <p className="mt-2 font-mono text-[10.5px] font-bold tracking-widest text-[var(--ink2)]">
+        <p className="mt-2 font-mono text-[10.5px] font-bold tracking-widest text-ink2">
           {msg.settingsModal.display}
         </p>
-        <div className="mt-1 divide-y divide-[var(--hair)]">
+        <div className="mt-1 divide-y divide-(--hair)">
           <ToggleRow
             icon={<Clock className="h-4 w-4" />}
             label={msg.settingsModal.showTimer}
@@ -1032,12 +1029,12 @@ export function SettingsModal({
           />
           <div className="flex items-center justify-between gap-3 py-2.5">
             <div className="flex items-start gap-2.5">
-              <Globe className="mt-0.5 h-4 w-4 text-[var(--ink2)]" />
+              <Globe className="mt-0.5 h-4 w-4 text-ink2" />
               <div>
-                <p className="text-sm font-bold text-[var(--ink)]">
+                <p className="text-sm font-bold text-ink">
                   {msg.settingsModal.language}
                 </p>
-                <p className="text-xs text-[var(--ink2)]">
+                <p className="text-xs text-ink2">
                   {msg.settingsModal.languageDesc}
                 </p>
               </div>
@@ -1045,14 +1042,14 @@ export function SettingsModal({
             <button
               type="button"
               onClick={onToggleLocale}
-              className="cursor-pointer rounded-lg border-2 border-[var(--kw-line)] bg-[var(--paper)] px-3 py-1 font-mono text-xs font-bold text-[var(--ink)] hover:brightness-95"
+              className="cursor-pointer rounded-lg border-2 border-(--kw-line) bg-background px-3 py-1 font-mono text-xs font-bold text-ink hover:brightness-95"
             >
               {locale === "vi" ? "TIẾNG VIỆT" : "ENGLISH"}
             </button>
           </div>
         </div>
 
-        <p className="mt-4 font-mono text-[10.5px] font-bold tracking-widest text-[var(--ink2)]">
+        <p className="mt-4 font-mono text-[10.5px] font-bold tracking-widest text-ink2">
           {msg.settingsModal.game}
         </p>
         <div className="mt-2 space-y-1.5">
@@ -1060,12 +1057,12 @@ export function SettingsModal({
             type="button"
             data-testid="settings-share-btn"
             onClick={() => void handleSettingsShare()}
-            className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-[var(--kw-line)] bg-[var(--paper)]/50 px-3 py-2 text-left text-sm font-bold hover:bg-[var(--paper)]"
+            className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-(--kw-line) bg-background/50 px-3 py-2 text-left text-sm font-bold hover:bg-background"
           >
             {copied ? (
-              <Check className="h-4 w-4 text-[var(--kw-mint-shadow)]" />
+              <Check className="h-4 w-4 text-(--kw-mint-shadow)" />
             ) : (
-              <Share2 className="h-4 w-4 text-[var(--ink2)]" />
+              <Share2 className="h-4 w-4 text-ink2" />
             )}
             <span>
               {copied ? msg.actions.copied : msg.settingsModal.shareScenario}
@@ -1077,9 +1074,9 @@ export function SettingsModal({
               onClose();
               onOpenStats();
             }}
-            className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-[var(--kw-line)] bg-[var(--paper)]/50 px-3 py-2 text-left text-sm font-bold hover:bg-[var(--paper)]"
+            className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-(--kw-line) bg-background/50 px-3 py-2 text-left text-sm font-bold hover:bg-background"
           >
-            <BarChart3 className="h-4 w-4 text-[var(--ink2)]" />
+            <BarChart3 className="h-4 w-4 text-ink2" />
             {msg.settingsModal.yourStats}
           </button>
           <button
@@ -1088,7 +1085,7 @@ export function SettingsModal({
               onClose();
               onRestart();
             }}
-            className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-[var(--kw-criminal-shadow)]/60 bg-[color-mix(in_srgb,var(--kw-criminal)_10%,var(--card))] px-3 py-2 text-left text-sm font-bold text-[var(--kw-criminal-shadow)] hover:brightness-110"
+            className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-(--kw-criminal-shadow)/60 bg-[color-mix(in_srgb,var(--kw-criminal)_10%,var(--card))] px-3 py-2 text-left text-sm font-bold text-(--kw-criminal-shadow) hover:brightness-110"
           >
             <RotateCcw className="h-4 w-4" />
             {msg.settingsModal.startAgain}
@@ -1162,18 +1159,18 @@ export function StatsModal({
       <div className="shrink-0 px-5 pt-2.5 pb-2">
         <div
           aria-hidden="true"
-          className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-[var(--kw-line)]"
+          className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-(--kw-line)"
         />
         <div className="flex items-center justify-between">
           <h2 className="flex items-center gap-2 font-serif text-xl font-bold">
-            <BarChart3 className="h-5 w-5 text-[var(--kw-coral)]" />
+            <BarChart3 className="h-5 w-5 text-(--kw-coral)" />
             {msg.statsModal.title}
           </h2>
           <button
             type="button"
             aria-label={msg.statsModal.close}
             onClick={onClose}
-            className="cursor-pointer rounded-md p-1 text-[var(--ink2)] hover:text-[var(--ink)]"
+            className="cursor-pointer rounded-md p-1 text-ink2 hover:text-ink"
           >
             <X className="h-4 w-4" />
           </button>
@@ -1196,29 +1193,29 @@ export function StatsModal({
           ].map((item) => (
             <div
               key={item.label}
-              className="rounded-lg border border-[var(--kw-line)] bg-[var(--paper)]/60 px-2 py-2.5"
+              className="rounded-lg border border-(--kw-line) bg-background/60 px-2 py-2.5"
             >
-              <p className="font-mono text-lg font-bold text-[var(--ink)]">
+              <p className="font-mono text-lg font-bold text-ink">
                 {item.value}
               </p>
-              <p className="mt-0.5 text-[10px] font-bold text-[var(--ink2)]">
+              <p className="mt-0.5 text-[10px] font-bold text-ink2">
                 {item.label}
               </p>
             </div>
           ))}
         </div>
 
-        <p className="mt-4 font-mono text-[10.5px] font-bold tracking-wider uppercase text-[var(--ink2)]">
+        <p className="mt-4 font-mono text-[10.5px] font-bold tracking-wider uppercase text-ink2">
           {msg.statsModal.byLevel}
         </p>
         <div className="mt-2 space-y-1.5">
           {levels.map((lv) => (
             <div
               key={lv}
-              className="flex items-center justify-between rounded-lg border border-[var(--kw-line)] bg-[var(--paper)]/40 px-3 py-1.5 text-xs"
+              className="flex items-center justify-between rounded-lg border border-(--kw-line) bg-background/40 px-3 py-1.5 text-xs"
             >
               <span className="font-bold">{LEVEL_LABELS[lv][locale]}</span>
-              <span className="font-mono text-[var(--ink2)]">
+              <span className="font-mono text-ink2">
                 {stats.solvedByLevel[lv] ?? 0} ·{" "}
                 {stats.bestTimeSec[lv] !== undefined
                   ? formatSec(stats.bestTimeSec[lv]!)
@@ -1272,35 +1269,35 @@ export function WinModal({
         type="button"
         aria-label={msg.winModal.close}
         onClick={onClose}
-        className="absolute top-3.5 right-3.5 cursor-pointer rounded-md p-1 text-[var(--ink2)] hover:text-[var(--ink)]"
+        className="absolute top-3.5 right-3.5 cursor-pointer rounded-md p-1 text-ink2 hover:text-ink"
       >
         <X className="h-4 w-4" />
       </button>
       <div className="flex flex-col items-center text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[var(--kw-mint-shadow)] bg-[color-mix(in_srgb,var(--kw-mint)_20%,var(--card))] text-[var(--kw-mint-shadow)]">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-(--kw-mint-shadow) bg-[color-mix(in_srgb,var(--kw-mint)_20%,var(--card))] text-(--kw-mint-shadow)">
           <Check className="h-6 w-6" />
         </div>
-        <h2 className="mt-3 font-serif text-2xl font-bold text-[var(--ink)]">
+        <h2 className="mt-3 font-serif text-2xl font-bold text-ink">
           {msg.winModal.title}
         </h2>
-        <p className="mt-1 text-xs text-[var(--ink2)]">{msg.winModal.subtitle}</p>
+        <p className="mt-1 text-xs text-ink2">{msg.winModal.subtitle}</p>
 
         <div className="mt-4 grid w-full grid-cols-3 gap-2">
-          <div className="rounded-lg border border-[var(--kw-line)] bg-[var(--paper)]/60 py-2">
+          <div className="rounded-lg border border-(--kw-line) bg-background/60 py-2">
             <p className="font-mono text-base font-bold">{elapsedFormatted}</p>
-            <p className="text-[10px] font-bold text-[var(--ink2)]">
+            <p className="text-[10px] font-bold text-ink2">
               {msg.winModal.time}
             </p>
           </div>
-          <div className="rounded-lg border border-[var(--kw-line)] bg-[var(--paper)]/60 py-2">
+          <div className="rounded-lg border border-(--kw-line) bg-background/60 py-2">
             <p className="font-mono text-base font-bold">{mistakes}</p>
-            <p className="text-[10px] font-bold text-[var(--ink2)]">
+            <p className="text-[10px] font-bold text-ink2">
               {msg.winModal.mistakes}
             </p>
           </div>
-          <div className="rounded-lg border border-[var(--kw-line)] bg-[var(--paper)]/60 py-2">
+          <div className="rounded-lg border border-(--kw-line) bg-background/60 py-2">
             <p className="font-mono text-base font-bold">{hintsUsed}</p>
-            <p className="text-[10px] font-bold text-[var(--ink2)]">
+            <p className="text-[10px] font-bold text-ink2">
               {msg.winModal.hints}
             </p>
           </div>
@@ -1310,7 +1307,7 @@ export function WinModal({
           <button
             type="button"
             onClick={onNewGrid}
-            className="cursor-pointer rounded-[10px] border-2 border-[var(--kw-coral-shadow)] bg-[var(--kw-coral)] py-2 text-xs font-bold text-[var(--on-coral)] shadow-[2px_2px_0_0_var(--kw-coral-shadow)] hover:brightness-95"
+            className="cursor-pointer rounded-[10px] border-2 border-(--kw-coral-shadow) bg-(--kw-coral) py-2 text-xs font-bold text-(--on-coral) shadow-[2px_2px_0_0_var(--kw-coral-shadow)] hover:brightness-95"
           >
             {msg.winModal.playAnother}
           </button>
@@ -1318,7 +1315,7 @@ export function WinModal({
             <button
               type="button"
               onClick={onNextLevel}
-              className="cursor-pointer rounded-[10px] border-2 border-[var(--kw-mint-shadow)] bg-[color-mix(in_srgb,var(--kw-mint)_20%,var(--card))] py-2 text-xs font-bold text-[var(--ink)] hover:brightness-110"
+              className="cursor-pointer rounded-[10px] border-2 border-(--kw-mint-shadow) bg-[color-mix(in_srgb,var(--kw-mint)_20%,var(--card))] py-2 text-xs font-bold text-ink hover:brightness-110"
             >
               {msg.winModal.nextLevel}
             </button>
@@ -1326,7 +1323,7 @@ export function WinModal({
             <button
               type="button"
               onClick={onClose}
-              className="cursor-pointer rounded-[10px] border-2 border-[var(--kw-line)] bg-[var(--paper)] py-2 text-xs font-bold"
+              className="cursor-pointer rounded-[10px] border-2 border-(--kw-line) bg-background py-2 text-xs font-bold"
             >
               {msg.winModal.close}
             </button>

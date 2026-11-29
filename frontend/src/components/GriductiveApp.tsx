@@ -1080,10 +1080,10 @@ export function GriductiveApp() {
 
   const gridMaxWidthClass =
     puzzle.width === 3
-      ? "max-w-[390px]"
+      ? "max-w-97.5"
       : puzzle.width === 4
-        ? "max-w-[490px]"
-        : "max-w-[560px]";
+        ? "max-w-122.5"
+        : "max-w-140";
 
   const hintLabel =
     hint?.phase === 1
@@ -1097,7 +1097,7 @@ export function GriductiveApp() {
 
   return (
     <div
-      className="min-h-screen bg-[var(--paper)] text-[var(--ink)] transition-colors duration-200"
+      className="min-h-screen bg-background text-ink transition-colors duration-200"
       onClick={(e) => {
         if (e.target === e.currentTarget && focusedCell !== null) {
           clearSpotlight();
@@ -1105,10 +1105,10 @@ export function GriductiveApp() {
       }}
     >
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[var(--kw-line)] bg-[var(--paper)]/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-5">
+      <header className="sticky top-0 z-30 border-b border-(--kw-line) bg-background/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-290 flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-5">
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--kw-line)] bg-[var(--card)] p-1 shadow-[1px_1px_0_0_var(--kw-ink-shadow)]">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-(--kw-line) bg-card p-1 shadow-[1px_1px_0_0_var(--kw-ink-shadow)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/assets/lightning.svg"
@@ -1125,10 +1125,10 @@ export function GriductiveApp() {
             aria-label="Puzzle Levels"
             className="order-3 flex w-full items-center justify-center gap-1.5 sm:order-2 sm:w-auto"
           >
-            <span className="hidden text-[10px] font-bold tracking-wider text-[var(--ink2)] md:inline">
+            <span className="hidden text-[10px] font-bold tracking-wider text-ink2 md:inline">
               {msg.header.easy}
             </span>
-            <div className="inline-flex items-center gap-1 rounded-full border border-[var(--kw-line)] bg-[var(--card)] p-0.5 shadow-[1px_1px_0_0_var(--kw-ink-shadow)]">
+            <div className="inline-flex items-center gap-1 rounded-full border border-(--kw-line) bg-card p-0.5 shadow-[1px_1px_0_0_var(--kw-ink-shadow)]">
               {LEVELS.map((lvl) => {
                 const active = puzzle.level === lvl;
                 const label = LEVEL_LABELS[lvl];
@@ -1139,10 +1139,10 @@ export function GriductiveApp() {
                     data-testid={`level-btn-${lvl}`}
                     onClick={() => handleSwitchLevel(lvl)}
                     aria-pressed={active}
-                    className={`rounded-full px-2.5 py-1 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kw-coral)] ${
+                    className={`rounded-full px-2.5 py-1 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--kw-coral) ${
                       active
-                        ? "bg-[var(--kw-coral)] text-[var(--on-coral)]"
-                        : "text-[var(--ink2)] hover:text-[var(--ink)]"
+                        ? "bg-(--kw-coral) text-(--on-coral)"
+                        : "text-ink2 hover:text-ink"
                     }`}
                   >
                     {label.short}
@@ -1150,7 +1150,7 @@ export function GriductiveApp() {
                 );
               })}
             </div>
-            <span className="hidden text-[10px] font-bold tracking-wider text-[var(--ink2)] md:inline">
+            <span className="hidden text-[10px] font-bold tracking-wider text-ink2 md:inline">
               {msg.header.hard}
             </span>
           </nav>
@@ -1159,7 +1159,7 @@ export function GriductiveApp() {
             {showTimer && (
               <span
                 data-testid="game-timer"
-                className="rounded-md border border-[var(--kw-line)] bg-[var(--card)] px-2 py-1 font-mono text-xs font-bold tabular-nums text-[var(--ink)]"
+                className="rounded-md border border-(--kw-line) bg-card px-2 py-1 font-mono text-xs font-bold tabular-nums text-ink"
               >
                 {formatElapsed(elapsedSec)}
               </span>
@@ -1171,7 +1171,7 @@ export function GriductiveApp() {
               disabled={generating}
               data-testid="new-grid-btn"
               title={msg.newGrid}
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--kw-line)] bg-[var(--card)] px-2 py-1 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-[var(--hair)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kw-coral)] disabled:opacity-60"
+              className="inline-flex items-center gap-1 rounded-md border border-(--kw-line) bg-card px-2 py-1 text-xs font-bold text-ink transition-colors hover:bg-(--hair) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--kw-coral) disabled:opacity-60"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${generating ? "animate-spin" : ""}`}
@@ -1184,7 +1184,7 @@ export function GriductiveApp() {
               onClick={() => setLocale((l) => (l === "en" ? "vi" : "en"))}
               data-testid="lang-toggle-btn"
               aria-label={`Switch language (current ${msg.header.language})`}
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--kw-line)] bg-[var(--card)] px-2 py-1 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-[var(--hair)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kw-coral)]"
+              className="inline-flex items-center gap-1 rounded-md border border-(--kw-line) bg-card px-2 py-1 text-xs font-bold text-ink transition-colors hover:bg-(--hair) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--kw-coral)"
             >
               <Globe className="h-3.5 w-3.5" />
               <span>{msg.header.language}</span>
@@ -1195,7 +1195,7 @@ export function GriductiveApp() {
               onClick={() => setPaused((p) => !p)}
               aria-label={msg.header.pause}
               title={msg.header.pause}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--kw-line)] bg-[var(--card)] text-[var(--ink)] transition-colors hover:bg-[var(--hair)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kw-coral)]"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-(--kw-line) bg-card text-ink transition-colors hover:bg-(--hair) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--kw-coral)"
             >
               {paused ? (
                 <Play className="h-3.5 w-3.5" />
@@ -1209,7 +1209,7 @@ export function GriductiveApp() {
               onClick={() => setHowToOpen(true)}
               aria-label={msg.header.help}
               title={msg.header.help}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--kw-line)] bg-[var(--card)] text-[var(--ink)] transition-colors hover:bg-[var(--hair)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kw-coral)]"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-(--kw-line) bg-card text-ink transition-colors hover:bg-(--hair) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--kw-coral)"
             >
               <HelpCircle className="h-3.5 w-3.5" />
             </button>
@@ -1219,7 +1219,7 @@ export function GriductiveApp() {
               onClick={() => setStatsOpen(true)}
               aria-label={msg.header.stats}
               title={msg.header.stats}
-              className="hidden h-7 w-7 items-center justify-center rounded-md border border-[var(--kw-line)] bg-[var(--card)] text-[var(--ink)] transition-colors hover:bg-[var(--hair)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kw-coral)] sm:inline-flex"
+              className="hidden h-7 w-7 items-center justify-center rounded-md border border-(--kw-line) bg-card text-ink transition-colors hover:bg-(--hair) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--kw-coral) sm:inline-flex"
             >
               <BarChart3 className="h-3.5 w-3.5" />
             </button>
@@ -1230,7 +1230,7 @@ export function GriductiveApp() {
               data-testid="settings-btn"
               aria-label={msg.header.settings}
               title={msg.header.settings}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--kw-line)] bg-[var(--card)] text-[var(--ink)] transition-colors hover:bg-[var(--hair)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kw-coral)]"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-(--kw-line) bg-card text-ink transition-colors hover:bg-(--hair) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--kw-coral)"
             >
               <MoreHorizontal className="h-3.5 w-3.5" />
             </button>
@@ -1240,14 +1240,14 @@ export function GriductiveApp() {
 
       {/* Offline Mode / Backend Connectivity Banner */}
       {offlineMode ? (
-        <div className="mx-auto mt-3 max-w-[1100px] px-4">
+        <div className="mx-auto mt-3 max-w-275 px-4">
           <div
             data-testid="offline-mode-banner"
-            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--kw-honeyD)]/60 bg-[color-mix(in_srgb,var(--kw-honey)_10%,var(--card))] px-4 py-2 text-xs"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-(--kw-honeyD)/60 bg-[color-mix(in_srgb,var(--kw-honey)_10%,var(--card))] px-4 py-2 text-xs"
           >
             <div className="flex items-center gap-2">
-              <AlertCircle className="h-4 w-4 shrink-0 text-[var(--kw-honey)]" />
-              <span className="font-semibold text-[var(--ink)]">
+              <AlertCircle className="h-4 w-4 shrink-0 text-(--kw-honey)" />
+              <span className="font-semibold text-ink">
                 {locale === "vi"
                   ? "Chế độ chơi độc lập (Offline) — Đang khóa Gợi ý / Tự động giải / Kiểm toán / Lưu màn do chưa kết nối Python DPLL Backend."
                   : "Offline Play Mode — Hint, Auto Solve, Audit, and Save are disabled until the Python DPLL Backend is running."}
@@ -1256,7 +1256,7 @@ export function GriductiveApp() {
             <button
               type="button"
               onClick={() => void loadOrStartPuzzle(puzzle.level, puzzle.seed)}
-              className="cursor-pointer rounded-lg border border-[var(--kw-line)] bg-[var(--card)] px-3 py-1 font-bold hover:bg-[var(--hair)]"
+              className="cursor-pointer rounded-lg border border-(--kw-line) bg-card px-3 py-1 font-bold hover:bg-(--hair)"
             >
               {locale === "vi" ? "Kết nối lại" : "Reconnect"}
             </button>
@@ -1264,18 +1264,18 @@ export function GriductiveApp() {
         </div>
       ) : (
         apiError && (
-          <div className="mx-auto mt-3 max-w-[1100px] px-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-[var(--kw-criminal-shadow)] bg-[color-mix(in_srgb,var(--kw-criminal)_12%,var(--card))] px-4 py-2.5 text-xs">
+          <div className="mx-auto mt-3 max-w-275 px-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-(--kw-criminal-shadow) bg-[color-mix(in_srgb,var(--kw-criminal)_12%,var(--card))] px-4 py-2.5 text-xs">
               <div className="flex items-start gap-2">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--kw-criminal-shadow)]" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-(--kw-criminal-shadow)" />
                 <div>
-                  <p className="font-bold text-[var(--ink)]">
+                  <p className="font-bold text-ink">
                     {locale === "vi"
                       ? "Lỗi giao tiếp Python DPLL Backend"
                       : "Python DPLL Backend error"}{" "}
                     ({backendApi.getBaseUrl()})
                   </p>
-                  <p className="font-mono text-[11px] text-[var(--ink2)]">
+                  <p className="font-mono text-[11px] text-ink2">
                     {apiError}
                   </p>
                 </div>
@@ -1283,7 +1283,7 @@ export function GriductiveApp() {
               <button
                 type="button"
                 onClick={() => void loadOrStartPuzzle(puzzle.level, puzzle.seed)}
-                className="cursor-pointer rounded-lg border border-[var(--kw-line)] bg-[var(--card)] px-3 py-1 font-bold hover:bg-[var(--hair)]"
+                className="cursor-pointer rounded-lg border border-(--kw-line) bg-card px-3 py-1 font-bold hover:bg-(--hair)"
               >
                 {locale === "vi" ? "Kết nối lại" : "Retry"}
               </button>
@@ -1294,7 +1294,7 @@ export function GriductiveApp() {
 
       {/* Main Two-Column Stage */}
       <main
-        className="mx-auto grid max-w-[1120px] grid-cols-1 items-start gap-6 px-4 py-5 lg:grid-cols-[315px_1fr] lg:gap-10 lg:py-8"
+        className="mx-auto grid max-w-280 grid-cols-1 items-start gap-6 px-4 py-5 lg:grid-cols-[315px_1fr] lg:gap-10 lg:py-8"
         onClick={(e) => {
           if (e.target === e.currentTarget && focusedCell !== null) {
             clearSpotlight();
@@ -1303,13 +1303,13 @@ export function GriductiveApp() {
       >
         {/* Left Brief Panel + Compact Python SAT Solver Stats */}
         <aside className="order-2 space-y-4 lg:sticky lg:top-16 lg:order-1">
-          <div className="rounded-[var(--radius)] border border-[var(--kw-line)] bg-[var(--card)]/70 p-4 shadow-[2px_2px_0_0_var(--kw-ink-shadow)] dark:shadow-none lg:p-5">
+          <div className="rounded-(--radius) border border-(--kw-line) bg-card/70 p-4 shadow-panel lg:p-5">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <svg
                   viewBox="0 0 40 28"
                   aria-hidden="true"
-                  className="mb-1.5 h-6 w-9 text-[var(--ink)]"
+                  className="mb-1.5 h-6 w-9 text-ink"
                   fill="none"
                 >
                   <path
@@ -1326,23 +1326,23 @@ export function GriductiveApp() {
                     strokeLinejoin="round"
                   />
                 </svg>
-                <h1 className="font-serif text-3xl font-bold tracking-tight text-[var(--ink)]">
+                <h1 className="font-serif text-3xl font-bold tracking-tight text-ink">
                   Griductive
                 </h1>
               </div>
 
               <div className="flex flex-col items-end gap-1">
-                <span className="rounded-md bg-[var(--kw-coral)] px-2 py-0.5 text-[11px] font-bold text-[var(--on-coral)]">
+                <span className="rounded-md bg-(--kw-coral) px-2 py-0.5 text-[11px] font-bold text-(--on-coral)">
                   {LEVEL_LABELS[puzzle.level][locale]}
                 </span>
-                <span className="font-mono text-[10px] font-semibold text-[var(--ink2)]">
+                <span className="font-mono text-[10px] font-semibold text-ink2">
                   {msg.seedLabel} #{puzzle.seed}
                 </span>
               </div>
             </div>
 
             <div className="mt-3 flex items-center gap-2">
-              <span className="text-[10px] font-bold tracking-widest text-[var(--ink2)]">
+              <span className="text-[10px] font-bold tracking-widest text-ink2">
                 {msg.levelLabel}
               </span>
               <div
@@ -1356,46 +1356,46 @@ export function GriductiveApp() {
                     data-filled={i < currentSpec.difficulty ? "true" : "false"}
                     className={`h-2 w-2 rounded-full transition-colors duration-300 ${
                       i < currentSpec.difficulty
-                        ? "bg-[var(--kw-coral)]"
-                        : "bg-[var(--kw-line)]"
+                        ? "bg-(--kw-coral)"
+                        : "bg-(--kw-line)"
                     }`}
                   />
                 ))}
               </div>
-              <span className="ml-auto font-mono text-[11px] font-bold text-[var(--ink2)]">
+              <span className="ml-auto font-mono text-[11px] font-bold text-ink2">
                 {msg.card.solvedCount(revealedCount, totalCards)}
               </span>
             </div>
 
-            <p className="mt-2.5 text-sm leading-snug text-[var(--ink2)]">
+            <p className="mt-2.5 text-sm leading-snug text-ink2">
               {msg.subtitle}
             </p>
 
-            <hr className="my-3.5 border-[var(--kw-line)]" />
+            <hr className="my-3.5 border-(--kw-line)" />
 
             <div>
-              <h2 className="text-[11px] font-bold tracking-widest text-[var(--ink2)]">
+              <h2 className="text-[11px] font-bold tracking-widest text-ink2">
                 {msg.howToPlayHeading}
               </h2>
-              <p className="mt-1 text-xs font-semibold text-[var(--ink)]">
+              <p className="mt-1 text-xs font-semibold text-ink">
                 {msg.howToPlaySummary}
               </p>
 
-              <ul className="mt-2.5 space-y-2 text-xs text-[var(--ink2)]">
+              <ul className="mt-2.5 space-y-2 text-xs text-ink2">
                 <li className="flex items-start gap-2">
-                  <UserCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--kw-mint)]" />
+                  <UserCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-(--kw-mint)" />
                   <span>{msg.bullets.call}</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <FileText className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--kw-hl-blue)]" />
+                  <FileText className="mt-0.5 h-3.5 w-3.5 shrink-0 text-(--kw-hl-blue)" />
                   <span>{msg.bullets.flip}</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--kw-criminal)]" />
+                  <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-(--kw-criminal)" />
                   <span>{msg.bullets.prove}</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--kw-hl-amber)]" />
+                  <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-(--kw-hl-amber)" />
                   <span>{msg.bullets.tools}</span>
                 </li>
               </ul>
@@ -1403,15 +1403,15 @@ export function GriductiveApp() {
           </div>
 
           {/* Python DPLL & CNF Solver Inspector */}
-          <div className="rounded-[var(--radius)] border border-[var(--kw-line)] bg-[var(--card)]/70 p-3.5 text-xs shadow-[2px_2px_0_0_var(--kw-ink-shadow)] dark:shadow-none">
+          <div className="rounded-(--radius) border border-(--kw-line) bg-card/70 p-3.5 text-xs shadow-panel">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold tracking-wider uppercase text-[var(--ink)]">
-                <Cpu className="h-3.5 w-3.5 text-[var(--kw-coral)]" />
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold tracking-wider uppercase text-ink">
+                <Cpu className="h-3.5 w-3.5 text-(--kw-coral)" />
                 Python DPLL Solver
                 {offlineMode && (
                   <span
                     data-testid="offline-badge"
-                    className="rounded bg-[color-mix(in_srgb,var(--kw-honey)_20%,transparent)] px-1.5 py-0.5 text-[9px] text-[var(--kw-honey)]"
+                    className="rounded bg-[color-mix(in_srgb,var(--kw-honey)_20%,transparent)] px-1.5 py-0.5 text-[9px] text-(--kw-honey)"
                   >
                     OFFLINE
                   </span>
@@ -1429,9 +1429,9 @@ export function GriductiveApp() {
                 }
                 onClick={() => void handleAuditUniqueness()}
                 data-testid="audit-btn"
-                className="inline-flex items-center gap-1 rounded border border-[var(--kw-line)] bg-[var(--paper)] px-2 py-0.5 font-mono text-[10px] font-bold hover:bg-[var(--hair)] disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex items-center gap-1 rounded border border-(--kw-line) bg-background px-2 py-0.5 font-mono text-[10px] font-bold hover:bg-(--hair) disabled:cursor-not-allowed disabled:opacity-45"
               >
-                <ShieldCheck className="h-3 w-3 text-[var(--kw-mint)]" />
+                <ShieldCheck className="h-3 w-3 text-(--kw-mint)" />
                 {auditing
                   ? "..."
                   : locale === "vi"
@@ -1441,27 +1441,27 @@ export function GriductiveApp() {
             </div>
 
             <div className="mt-2 grid grid-cols-3 gap-1.5 text-center font-mono text-[10px]">
-              <div className="rounded border border-[var(--kw-line)] bg-[var(--paper)]/60 py-1">
-                <p className="text-xs font-bold text-[var(--ink)]">
+              <div className="rounded border border-(--kw-line) bg-background/60 py-1">
+                <p className="text-xs font-bold text-ink">
                   {kbSummary.num_primary_vars}/{kbSummary.num_aux_vars}
                 </p>
-                <p className="text-[var(--ink2)]">Vars P/A</p>
+                <p className="text-ink2">Vars P/A</p>
               </div>
-              <div className="rounded border border-[var(--kw-line)] bg-[var(--paper)]/60 py-1">
-                <p className="text-xs font-bold text-[var(--ink)]">
+              <div className="rounded border border-(--kw-line) bg-background/60 py-1">
+                <p className="text-xs font-bold text-ink">
                   {kbSummary.num_clauses}
                 </p>
-                <p className="text-[var(--ink2)]">Clauses</p>
+                <p className="text-ink2">Clauses</p>
               </div>
-              <div className="rounded border border-[var(--kw-line)] bg-[var(--paper)]/60 py-1">
-                <p className="text-xs font-bold text-[var(--ink)]">
+              <div className="rounded border border-(--kw-line) bg-background/60 py-1">
+                <p className="text-xs font-bold text-ink">
                   {sessionDpll.sat_calls}
                 </p>
-                <p className="text-[var(--ink2)]">SAT Calls</p>
+                <p className="text-ink2">SAT Calls</p>
               </div>
             </div>
 
-            <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-[var(--ink2)]">
+            <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-ink2">
               <span>
                 Dec {sessionDpll.decisions} · Prop {sessionDpll.propagations} ·
                 Back {sessionDpll.backtracks}
@@ -1474,8 +1474,8 @@ export function GriductiveApp() {
                 data-testid="audit-badge"
                 className={`mt-2 rounded border px-2 py-1 font-mono text-[10px] ${
                   auditReport.is_unique && auditReport.semantic_verified
-                    ? "border-[var(--kw-mint-shadow)] bg-[color-mix(in_srgb,var(--kw-mint)_14%,var(--card))]"
-                    : "border-[var(--kw-criminal-shadow)] bg-[color-mix(in_srgb,var(--kw-criminal)_14%,var(--card))]"
+                    ? "border-(--kw-mint-shadow) bg-[color-mix(in_srgb,var(--kw-mint)_14%,var(--card))]"
+                    : "border-(--kw-criminal-shadow) bg-[color-mix(in_srgb,var(--kw-criminal)_14%,var(--card))]"
                 }`}
               >
                 Unique: {String(auditReport.is_unique)} · Semantic:{" "}
@@ -1485,7 +1485,7 @@ export function GriductiveApp() {
 
             {traces.length > 0 && (
               <div className="mt-2.5">
-                <p className="mb-1 flex items-center gap-1 font-mono text-[10px] font-bold uppercase text-[var(--ink2)]">
+                <p className="mb-1 flex items-center gap-1 font-mono text-[10px] font-bold uppercase text-ink2">
                   <Activity className="h-3 w-3" />
                   {locale === "vi"
                     ? `Vết suy luận (${traces.length})`
@@ -1495,7 +1495,7 @@ export function GriductiveApp() {
                   {traces.map((t, i) => (
                     <div
                       key={i}
-                      className="flex items-center justify-between rounded border border-[var(--hair)] bg-[var(--paper)]/50 px-2 py-0.5"
+                      className="flex items-center justify-between rounded border border-(--hair) bg-background/50 px-2 py-0.5"
                     >
                       <span>
                         #{t.step_number} <b>{t.target_cell}</b>
@@ -1503,8 +1503,8 @@ export function GriductiveApp() {
                       <span
                         className={
                           t.verdict === "CRIMINAL"
-                            ? "font-bold text-[var(--kw-criminal-shadow)]"
-                            : "font-bold text-[var(--kw-mint-shadow)]"
+                            ? "font-bold text-(--kw-criminal-shadow)"
+                            : "font-bold text-(--kw-mint-shadow)"
                         }
                       >
                         {t.verdict}
@@ -1535,8 +1535,8 @@ export function GriductiveApp() {
             }}
           >
             {generating && (
-              <div className="absolute inset-0 z-20 flex items-center justify-center rounded-[var(--radius)] bg-[var(--paper)]/70 backdrop-blur-[2px]">
-                <span className="rounded-lg border border-[var(--kw-line)] bg-[var(--card)] px-3 py-1.5 text-xs font-bold text-[var(--ink)] shadow-sm">
+              <div className="absolute inset-0 z-20 flex items-center justify-center rounded-(--radius) bg-background/70 backdrop-blur-[2px]">
+                <span className="rounded-lg border border-(--kw-line) bg-card px-3 py-1.5 text-xs font-bold text-ink shadow-sm">
                   {msg.generating}
                 </span>
               </div>
@@ -1549,11 +1549,9 @@ export function GriductiveApp() {
                 card.clue,
                 locale
               );
-              const isFlavor = card.clue.atom === "flavor";
               return (
                 <SuspectCard
                   key={`${puzzle.seed}-${idx}`}
-                  index={idx}
                   name={card.name}
                   profession={card.profession}
                   gender={card.gender}
@@ -1561,7 +1559,6 @@ export function GriductiveApp() {
                   locale={locale}
                   revealedTrait={revealed[idx]}
                   clueSegments={clueSegments}
-                  isFlavor={isFlavor}
                   mark={notes[idx]}
                   markMode={markMode}
                   faded={Boolean(fadedByCell[idx])}
@@ -1593,10 +1590,10 @@ export function GriductiveApp() {
               data-testid="mark-mode-btn"
               aria-pressed={markMode}
               onClick={() => setMarkMode((m) => !m)}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kw-coral)] ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--kw-coral) ${
                 markMode
-                  ? "border-[var(--kw-coral)] bg-[var(--kw-coral)] text-[var(--on-coral)] shadow-[2px_2px_0_0_var(--kw-ink-shadow)]"
-                  : "border-[var(--kw-line)] bg-[var(--card)] text-[var(--ink)] shadow-[2px_2px_0_0_var(--kw-ink-shadow)] hover:bg-[var(--hair)]"
+                  ? "border-(--kw-coral) bg-(--kw-coral) text-(--on-coral) shadow-[2px_2px_0_0_var(--kw-ink-shadow)]"
+                  : "border-(--kw-line) bg-card text-ink shadow-[2px_2px_0_0_var(--kw-ink-shadow)] hover:bg-(--hair)"
               }`}
             >
               <Bookmark className="h-3.5 w-3.5" />
@@ -1615,10 +1612,10 @@ export function GriductiveApp() {
                   : undefined
               }
               onClick={() => void handleHintAction()}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kw-coral)] disabled:cursor-not-allowed disabled:opacity-45 ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--kw-coral) disabled:cursor-not-allowed disabled:opacity-45 ${
                 hint !== null
-                  ? "border-[var(--kw-hl-amber)] bg-[var(--kw-hl-amber)] text-[#1c1614] shadow-[2px_2px_0_0_var(--kw-ink-shadow)]"
-                  : "border-[var(--kw-line)] bg-[var(--card)] text-[var(--ink)] shadow-[2px_2px_0_0_var(--kw-ink-shadow)] hover:bg-[var(--hair)]"
+                  ? "border-(--kw-hl-amber) bg-(--kw-hl-amber) text-[#1c1614] shadow-[2px_2px_0_0_var(--kw-ink-shadow)]"
+                  : "border-(--kw-line) bg-card text-ink shadow-[2px_2px_0_0_var(--kw-ink-shadow)] hover:bg-(--hair)"
               }`}
             >
               <Lightbulb className="h-3.5 w-3.5" />
@@ -1637,9 +1634,9 @@ export function GriductiveApp() {
                   : undefined
               }
               onClick={() => void handleAutoStep()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--kw-line)] bg-[var(--card)] px-3 py-2 text-xs font-bold text-[var(--ink)] shadow-[2px_2px_0_0_var(--kw-ink-shadow)] transition-colors hover:bg-[var(--hair)] disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-(--kw-line) bg-card px-3 py-2 text-xs font-bold text-ink shadow-[2px_2px_0_0_var(--kw-ink-shadow)] transition-colors hover:bg-(--hair) disabled:cursor-not-allowed disabled:opacity-45"
             >
-              <StepForward className="h-3.5 w-3.5 text-[var(--kw-hl-blue)]" />
+              <StepForward className="h-3.5 w-3.5 text-(--kw-hl-blue)" />
               <span>{locale === "vi" ? "Giải 1 bước" : "Auto Step"}</span>
             </button>
 
@@ -1657,18 +1654,18 @@ export function GriductiveApp() {
               onClick={() => void handleAutoSolve()}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-bold shadow-[2px_2px_0_0_var(--kw-ink-shadow)] transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
                 autoSolving
-                  ? "border-[var(--kw-criminal-shadow)] bg-[color-mix(in_srgb,var(--kw-criminal)_22%,var(--card))] text-[var(--ink)]"
-                  : "border-[var(--kw-mint-shadow)] bg-[color-mix(in_srgb,var(--kw-mint)_18%,var(--card))] text-[var(--ink)] hover:brightness-110"
+                  ? "border-(--kw-criminal-shadow) bg-[color-mix(in_srgb,var(--kw-criminal)_22%,var(--card))] text-ink"
+                  : "border-(--kw-mint-shadow) bg-[color-mix(in_srgb,var(--kw-mint)_18%,var(--card))] text-ink hover:brightness-110"
               }`}
             >
               {autoSolving ? (
                 <>
-                  <Square className="h-3 w-3 fill-current text-[var(--kw-criminal-shadow)]" />
+                  <Square className="h-3 w-3 fill-current text-(--kw-criminal-shadow)" />
                   <span>{locale === "vi" ? "Dừng" : "Stop"}</span>
                 </>
               ) : (
                 <>
-                  <FastForward className="h-3.5 w-3.5 text-[var(--kw-mint-shadow)]" />
+                  <FastForward className="h-3.5 w-3.5 text-(--kw-mint-shadow)" />
                   <span>{locale === "vi" ? "Tự động giải" : "Auto Solve"}</span>
                 </>
               )}
@@ -1681,10 +1678,10 @@ export function GriductiveApp() {
                 const ok = await copyScenarioUrl();
                 if (ok) triggerCopiedToast();
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--kw-line)] bg-[var(--card)] px-3 py-2 text-xs font-bold text-[var(--ink)] shadow-[2px_2px_0_0_var(--kw-ink-shadow)] transition-colors hover:bg-[var(--hair)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kw-coral)]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-(--kw-line) bg-card px-3 py-2 text-xs font-bold text-ink shadow-[2px_2px_0_0_var(--kw-ink-shadow)] transition-colors hover:bg-(--hair) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--kw-coral)"
             >
               {copiedBanner ? (
-                <Check className="h-3.5 w-3.5 text-[var(--kw-mint)]" />
+                <Check className="h-3.5 w-3.5 text-(--kw-mint)" />
               ) : (
                 <Share2 className="h-3.5 w-3.5" />
               )}
@@ -1707,12 +1704,12 @@ export function GriductiveApp() {
                     ? "Lưu bàn hiện tại vào resources/levels/"
                     : "Save level JSON to resources/levels/"
               }
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--kw-line)] bg-[var(--card)] px-3 py-2 text-xs font-bold text-[var(--ink)] shadow-[2px_2px_0_0_var(--kw-ink-shadow)] transition-colors hover:bg-[var(--hair)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kw-coral)] disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-(--kw-line) bg-card px-3 py-2 text-xs font-bold text-ink shadow-[2px_2px_0_0_var(--kw-ink-shadow)] transition-colors hover:bg-(--hair) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--kw-coral) disabled:cursor-not-allowed disabled:opacity-45"
             >
               {savedFilename ? (
-                <Check className="h-3.5 w-3.5 text-[var(--kw-mint)]" />
+                <Check className="h-3.5 w-3.5 text-(--kw-mint)" />
               ) : (
-                <Save className="h-3.5 w-3.5 text-[var(--kw-coral)]" />
+                <Save className="h-3.5 w-3.5 text-(--kw-coral)" />
               )}
               <span>
                 {savedFilename

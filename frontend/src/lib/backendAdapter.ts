@@ -19,7 +19,7 @@ import type {
 } from "@/engine/types";
 
 // Nhãn phán quyết viết hoa theo quy ước API của backend.
-export type ApiVerdict = "CRIMINAL" | "INNOCENT";
+type ApiVerdict = "CRIMINAL" | "INNOCENT";
 
 // Thống kê hoạt động của bộ giải DPLL SAT trả về từ backend.
 export interface DPLLStatsDto {
@@ -46,7 +46,7 @@ export interface KBSummaryDto {
 }
 
 // Thông tin công khai của một thẻ nghi phạm trong snapshot trạng thái từ backend.
-export interface PublicCardDto {
+interface PublicCardDto {
   // Mã tọa độ ô (ví dụ `"A1"`).
   cell_id: string;
   // Tên nhân vật.
@@ -85,7 +85,7 @@ export interface GameSnapshotDto {
 }
 
 // Phản hồi của endpoint gửi phán quyết người chơi (`/api/game/verdict`).
-export interface VerdictResponseDto extends GameSnapshotDto {
+interface VerdictResponseDto extends GameSnapshotDto {
   // Kết quả kiểm định logic của phán quyết.
   result: "ACCEPTED" | "NOT_PROVABLE" | "CONTRADICTED" | "INCONSISTENT";
   // Trạng thái bị ép logic (nếu xác định được) của ô mục tiêu.
@@ -97,7 +97,7 @@ export interface VerdictResponseDto extends GameSnapshotDto {
 }
 
 // Phản hồi của endpoint xin gợi ý (`/api/game/hint`).
-export interface HintResponseDto {
+interface HintResponseDto {
   // Cho biết hiện có bước gợi ý hợp lệ hay không.
   has_hint: boolean;
   // Mã ô nghi phạm mục tiêu có thể chứng minh tiếp theo.
@@ -131,21 +131,11 @@ export interface DeductionTraceStepDto {
 }
 
 // Phản hồi của endpoint giải tự động 1 bước (`/api/game/auto-step`).
-export interface AutoStepResponseDto extends GameSnapshotDto {
+interface AutoStepResponseDto extends GameSnapshotDto {
   // Thông tin bước suy luận vừa thực thi, hoặc `null` nếu không thể tiến thêm.
   step: DeductionTraceStepDto | null;
   // Trạng thái kết thúc nếu tiến trình giải dừng lại (`SOLVED`, `STUCK_AMBIGUOUS`, ...).
   terminal_state: "SOLVED" | "STUCK_AMBIGUOUS" | "INCONSISTENT_KB" | "TIMEOUT" | null;
-}
-
-// Phản hồi của endpoint giải tự động toàn bàn (`/api/game/auto-solve`).
-export interface AutoSolveResponseDto extends GameSnapshotDto {
-  // Trạng thái kết thúc của quá trình giải tự động.
-  terminal_state: "SOLVED" | "STUCK_AMBIGUOUS" | "INCONSISTENT_KB" | "TIMEOUT";
-  // Toàn bộ danh sách các bước suy luận đã thực hiện.
-  traces: DeductionTraceStepDto[];
-  // Tổng hợp thống kê DPLL cho cả phiên giải.
-  total_stats: DPLLStatsDto;
 }
 
 // Phản hồi của endpoint kiểm toán tính duy nhất nghiệm (`/api/game/audit`).
@@ -163,7 +153,7 @@ export interface AuditResponseDto {
 }
 
 // Phản hồi của endpoint lưu màn chơi hiện tại ra tệp JSON (`/api/game/save`).
-export interface SaveLevelResponseDto {
+interface SaveLevelResponseDto {
   // Cờ xác nhận thao tác lưu thành công.
   saved: boolean;
   // Tên tệp JSON đã được ghi.
@@ -533,9 +523,6 @@ export const backendApi = {
   // Yêu cầu backend thực thi tự động một bước suy luận bắt buộc.
   autoStep: () =>
     requestJson<AutoStepResponseDto>("/api/game/auto-step", { method: "POST" }),
-  // Yêu cầu backend giải tự động toàn bộ bàn chơi hiện tại.
-  autoSolve: () =>
-    requestJson<AutoSolveResponseDto>("/api/game/auto-solve", { method: "POST" }),
   // Kiểm toán tính duy nhất nghiệm và xác minh ngữ nghĩa cho bàn chơi hiện tại.
   auditUniqueness: () => requestJson<AuditResponseDto>("/api/game/audit"),
   // Lưu bàn chơi hiện tại ra tệp JSON trên máy chủ.

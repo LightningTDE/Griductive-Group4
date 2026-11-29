@@ -13,7 +13,7 @@ import type {
 } from "./types";
 
 // Tùy chọn điều khiển quá trình tìm kiếm nghiệm trong `solveWithBudget`.
-export interface SolveOptions {
+interface SolveOptions {
   // Số nghiệm tối đa cần tìm trước khi dừng sớm (mặc định không giới hạn).
   maxSolutions?: number;
   // Giới hạn số nút tìm kiếm tối đa để tránh treo luồng.
@@ -23,13 +23,11 @@ export interface SolveOptions {
 }
 
 // Kết quả trả về từ bộ giải tìm kiếm có ngân sách nút.
-export interface SolveResult {
+interface SolveResult {
   // Số nghiệm hợp lệ tìm thấy trong phạm vi tìm kiếm.
   solutionCount: number;
   // `true` nếu không gian tìm kiếm đã duyệt xong mà không vượt quá `nodeBudget`.
   complete: boolean;
-  // Tổng số nút nhánh đã duyệt.
-  nodesVisited: number;
 }
 
 /**
@@ -60,7 +58,7 @@ export function buildInitialState(
  * @param revealedIndices Danh sách chỉ số các thẻ đã lật.
  * @returns Mảng `ClueAtom` đang hoạt động.
  */
-export function extractActiveClues(
+function extractActiveClues(
   puzzle: GriductivePuzzle,
   revealedIndices: number[]
 ): ClueAtom[] {
@@ -83,7 +81,7 @@ export function extractActiveClues(
  * @param options Cấu hình giới hạn nghiệm, ngân sách nút và callback nhận nghiệm.
  * @returns Thống kê số nghiệm, cờ hoàn tất và số nút đã duyệt.
  */
-export function solveWithBudget(
+function solveWithBudget(
   puzzle: GriductivePuzzle,
   clues: ClueAtom[],
   initialState: Int8Array,
@@ -106,7 +104,7 @@ export function solveWithBudget(
   const state = Int8Array.from(initialState);
   for (const clue of clues) {
     if (!cluePossible(puzzle, clue, state, false)) {
-      return { solutionCount: 0, complete: true, nodesVisited: 0 };
+      return { solutionCount: 0, complete: true };
     }
   }
 
@@ -173,7 +171,7 @@ export function solveWithBudget(
   }
 
   backtrack(0);
-  return { solutionCount, complete: !aborted, nodesVisited };
+  return { solutionCount, complete: !aborted };
 }
 
 /**
@@ -186,7 +184,7 @@ export function solveWithBudget(
  * @param nodeBudget Ngân sách nút tối đa cho phép kiểm tra phản chứng.
  * @returns `true` nếu giả định trạng thái ngược lại dẫn đến vô nghiệm.
  */
-export function isCellForced(
+function isCellForced(
   puzzle: GriductivePuzzle,
   clues: ClueAtom[],
   baseState: Int8Array,

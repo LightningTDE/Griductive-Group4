@@ -32,7 +32,7 @@ function resolveAssetPath(name: string): string | null {
     path.resolve(process.cwd(), "resources", "assets", name),
   ];
   for (const candidate of candidates) {
-    if (existsSync(candidate)) {
+    if (existsSync(/*turbopackIgnore: true*/ candidate)) {
       return candidate;
     }
   }
@@ -58,7 +58,7 @@ export async function GET(
   if (!assetPath) {
     return new Response("Asset Not Found", { status: 404 });
   }
-  const svg = readFileSync(assetPath, "utf-8");
+  const svg = readFileSync(/*turbopackIgnore: true*/ assetPath, "utf-8");
   return new Response(svg, {
     headers: {
       "Content-Type": "image/svg+xml; charset=utf-8",

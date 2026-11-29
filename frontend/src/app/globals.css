@@ -37,6 +37,8 @@
   --kw-criminal-shadow: #99392d;
   --kw-chrome-stroke: var(--line);
   --kw-ink-shadow: var(--kw-chrome-stroke);
+  --kw-dialog-shadow: 6px 6px 0 0 var(--kw-ink-shadow);
+  --kw-panel-shadow: 2px 2px 0 0 var(--kw-ink-shadow);
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -72,6 +74,8 @@
   --kw-criminal-shadow: #ff8078;
   --kw-chrome-stroke: var(--line);
   --kw-ink-shadow: var(--kw-chrome-stroke);
+  --kw-dialog-shadow: 0 14px 40px -8px rgba(0, 0, 0, 0.65);
+  --kw-panel-shadow: none;
 }
 
 @theme inline {
@@ -91,13 +95,15 @@
   --color-coral: var(--coral);
   --color-mint: var(--mint);
   --color-honey: var(--honey);
+  --shadow-dialog: var(--kw-dialog-shadow);
+  --shadow-panel: var(--kw-panel-shadow);
 }
 
 html,
 body {
   background-color: var(--paper);
   color: var(--ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-sans), sans-serif;
 }
 
 @keyframes card-shake {
@@ -132,4 +138,48 @@ body {
 
 .animate-tick-badge-pop {
   animation: tick-badge-pop 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hiệu ứng nâng/phóng to/đổ bóng cho khung thẻ nghi phạm (tránh xung đột thuộc tính scale/translate của Tailwind). */
+.kw-card-shell {
+  translate: 0 0;
+  scale: 1;
+}
+.group:hover .kw-card-shell {
+  translate: 0 -0.125rem;
+  scale: 1.035;
+  box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.45);
+}
+.group:active .kw-card-shell {
+  translate: 0 0;
+  scale: 0.975;
+}
+
+.kw-card-shell-focused {
+  translate: 0 -0.125rem;
+  scale: 1.045;
+  box-shadow: 0 14px 30px -6px rgba(0, 0, 0, 0.65);
+}
+.group:hover .kw-card-shell-focused {
+  scale: 1.055;
+}
+.group:active .kw-card-shell-focused {
+  scale: 1.01;
+}
+
+/* Nút bấm phán quyết kiểu đổ bóng cứng, lún xuống khi nhấn giữ. */
+.kw-press-mint {
+  box-shadow: 2px 2px 0 0 var(--kw-mint-shadow);
+}
+.kw-press-mint:active {
+  translate: 2px 2px;
+  box-shadow: none;
+}
+
+.kw-press-criminal {
+  box-shadow: 2px 2px 0 0 var(--kw-criminal-shadow);
+}
+.kw-press-criminal:active {
+  translate: 2px 2px;
+  box-shadow: none;
 }

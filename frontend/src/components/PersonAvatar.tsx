@@ -1,5 +1,3 @@
-"use client";
-
 /**
  * Component và hàm tiện ích sinh ảnh đại diện SVG hoạt hình (DiceBear `toonHead`)
  * xác định theo tên và giới tính nhân vật, có cache Data URI.
@@ -26,7 +24,7 @@ const svgUriCache = new Map<string, string>();
  * @param gender Giới tính nhân vật để tùy chỉnh kiểu tóc và râu.
  * @returns Chuỗi `data:image/svg+xml;utf8,...` sẵn sàng gán vào thuộc tính `src` của `<img>`.
  */
-export function getPersonAvatarDataUri(name: string, gender?: Gender): string {
+function getPersonAvatarDataUri(name: string, gender?: Gender): string {
   const key = `${gender ?? "neutral"}:${name}`;
   const cached = svgUriCache.get(key);
   if (cached) return cached;

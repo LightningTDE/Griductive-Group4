@@ -313,7 +313,7 @@ export function cluePossible(
     case "more_traits_in_unit_than_unit": {
       const tv = traitToVal(clue.trait);
       const [loA, hiA] = countRange(getUnitCells(puzzle, clue.unitA), tv, state);
-      const [loB, hiB] = countRange(getUnitCells(puzzle, clue.unitB), tv, state);
+      const [loB] = countRange(getUnitCells(puzzle, clue.unitB), tv, state);
       // Note: if unitA and unitB overlap, hiA > loB is a sound necessary condition;
       // on complete boards loA===hiA and loB===hiB so it is exact.
       return hiA > loB && (exact ? loA > loB : true);
@@ -349,13 +349,12 @@ export function cluePossible(
       }
       if (known.length === 1) {
         const anchor = known[0];
-        const hasCandidate = cells.some(
+        return cells.some(
           (c) =>
             c !== anchor &&
             (state[c] === -1 || state[c] === tv) &&
             isAdjacent(puzzle.width, anchor, c)
         );
-        return hasCandidate;
       }
       if (exact) return false;
       // At least one pair of non-opposite cells in unit must be adjacent

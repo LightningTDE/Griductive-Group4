@@ -97,7 +97,7 @@ export interface GriductivePuzzle {
 export type MarkColor = "criminal" | "innocent" | "amber" | "blue" | "violet";
 
 // Vai trò ngữ nghĩa của một nhóm ô khi bật chế độ Spotlight cho manh mối.
-export type SpotlightRole = "anchor" | "subject" | "target" | "person" | "group";
+type SpotlightRole = "anchor" | "subject" | "target" | "person" | "group";
 
 // Một nhóm ô được tô màu đồng bộ khi người chơi soi sáng (Spotlight) một manh mối.
 export interface SpotlightGroup {

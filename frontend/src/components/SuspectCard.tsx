@@ -1,13 +1,10 @@
-"use client";
-
 /**
  * Component thẻ nghi phạm hai mặt có hiệu ứng lật 3D, hỗ trợ ghi chú màu nháp,
  * viền Spotlight đa sắc/nét đứt, tương tác lọc cụm từ manh mối và gạch bỏ lời khai đã dùng.
  */
 import { useEffect, useRef, useState } from "react";
 import { Check, Search } from "lucide-react";
-import type { ClueSegment } from "@/engine/clues";
-import { translateProfession } from "@/engine/clues";
+import { translateProfession, type ClueSegment } from "@/engine/clues";
 import type { Gender, Locale, MarkColor, Trait } from "@/engine/types";
 import { PersonAvatar } from "./PersonAvatar";
 
@@ -31,9 +28,7 @@ const MARK_SWATCHES: Record<MarkColor, { bg: string; label: string }> = {
 };
 
 // Thuộc tính đầu vào cho component `SuspectCard`.
-export interface SuspectCardProps {
-  // Chỉ số ô của nghi phạm trong mảng lưới.
-  index: number;
+interface SuspectCardProps {
   // Tên nhân vật nghi phạm.
   name: string;
   // Tên nghề nghiệp gốc bằng tiếng Anh.
@@ -48,8 +43,6 @@ export interface SuspectCardProps {
   revealedTrait?: Trait;
   // Các đoạn văn bản manh mối kèm màu Spotlight của mặt sau thẻ.
   clueSegments: ClueSegment[];
-  // Cho biết lời khai trên thẻ chỉ là câu thoại trang trí (`flavor`).
-  isFlavor: boolean;
   // Màu ghi chú nháp đang gắn lên mặt trước thẻ chưa lật.
   mark?: MarkColor;
   // Cờ bật chế độ đánh dấu nháp thay vì mở hộp thoại phán quyết.
@@ -193,27 +186,25 @@ export function SuspectCard({
       onPointerUp={clearHold}
       onPointerLeave={clearHold}
       onPointerCancel={clearHold}
-      className={`group relative aspect-[3/3.45] w-full select-none rounded-[11px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kw-coral)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper)] ${
+      className={`group relative aspect-[3/3.45] w-full select-none rounded-[11px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--kw-coral) focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
         markMode && !flipped ? "cursor-crosshair" : "cursor-pointer"
       } ${focused ? "z-20" : "z-0 hover:z-10"} ${
         faded
-          ? "opacity-25 transition-opacity duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-          : "opacity-100 transition-opacity duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+          ? "opacity-25 transition-opacity duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          : "opacity-100 transition-opacity duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"
       } ${shaking ? "animate-card-shake" : ""}`}
     >
       {/* Shared scale / focus / flip-pop wrapper so outer ring & card faces move together cleanly */}
       <div
-        className={`relative h-full w-full rounded-[11px] transition-[transform,translate,scale,box-shadow] duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          focused
-            ? "-translate-y-0.5 scale-[1.045] group-hover:scale-[1.055] group-active:scale-[1.01] shadow-[0_14px_30px_-6px_rgba(0,0,0,0.65)]"
-            : "group-hover:-translate-y-0.5 group-hover:scale-[1.035] group-hover:shadow-[0_10px_22px_-8px_rgba(0,0,0,0.45)] group-active:translate-y-0 group-active:scale-[0.975]"
+        className={`relative h-full w-full rounded-[11px] transition-[transform,translate,scale,box-shadow] duration-340 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          focused ? "kw-card-shell-focused" : "kw-card-shell"
         } ${justFlipped ? "animate-card-flip-pop" : ""}`}
       >
         {/* Spotlight / Hint Ring Overlay (persistent element for smooth fade-in & fade-out) */}
         <span
           data-testid={`card-ring-${code}`}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 rounded-[11px] transition-[opacity,transform,box-shadow,border-color] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+          className="pointer-events-none absolute inset-0 z-20 rounded-[11px] transition-[opacity,transform,box-shadow,border-color] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{
             opacity: isRingActive ? 1 : 0,
             transform: isRingActive ? "scale(1)" : "scale(0.985)",
@@ -241,7 +232,7 @@ export function SuspectCard({
           <span
             aria-hidden="true"
             data-testid={`focus-badge-${code}`}
-            className="pointer-events-none absolute -top-2 -right-2 z-30 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] shadow-sm"
+            className="pointer-events-none absolute -top-2 -right-2 z-30 flex h-5 w-5 items-center justify-center rounded-full border-2 border-ink bg-background text-ink shadow-sm"
           >
             <Search className="h-2.5 w-2.5" strokeWidth={2.75} />
           </span>
@@ -268,7 +259,7 @@ export function SuspectCard({
               transformStyle: "preserve-3d",
               transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
             }}
-            className="relative h-full w-full transition-transform duration-[560ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="relative h-full w-full transition-transform duration-560 ease-[cubic-bezier(0.22,1,0.36,1)]"
           >
             {/* FRONT FACE (Unidentified) */}
             <div
@@ -277,11 +268,11 @@ export function SuspectCard({
                 backfaceVisibility: "hidden",
                 WebkitBackfaceVisibility: "hidden",
               }}
-              className={`absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-[11px] border-2 border-[var(--kw-line)] bg-[var(--card)] px-1.5 py-1.5 ${
+              className={`absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-[11px] border-2 border-(--kw-line) bg-card px-1.5 py-1.5 ${
                 flipped ? "pointer-events-none" : ""
               }`}
             >
-              <span className="absolute top-1 left-1.5 font-mono text-[10px] font-bold tracking-[0.03em] text-[var(--ink2)]">
+              <span className="absolute top-1 left-1.5 font-mono text-[10px] font-bold tracking-[0.03em] text-ink2">
                 {code}
               </span>
 
@@ -303,10 +294,10 @@ export function SuspectCard({
                     : "mt-2 h-[clamp(38px,6vw,54px)] w-[clamp(38px,6vw,54px)] shrink-0"
                 }
               />
-              <span className="mt-1.5 text-center font-sans text-[clamp(12px,1.5vw,15px)] leading-[1.05] font-bold text-[var(--ink)]">
+              <span className="mt-1.5 text-center font-sans text-[clamp(12px,1.5vw,15px)] leading-[1.05] font-bold text-ink">
                 {name}
               </span>
-              <span className="mt-[2px] text-center font-mono text-[9.5px] font-bold tracking-[0.02em] text-[var(--ink2)]">
+              <span className="mt-0.5 text-center font-mono text-[9.5px] font-bold tracking-[0.02em] text-ink2">
                 {profLabel}
               </span>
             </div>
@@ -323,11 +314,11 @@ export function SuspectCard({
                 flipped ? "" : "pointer-events-none"
               } ${
                 revealedTrait === "innocent"
-                  ? "border-[var(--kw-mint-shadow)] bg-[color-mix(in_srgb,var(--kw-mint)_16%,var(--card))]"
-                  : "border-[var(--kw-criminal-shadow)] bg-[color-mix(in_srgb,var(--kw-criminal)_20%,var(--card))]"
+                  ? "border-(--kw-mint-shadow) bg-[color-mix(in_srgb,var(--kw-mint)_16%,var(--card))]"
+                  : "border-(--kw-criminal-shadow) bg-[color-mix(in_srgb,var(--kw-criminal)_20%,var(--card))]"
               }`}
             >
-            <span className="absolute top-1 left-1.5 font-mono text-[10px] font-bold tracking-[0.03em] text-[var(--ink2)]">
+            <span className="absolute top-1 left-1.5 font-mono text-[10px] font-bold tracking-[0.03em] text-ink2">
               {code}
             </span>
 
@@ -338,10 +329,10 @@ export function SuspectCard({
                 className="h-[clamp(18px,3vw,25px)] w-[clamp(18px,3vw,25px)] shrink-0"
               />
               <div className="min-w-0">
-                <p className="truncate font-sans text-[clamp(10px,1.2vw,12px)] leading-[1.05] font-bold text-[var(--ink)]">
+                <p className="truncate font-sans text-[clamp(10px,1.2vw,12px)] leading-[1.05] font-bold text-ink">
                   {name}
                 </p>
-                <p className="truncate font-mono text-[9px] leading-none font-bold tracking-[0.02em] text-[var(--ink2)]">
+                <p className="truncate font-mono text-[9px] leading-none font-bold tracking-[0.02em] text-ink2">
                   {profLabel}
                 </p>
               </div>
@@ -349,14 +340,14 @@ export function SuspectCard({
 
             <div className="flex flex-1 items-center justify-center pt-1">
               <p
-                className={`line-clamp-6 px-[3px] py-[3px] text-center font-sans leading-[1.35] font-normal ${
+                className={`line-clamp-6 px-0.75 py-0.75 text-center font-sans leading-[1.35] font-normal ${
                   compact
                     ? "text-[clamp(9px,1vw,11px)]"
                     : "text-[clamp(10px,1.15vw,12px)]"
                 } ${
                   dismissed
-                    ? "text-[var(--ink2)] line-through opacity-40"
-                    : "text-[var(--ink)]"
+                    ? "text-ink2 line-through opacity-40"
+                    : "text-ink"
                 }`}
               >
                 {clueSegments.map((seg, i) => {
@@ -389,7 +380,7 @@ export function SuspectCard({
                               onToggleGroup?.(gIdx);
                             }
                           }}
-                          className={`inline cursor-pointer rounded-[3px] font-bold [-webkit-box-decoration-break:clone] [box-decoration-break:clone] transition-[opacity,box-shadow,background-color] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:underline hover:decoration-current/60 hover:underline-offset-2 ${
+                          className={`inline cursor-pointer rounded-[3px] font-bold box-decoration-clone transition-[opacity,box-shadow,background-color] duration-360 ease-[cubic-bezier(0.22,1,0.36,1)] hover:underline hover:decoration-current/60 hover:underline-offset-2 ${
                             isDimmedByOther ? "opacity-40" : "opacity-100"
                           }`}
                           style={{

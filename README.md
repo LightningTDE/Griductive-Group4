@@ -1,7 +1,7 @@
 <h1 style="text-align:center;">Griductive Solver</h1>
 
 <p style="text-align:center;">
-  <strong>Trò chơi suy luận logic trên lưới với Python 3 (DPLL SAT) &amp; TypeScript (Next.js)</strong>
+  <strong>Trò chơi suy luận logic trên lưới với Python 3 (FastAPI) &amp; TypeScript (Next.js)</strong>
 </p>
 
 <p style="text-align:center;">
@@ -24,9 +24,6 @@
 Dự án xây dựng trò chơi suy luận logic trên lưới **Griductive** theo kiến trúc Web hiện đại kết hợp **Frontend TypeScript (Next.js)** và **Backend Python (FastAPI)**, 
 tích hợp hệ thống mã hóa ràng buộc **CNF**, bộ giải **DPLL SAT**, kiểm chứng nước đi không đoán mò, sinh gợi ý tập manh mối tối thiểu, 
 kiểm toán nghiệm duy nhất và chạy thực nghiệm hàng loạt theo quy tắc cô lập thông tin.
-
-* Kiến trúc tổng thể & đặc tả module: [`architecture_overview.md`](architecture_overview.md)
-* Chi tiết hợp đồng API & khung Backend: [`backend/README.md`](backend/README.md)
 
 ---
 
@@ -70,8 +67,9 @@ chmod +x start.sh && ./start.sh
 
 #### Bước 3.1: Cài đặt thư viện Python & Frontend
 ```bash
-# Đồng bộ môi trường Python bằng uv (bao gồm FastAPI, Uvicorn, Pydantic, Pytest)
+# Đồng bộ môi trường Python (bao gồm FastAPI, Uvicorn, Pydantic, Pytest)
 uv sync
+# hoặc pip install -r requirements.txt
 
 # Cài đặt gói phụ thuộc cho Frontend TypeScript (Next.js)
 npm --prefix frontend install
@@ -81,11 +79,13 @@ npm --prefix frontend install
 Mở một cửa sổ Terminal mới tại thư mục gốc dự án:
 ```bash
 uv run python backend/app/main.py --host 127.0.0.1 --port 8000
+# bỏ uv run nếu không dùng uv
 ```
 
 *(Ngoài ra, có thể chạy chế độ đánh giá thực nghiệm hàng loạt qua CLI:)*
 ```bash
 uv run python backend/app/main.py --experiment --levels-dir resources/levels
+# bỏ uv run nếu không dùng uv
 ```
 
 #### Bước 3.3: Khởi động Frontend TypeScript (Cổng 3000)

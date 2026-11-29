@@ -3,6 +3,7 @@
  * Nạp bộ phông chữ tự đóng gói (offline) qua `@fontsource`, cấu hình metadata trang và khung HTML/body mặc định.
  */
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import "@fontsource/atkinson-hyperlegible/400.css";
 import "@fontsource/atkinson-hyperlegible/700.css";
 import "@fontsource/newsreader/500.css";
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: ReactNode;
 }>) {
   return (
     <html lang="en" className="dark antialiased" suppressHydrationWarning>

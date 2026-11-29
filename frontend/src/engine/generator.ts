@@ -3,12 +3,11 @@
  * Xây dựng bàn chơi theo từng bước suy luận bắt buộc nhằm bảo đảm có nghiệm duy nhất
  * và giải được hoàn toàn mà không cần đoán mò.
  */
-import { cluePossible, evaluateClue, traitToVal } from "./clues";
-import { getNeighborInDir, getUnitCells, isAdjacent, listGroupUnits } from "./scopes";
+import { evaluateClue, traitToVal } from "./clues";
+import { getNeighborInDir, getUnitCells, listGroupUnits } from "./scopes";
 import { buildInitialState, findAllForcedCells } from "./solver";
 import type {
   ClueAtom,
-  Direction,
   Gender,
   GriductivePuzzle,
   LevelId,
@@ -653,20 +652,4 @@ export function generatePuzzle(level: LevelId, seed: number): GriductivePuzzle {
   }
 
   throw new Error(`Failed to generate valid ${level} puzzle for seed ${seed}`);
-}
-
-/**
- * Kiểm tra tính nhất quán của một manh mối đối với một trạng thái gán bán phần.
- *
- * @param puzzle Dữ liệu bàn chơi.
- * @param clue Manh mối cần kiểm tra.
- * @param partial Mảng trạng thái bán phần (`-1` = chưa biết, `0` = vô tội, `1` = tội phạm).
- * @returns `true` nếu manh mối vẫn còn khả năng thỏa mãn với `partial`.
- */
-export function isClueConsistent(
-  puzzle: GriductivePuzzle,
-  clue: ClueAtom,
-  partial: Int8Array
-): boolean {
-  return cluePossible(puzzle, clue, partial, false);
 }

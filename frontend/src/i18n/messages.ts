@@ -1,15 +1,15 @@
 // Kho chuỗi ngôn ngữ song ngữ Anh – Việt (`EN` / `VI`) và nhãn cấp độ lưới cho toàn bộ giao diện Griductive.
-import type { LevelId, Locale, Trait } from "@/engine/types";
+import type { LevelId, Locale } from "@/engine/types";
 
-// Nhãn hiển thị theo cấp độ lưới gồm tên tiếng Anh, tiếng Việt, dạng rút gọn và huy hiệu số.
+// Nhãn hiển thị theo cấp độ lưới gồm tên tiếng Anh, tiếng Việt và dạng rút gọn.
 export const LEVEL_LABELS: Record<
   LevelId,
-  { en: string; vi: string; short: string; badge: string }
+  { en: string; vi: string; short: string }
 > = {
-  "3x3": { en: "3×3 Easy", vi: "3×3 Dễ", short: "3×3", badge: "1" },
-  "3x4": { en: "3×4 Medium", vi: "3×4 Vừa", short: "3×4", badge: "2" },
-  "4x4": { en: "4×4 Tricky", vi: "4×4 Khó", short: "4×4", badge: "3" },
-  "5x5": { en: "5×5 Hard", vi: "5×5 Cực khó", short: "5×5", badge: "4" },
+  "3x3": { en: "3×3 Easy", vi: "3×3 Dễ", short: "3×3" },
+  "3x4": { en: "3×4 Medium", vi: "3×4 Vừa", short: "3×4" },
+  "4x4": { en: "4×4 Tricky", vi: "4×4 Khó", short: "4×4" },
+  "5x5": { en: "5×5 Hard", vi: "5×5 Cực khó", short: "5×5" },
 };
 
 // Interface cấu trúc chuỗi văn bản giao diện đầy đủ cho một ngôn ngữ (`en` hoặc `vi`).
@@ -65,9 +65,7 @@ export interface Messages {
   // Nội dung hộp thoại thông báo khi phán quyết bị bác bỏ hoặc chưa đủ cơ sở chứng minh.
   rejectionModal: {
     notPossibleTitle: string;
-    notPossibleBody: (name: string, verdict: Trait, opposite: Trait) => string;
     wrongTitle: string;
-    wrongBody: (name: string, verdict: Trait) => string;
     share: string;
     keepLooking: string;
   };
@@ -174,10 +172,9 @@ export interface Messages {
     nextLevel: string;
     close: string;
   };
-  // Chuỗi trạng thái tiến độ và gợi ý thao tác trên thẻ.
+  // Chuỗi trạng thái tiến độ trên thẻ.
   card: {
     solvedCount: (done: number, total: number) => string;
-    dismissHint: string;
   };
 }
 
@@ -223,11 +220,7 @@ const EN: Messages = {
   },
   rejectionModal: {
     notPossibleTitle: "Conclusion not possible",
-    notPossibleBody: (name, verdict, opposite) =>
-      `You can't prove ${name} is ${verdict} from the statements you've unlocked yet — there's still a consistent case where ${name} is ${opposite}. Unlock more testimony first, or lean on a hint.`,
     wrongTitle: "That's not it",
-    wrongBody: (name, verdict) =>
-      `The statements you've unlocked rule out ${name} being ${verdict} — read them again and take another angle.`,
     share: "Share",
     keepLooking: "Keep looking",
   },
@@ -409,7 +402,6 @@ const EN: Messages = {
   },
   card: {
     solvedCount: (done, total) => `${done}/${total} identified`,
-    dismissHint: "Tap to spotlight · Hold/Right-click to dismiss",
   },
 };
 
@@ -455,16 +447,7 @@ const VI: Messages = {
   },
   rejectionModal: {
     notPossibleTitle: "Chưa thể kết luận",
-    notPossibleBody: (name, verdict, opposite) => {
-      const vText = verdict === "criminal" ? "tội phạm" : "người vô tội";
-      const oText = opposite === "criminal" ? "tội phạm" : "người vô tội";
-      return `Các lời khai đã mở chưa đủ để chứng minh ${name} là ${vText} — vẫn tồn tại kịch bản hợp lệ mà ${name} là ${oText}. Hãy mở thêm manh mối khác hoặc dùng Gợi ý.`;
-    },
     wrongTitle: "Chưa đúng rồi",
-    wrongBody: (name, verdict) => {
-      const vText = verdict === "criminal" ? "tội phạm" : "người vô tội";
-      return `Các lời khai đã mở bác bỏ khả năng ${name} là ${vText} — hãy đọc kỹ lại manh mối theo một góc nhìn khác.`;
-    },
     share: "Chia sẻ",
     keepLooking: "Tìm tiếp",
   },
@@ -644,7 +627,6 @@ const VI: Messages = {
   },
   card: {
     solvedCount: (done, total) => `${done}/${total} đã xác định`,
-    dismissHint: "Chạm để soi · Nhấn giữ/Chuột phải để gạch",
   },
 };
 
